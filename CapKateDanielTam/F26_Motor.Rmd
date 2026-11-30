@@ -1,0 +1,95 @@
+---
+title: "F26_Motor"
+output: pdf_document
+author: "Cap Rock"
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+require(tidyverse)
+require(mosaic)
+
+- Reading in all of the data we will use later:
+
+```{r}
+setwd("./F26_MotorRaw")
+m2016 = read.csv("./texas_motorcycle_crash_data_2016.csv") 
+m2017 = read.csv("./texas_motorcycle_crash_data_2017.csv") 
+m2018 = read.csv("./texas_motorcycle_crash_data_2018.csv")
+m2019 = read.csv("./texas_motorcycle_crash_data_2019.csv") 
+m2020 = read.csv("./texas_motorcycle_crash_data_2020.csv")
+m2021 = read.csv("./texas_motorcycle_crash_data_2021.csv") 
+m2022 = read.csv("./texas_motorcycle_crash_data_2022.csv")
+m2023 = read.csv("./texas_motorcycle_crash_data_2023.csv") 
+m2024 = read.csv("./texas_motorcycle_crash_data_2024.csv") 
+m2025 = read.csv("./texas_motorcycle_crash_data_2025.csv")
+m2026 = read.csv("./texas_motorcycle_crash_data_2026.csv") 
+```
+
+- Binding rows
+- A collection of conversions of character strings to NA values. 
+- 98 explain in narrative is not in the dataset, so acts as another NA Value. There is nothing in the dataset that explains in narrative, so we cannot use them.
+
+```{r}
+MotorTotal = bind_rows(m2016, m2017, m2018,
+                       m2019, m2020, m2021,
+                       m2022, m2023, m2024,
+                       m2025, m2026)
+
+MotorTotal[MotorTotal == "No Data"] = NA
+
+MotorTotal$Speed.Limit[MotorTotal$Speed.Limit == -1] = NA
+
+MotorTotal$Crash.Severity[MotorTotal$Crash.Severity == "99 - UNKNOWN"] = NA
+
+MotorTotal$Surface.Condition[MotorTotal$Surface.Condition %in% c("98 - OTHER (EXPLAIN IN NARRATIVE)", "99 - UNKNOWN")] = NA
+
+MotorTotal$Weather.Condition[MotorTotal$Weather.Condition %in% c("98 - OTHER (EXPLAIN IN NARRATIVE)", "99 - UNKNOWN")] = NA
+
+MotorTotal$Person.Injury.Severity[MotorTotal$Person.Injury.Severity == "99 - UNKNOWN"] = NA
+
+MotorTotal$Person.Type[MotorTotal$Person.Type %in% c("98 - OTHER (EXPLAIN IN NARRATIVE)", "99 - UNKNOWN")] = NA
+```
+
+- Ends up unfiltered as N = 184842
+- The rest of the data cleaning is below:
+
+```{r}
+MotorTotalFiltered = MotorTotal %>%
+  # Getting rid of redundant or overly complicated/defunct variables
+  select(-Average.Daily.Traffic.Year, -Fatal.Crash.Flag,
+         -Latitude, -Longitude, -Surface.Type,
+         -City, -Crash.Number, -Highway.Lane.Design, -Highway.Number,
+         -Highway.System, -Percentage.of.Combo.Truck.Average.Daily.Traffic,
+         -Percentage.of.Single.Unit.Truck.Average.Daily.Traffic, -Street.Name, -Street.Number,
+         -Person.Injury.Severity, -Average.Daily.Traffic.Amount) %>%
+  # Cuts some outliers (<100) of very odd speed limits
+  # Filters to only include drivers and passengers of motorcycle vehicles.
+  # This is where the majority of the Ns are cut
+  filter(Speed.Limit %% 5 == 0,
+         Person.Type %in% c("5 - DRIVER OF MOTORCYCLE TYPE VEHICLE", "6 - PASSENGER/OCCUPANT ON MOTORCYCLE TYPE VEHICLE")) %>%
+  # Getting rid of NA values
+  filter(!is.na(Crash.Severity),
+         !is.na(Surface.Condition),
+         !is.na(Weather.Condition),
+         !is.na(Person.Age)) %>%
+  # Adding some dummy variables that decrease the file size for exporting and give us our dependent var
+  mutate(DriverDummy = ifelse(Person.Type == "5 - DRIVER OF MOTORCYCLE TYPE VEHICLE", 1, 0),
+         TollDummy = ifelse(Toll.Road.Flag == "YES", 1, 0),
+         IntersectionDummy = ifelse(At.Intersection.Flag == "true", 1, 0),
+         Injury.Severity = ifelse(Crash.Severity %in% c("N - NOT INJURED",
+                                                               "B - SUSPECTED MINOR INJURY",
+                                                               "C - POSSIBLE INJURY"), "MinorInjury",
+                                         ifelse(Crash.Severity %in% c("K - FATAL INJURY",
+                                                                      "A - SUSPECTED SERIOUS INJURY"), "MajorInjury", "Unknown"))) %>%
+  # Anything else here was deliberated as likely not necessary to our analysis in the same way the above -selects were.
+  select(-Person.Type, -Person.Death.Count, -Hour.of.Day, -County,
+         -Toll.Road.Flag, -At.Intersection.Flag)
+
+write.csv(MotorTotalFiltered, "./MotorTotal.csv")
+```
+
