@@ -1,0 +1,578 @@
+---
+title: "Predicting LinkedIn Salaries"
+author: "Bell, Hatcher, Lackershire"
+date: "2026-12-18"
+output:
+  word_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+library(tidyverse)
+library(lubridate)
+library(leaps)
+```
+
+Although laws on salary transparency have made pay more digitally available, there are still lots of blank compensation postings and a lack of transparency on what determines salary. Our goal was to figure out which predictors most accurately predict salaries. In this analysis, we used the 2023–2024 LinkedIn Job Postings dataset (123,849 raw listings, webscraped) to predict US salaries. 
+
+```{r, include = FALSE}
+linkedin_postings <- read_csv("~/Final Project/postings.csv")
+
+max_years <- 15
+
+word_to_num <- c(
+  "one" = 1, "two" = 2, "three" = 3, "four" = 4, "five" = 5,
+  "six" = 6, "seven" = 7, "eight" = 8, "nine" = 9, "ten" = 10
+)
+
+extract_min_years <- function(text_vec, cutoff = max_years) {
+  pat_before <- "(?:at least|minimum(?: of)?|min\\.?|over|more\\s+than)?\\s*(\\d{1,2})(?:\\s*(?:-|–|to|\\+)\\s*\\d{1,2})?\\s*\\+?\\s*(?:years?|yrs?)(?:\\s+of)?(?:\\s+[a-z0-9/&-]+){0,4}\\s+(?:experience|exp\\b|background)"
+  m1 <- str_match(text_vec, pat_before)[, 2]
+
+  pat_after <- "(?:experience|exp\\b)\\s*(?::|-|of|with)?\\s*(?:at least|minimum(?: of)?|min\\.?|over|more than)?\\s*(\\d{1,2})(?:\\s*(?:-|–|to|\\+)\\s*\\d{1,2})?\\s*\\+?\\s*(?:years?|yrs?)\\b"
+  m2 <- str_match(text_vec, pat_after)[, 2]
+
+  pat_word <- "\\b(one|two|three|four|five|six|seven|eight|nine|ten)\\b\\s*\\+?\\s*(?:years?|yrs?)(?:\\s+of)?(?:\\s+[a-z0-9/&-]+){0,4}\\s+(?:experience|exp\\b|background)"
+  w_raw <- str_match(text_vec, pat_word)[, 2]
+  m3 <- unname(word_to_num[w_raw])
+
+  yrs <- coalesce(suppressWarnings(as.numeric(m1)), suppressWarnings(as.numeric(m2)), m3)
+  if_else(yrs > cutoff, NA_real_, yrs)
+}
+
+job_postings <- linkedin_postings %>%
+  rename(standard_salary = normalized_salary) %>%
+  filter(
+    formatted_work_type == "Full-time",
+    !is.na(standard_salary),
+    standard_salary >= 15800,
+    standard_salary < 500000,
+    !is.na(title),
+    !is.na(description)
+  ) %>%
+  mutate(
+    LogSalary = log(standard_salary),
+    remote_allowed = replace_na(remote_allowed, 0),
+    job_category = case_when(
+      str_detect(title, regex("software|developer|engineer|programmer", ignore_case = TRUE)) ~ "Engineering",
+      str_detect(title, regex("finance|financial|accountant|accounting|analyst", ignore_case = TRUE)) ~ "Finance",
+      str_detect(title, regex("nurse|physician|therapist|medical|clinical|health", ignore_case = TRUE)) ~ "Healthcare",
+      str_detect(title, regex("sales|account executive|business development", ignore_case = TRUE)) ~ "Sales",
+      str_detect(title, regex("marketing|advertising|brand|social media", ignore_case = TRUE)) ~ "Marketing",
+      str_detect(title, regex("teacher|professor|instructor|education", ignore_case = TRUE)) ~ "Education",
+      TRUE ~ "Other"
+    ),
+    State = str_extract(location, "[A-Z]{2}$"),
+    State = case_when(
+      !is.na(State) ~ State,
+      str_detect(location, regex("Greater Dallas|Greater Houston|Greater Austin|Dallas|Texas", TRUE)) ~ "TX",
+      str_detect(location, regex("Greater Des Moines", TRUE)) ~ "IA",
+      str_detect(location, regex("Greater Chicago", TRUE)) ~ "IL",
+      str_detect(location, regex("Greater Atlanta|Atlanta", TRUE)) ~ "GA",
+      str_detect(location, regex("Greater Boston", TRUE)) ~ "MA",
+      str_detect(location, regex("Greater Seattle", TRUE)) ~ "WA",
+      str_detect(location, regex("United States", TRUE)) ~ "US",
+      str_detect(location, regex("New York", TRUE)) ~ "NY",
+      str_detect(location, regex("Los Angeles|San Francisco|San Diego", TRUE)) ~ "CA",
+      str_detect(location, regex("Oregon", TRUE)) ~ "OR",
+      str_detect(location, regex("Baltimore", TRUE)) ~ "MD",
+      str_detect(location, regex("St\\. Louis", TRUE)) ~ "MO",
+      str_detect(location, regex("Miami|Orlando", TRUE)) ~ "FL",
+      str_detect(location, regex("Denver", TRUE)) ~ "CO",
+      str_detect(location, regex("Ohio", TRUE)) ~ "OH",
+      str_detect(location, regex("Minne", TRUE)) ~ "MN",
+      str_detect(location, regex("Salt Lake", TRUE)) ~ "UT",
+      str_detect(location, regex("Detroit", TRUE)) ~ "MI",
+      str_detect(location, regex("Phoenix", TRUE)) ~ "AZ",
+      str_detect(location, regex("South Carolina", TRUE)) ~ "SC",
+      TRUE ~ "US"
+    ),
+    ExperienceLevel = trimws(as.character(formatted_experience_level)),
+    ExperienceLevel = if_else(
+      is.na(ExperienceLevel) | ExperienceLevel %in% c("", "NA"),
+      "Unknown",
+      ExperienceLevel
+    ),
+    HighCostLocation = as.integer(str_detect(
+      location,
+      regex(
+        "San Francisco|San Jose|New York City|New York, NY|Seattle|Boston|Los Angeles|Bay Area",
+        ignore_case = TRUE
+      )
+    ))
+  )
+
+txt_description <- str_to_lower(job_postings$description)
+txt_title       <- str_to_lower(job_postings$title)
+
+job_postings <- job_postings %>%
+  mutate(
+    years_experience = extract_min_years(txt_description, cutoff = max_years),
+    field_tech = str_detect(txt_description, "\\b(software|developer|engineer|data scientist|data analyst|business analyst|programmer|it support|help desk|cybersecurity|devops|cloud|systems admin)\\b"),
+    field_finance = str_detect(txt_description, "\\b(finance|financial|accounting|accountant|auditor|audit|tax|payroll|stock broker|investment|wealth|underwriter)\\b"),
+    field_healthcare = str_detect(txt_description, "\\b(health|healthcare|medical|nurse|rn|lpn|clinical|clinician|therapist|counselor|credentialing|patient|pharmacy|pharmacist|dental|wellness)\\b"),
+    field_sales = str_detect(txt_description, "\\b(sales|account executive|business development|commission|broker|insurance agent|territory|quota)\\b"),
+    field_customer_service = str_detect(txt_description, "\\b(customer service|customer support|client relations|call center|representative|reservationist|guest services)\\b"),
+    field_admin = str_detect(txt_description, "\\b(administrative|admin|clerk|receptionist|assistant|secretary|coordinator|office operations)\\b"),
+    field_hospitality = str_detect(txt_description, "\\b(restaurant|hospitality|culinary|chef|cook|server|bartender|hotel|dining|food service|banquet)\\b"),
+    field_trades_labor = str_detect(txt_description, "\\b(hvac|technician|mechanic|electrician|plumber|laborer|mover|hauler|warehouse|construction|roofing|inspector|maintenance|wiring|low voltage)\\b"),
+    field_education = str_detect(txt_description, "\\b(teacher|teaching|instructor|faculty|professor|montessori|educator|school|curriculum|student|tutor|childcare)\\b"),
+    field_legal = str_detect(txt_description, "\\b(attorney|lawyer|legal|paralegal|counsel|litigation|trusts|estates|compliance)\\b")
+  ) %>%
+  mutate(
+    field_other = !if_any(
+      c(
+        field_tech, field_finance, field_healthcare, field_sales,
+        field_customer_service, field_admin, field_hospitality,
+        field_trades_labor, field_education, field_legal
+      ),
+      ~ coalesce(., FALSE)
+    ),
+    skill_prog_lang = str_detect(txt_description, "\\b(python|r|sql|java|c\\+\\+|c#|javascript|typescript|js|ts|scala|sas|stata|matlab|golang|go|rust|ruby|php|bash|shell)\\b"),
+    skill_business  = str_detect(txt_description, "\\b(excel|spreadsheets|vlookup|xlookup|pivot tables?|tableau|power bi|powerbi|looker|salesforce|crm|hubspot|zoho|quickbooks|sap|erp|project management|agile|scrum|forecasting|budgeting|reporting|kpi|kpis)\\b"),
+    skill_ai        = str_detect(txt_description, "\\b(machine learning|artificial intelligence|deep learning|llm)\\b"),
+    skill_cloud     = str_detect(txt_description, "\\b(aws|azure|google cloud|kubernetes|docker)\\b"),
+    skill_sql       = str_detect(txt_description, "\\bsql\\b"),
+    work_clearance  = str_detect(txt_description, "\\b(security clearance|secret clearance|top secret)\\b"),
+    level_entry      = str_detect(txt_description, "\\b(entry level|junior|jr\\.?|intern|internship|associate|trainee|apprentice)\\b"),
+    level_senior     = str_detect(txt_description, "\\b(senior|sr\\.?|lead|principal|staff)\\b"),
+    level_management = str_detect(txt_description, "\\b(manager|director|vp|vice president|head of|supervisor|supervises)\\b"),
+    work_remote  = str_detect(txt_description, "\\b(remote|work from home|wfh|virtual)\\b"),
+    work_hybrid  = str_detect(txt_description, "\\bhybrid\\b"),
+    req_bachelor = str_detect(txt_description, "\\b(bachelor|b\\.s\\.?|b\\.a\\.?|bs|ba|undergraduate|college degree)\\b"),
+    req_master   = str_detect(txt_description, "\\b(master|m\\.s\\.?|mba|graduate degree)\\b"),
+    req_phd      = str_detect(txt_description, "\\b(phd|ph\\.d\\.?|doctorate)\\b"),
+    req_license  = str_detect(txt_description, "\\b(licensure|professional license|active license|state license)\\b"),
+    req_certification = str_detect(txt_description, "\\b(certification|cpa|cfa|pmp|cissp|ccna)\\b"),
+    req_highschool = str_detect(txt_description, "\\b(high school diploma|ged)\\b"),
+    req_associate  = str_detect(txt_description, "associate.?s? degree"),
+    title_senior_flag  = str_detect(txt_title, "\\b(senior|sr\\.?|lead|principal|staff)\\b"),
+    title_manager_flag = str_detect(txt_title, "\\b(manager|assitant manager|assistant manager|director|vp|vice president|head)\\b"),
+    title_exec_flag    = str_detect(txt_title, "\\b(executive|chief|ceo|coo|cfo|cto|partner|founder)\\b"),
+    title_entry_flag   = str_detect(txt_title, "\\b(entry|junior|jr\\.?|intern|associate|trainee|apprentice)\\b"),
+    title_eng          = str_detect(txt_title, "\\b(engineer|developer|programmer|architect|validation engineer|building engineer)\\b"),
+    title_data         = str_detect(txt_title, "\\b(data|analyst|analytics|bi\\b|scientist)\\b"),
+    title_sales_col    = str_detect(txt_title, "\\b(sales|account executive|business development|rep\\b|advisor|consultant)\\b"),
+    title_mktg         = str_detect(txt_title, "\\b(marketing|copywriter|social media|brand|communications)\\b"),
+    title_fin          = str_detect(txt_title, "\\b(finance|financial|accounting|accountant|payroll|tax|bookkeeper)\\b"),
+    title_leg          = str_detect(txt_title, "\\b(attorney|lawyer|legal|paralegal|counsel)\\b"),
+    title_supp         = str_detect(txt_title, "\\b(customer service|support|client relations|reservationist|coordinator|clerk|admin|assistant|receptionist)\\b"),
+    title_med          = str_detect(txt_title, "\\b(nurse|rn|medical|clinical|healthcare|doctor|pharmacy|therapist|counselor|mental health)\\b"),
+    title_hosp         = str_detect(txt_title, "\\b(restaurant|hospitality|chef|cook|server|bartender|food|dining|barista)\\b"),
+    title_trades       = str_detect(txt_title, "\\b(technician|mechanic|laborer|mover|hauler|crew member|inspector|driver|installer)\\b"),
+    title_edu          = str_detect(txt_title, "\\b(teacher|instructor|montessori|guide|educator|tutor|professor)\\b"),
+    title_creative     = str_detect(txt_title, "\\b(designer|interior designer|producer|creative|writer|editor|worship leader)\\b"),
+    title_training     = str_detect(txt_title, "\\b(trainer|training)\\b"),
+    title_rem          = str_detect(txt_title, "\\b(remote|virtual)\\b"),
+    title_director     = str_detect(txt_title, "\\bdirector\\b"),
+    title_physician    = str_detect(txt_title, "\\b(physician|surgeon|psychiatrist)\\b"),
+    title_nurse        = str_detect(txt_title, "\\b(nurse|rn|lpn)\\b"),
+    title_software     = str_detect(txt_title, "\\b(software|developer|programmer)\\b"),
+    title_scientist    = str_detect(txt_title, "\\b(scientist|researcher)\\b")
+  ) %>%
+  select(-any_of("work_type")) %>%
+  mutate(
+    across(
+      c(
+        starts_with("field_"), starts_with("skill_"), starts_with("level_"),
+        starts_with("work_"), starts_with("req_"), starts_with("title_")
+      ),
+      ~ as.integer(coalesce(., FALSE))
+    )
+  ) %>%
+  filter(!is.na(years_experience)) %>%
+  select(
+    LogSalary,
+    years_experience,
+    ExperienceLevel,
+    job_category,
+    State,
+    HighCostLocation,
+    remote_allowed,
+    starts_with("title_"),
+    starts_with("skill_"),
+    starts_with("req_"),
+    starts_with("level_"),
+    starts_with("work_"),
+    starts_with("field_")
+  )
+```
+
+## Data Cleaning & Feature Engineering
+
+In order for us to create a model for full-time salaries that's accurate, we filtered the dataset to only full-time jobs with non-na titles, non-na descriptions, and salaries between 15,800 (federal minimum wage) and 500,000. If we remove salaries higher than 500,000 we're able to prevent extreme executive outliers and human error with the data entry from skewing our regression lines. Because salaries are heavily right-skewed, we took the natural log (`LogSalary`) so the distribution is closer to normal and model coefficients can be looked at as percentage changes.
+
+After that we were able to use regular expressions to convert all our unstructured job titles and descriptions into indicator variables for job sectors like tech, finance, and healthcare. We also did this for seniority levels, required degrees, and technical skills. We also grabbed the minimum years of experience required and got rid of postings where experience wasn't given or was greater than 15 years so our model wouldn't treat missing values as zero.
+
+### Exploratory Graphs
+
+```{r eda-plots, echo=FALSE, fig.width=10, fig.height=8}
+par(mfrow = c(2, 2), mar = c(7, 4.5, 3, 2))
+
+plot(
+  LogSalary ~ years_experience,
+  data = job_postings,
+  main = "Log Salary vs. Years of Experience",
+  xlab = "Minimum Years of Experience",
+  ylab = "Log(Salary)",
+  pch = 16,
+  col = rgb(0, 0, 0, 0.2)
+)
+
+par(mar = c(8, 4.5, 3, 2))
+boxplot(
+  LogSalary ~ ExperienceLevel,
+  data = job_postings,
+  main = "Log Salary by Experience Level",
+  xlab = "",
+  ylab = "Log(Salary)",
+  las = 2,
+  cex.axis = 0.85
+)
+mtext("Experience Level", side = 1, line = 6.5, cex = 0.85)
+
+boxplot(
+  LogSalary ~ job_category,
+  data = job_postings,
+  main = "Log Salary by Job Category",
+  xlab = "",
+  ylab = "Log(Salary)",
+  las = 2,
+  cex.axis = 0.85
+)
+mtext("Job Category", side = 1, line = 6.5, cex = 0.85)
+
+par(mar = c(6, 4.5, 3, 2))
+boxplot(
+  LogSalary ~ title_eng,
+  data = job_postings,
+  main = "Log Salary by Engineering Title Flag",
+  xlab = "title_eng (0 = No, 1 = Yes)",
+  ylab = "Log(Salary)"
+)
+```
+
+### What the Exploratory Graphs Tell Us
+
+- **Experience vs. Log Salary:** We can see from the scatterplot that as required years of experience increase, `LogSalary` increases too which results in an upward trend. The positive correlation here tells us that a linear term for experience would make the most sense in this case.
+- **Seniority & Job Category:** We can also see from our boxplots that median pay increases slowly across our levels of experience (from Entry-level up through Director and Executive roles). Across all of our job fields, Engineering and Finance make more money than Education or service roles, and jobs that mention engineering in the title also have a higher median salary than non-engineering jobs.
+- **Checking Indicator Correlations:** Because we created lots of indicators from the titles and descriptions provided, we checked for pairs with correlations above 0.75. This helped us catch overlapping keywords early so redundant variables wouldn't inflate our standard errors later on.
+
+```{r, include = FALSE}
+cor(job_postings$LogSalary, job_postings$years_experience)
+
+indicator_data <- job_postings %>%
+  select(
+    starts_with("title_"),
+    starts_with("field_"),
+    starts_with("skill_"),
+    starts_with("req_"),
+    starts_with("level_"),
+    starts_with("work_")
+  ) %>%
+  select(where(is.numeric)) %>%
+  select(where(~ sd(.x, na.rm = TRUE) > 0))
+
+cor_matrix <- cor(indicator_data, use = "pairwise.complete.obs")
+which(abs(cor_matrix) > 0.75 & upper.tri(cor_matrix), arr.ind = TRUE)
+```
+
+# Training and Testing Data Split
+
+```{r}
+set.seed(123)
+
+train_index <- sample(1:nrow(job_postings), size = round(0.80 * nrow(job_postings)))
+train_data  <- job_postings[train_index, ]
+test_data   <- job_postings[-train_index, ]
+```
+
+Before fitting any models, we split our cleaned dataset into an 80% training set and a 20% testing set using `set.seed(123)`. Training on 80% of the postings and holding out 20% lets us check how well our model actually predicts salaries on new job listings it hasn't seen before.
+
+```{r, include = FALSE}
+TitleModel <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience +
+    State +
+    HighCostLocation +
+    remote_allowed +
+    work_hybrid +
+    title_senior_flag +
+    title_manager_flag +
+    title_exec_flag +
+    title_entry_flag +
+    title_director +
+    title_eng +
+    title_data +
+    title_sales_col +
+    title_mktg +
+    title_fin +
+    title_leg +
+    title_supp +
+    title_med +
+    title_hosp +
+    title_trades +
+    title_edu +
+    title_creative +
+    title_training +
+    title_physician +
+    title_nurse +
+    title_software +
+    title_scientist +
+    skill_prog_lang +
+    skill_business +
+    skill_ai +
+    skill_cloud +
+    skill_sql +
+    req_highschool +
+    req_associate +
+    req_bachelor +
+    req_master +
+    req_phd +
+    req_license +
+    req_certification +
+    work_clearance,
+  data = train_data
+)
+```
+
+# Original Best Subsets
+
+```{r fig.width=14, fig.height=10, echo = FALSE}
+df_full <- model.frame(TitleModel)
+
+df_no_state <- df_full %>%
+  select(-State)
+
+df_state <- df_full %>%
+  select(LogSalary, State)
+
+BestSubsetsNoSt <- regsubsets(
+  LogSalary ~ .,
+  data = df_no_state,
+  nvmax = 20,
+  nbest = 3,
+  method = "forward"
+)
+
+BestSubsetsSt <- regsubsets(
+  LogSalary ~ .,
+  data = df_state,
+  nvmax = 20,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mfrow = c(2, 1), mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsNoSt, scale = "adjr2", cex.axis = 0.7, las = 2)
+plot(BestSubsetsSt, scale = "adjr2", cex.axis = 0.55, las = 2)
+```
+
+If we run our best subsets on every single state at once we end up with pretty unreadable plots and it also slows down our computation. To account for this we decided to implement forward selection separately on `State` and the other predictors. If we look at the state subset plot, ten locations (`CA`, `DC`, `IL`, `MA`, `NJ`, `NY`, `TX`, `US`, `VA`, and `WA`) show the biggest increase in salary, so we grouped them into a single indicator next to our `HighCostLocation` flag for the major metro areas.
+
+```{r fig.width=14, fig.height=7, echo = FALSE}
+ReducedModel <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience +
+    I(State %in% c("CA", "DC", "IL", "MA", "NJ", "NY", "TX", "US", "VA", "WA")) +
+    HighCostLocation +
+    remote_allowed +
+    work_hybrid +
+    title_senior_flag +
+    title_manager_flag +
+    title_exec_flag +
+    title_entry_flag +
+    title_director +
+    title_eng +
+    title_data +
+    title_sales_col +
+    title_fin +
+    title_leg +
+    title_supp +
+    title_med +
+    title_hosp +
+    title_trades +
+    title_physician +
+    title_nurse +
+    title_software +
+    skill_business +
+    skill_ai +
+    skill_cloud +
+    skill_sql +
+    req_highschool +
+    req_associate +
+    req_master +
+    req_phd +
+    req_license +
+    work_clearance,
+  data = train_data
+)
+
+df_reduced <- model.frame(ReducedModel)
+
+BestSubsetsCombined <- regsubsets(
+  LogSalary ~ .,
+  data = df_reduced,
+  nvmax = 20,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsCombined, scale = "adjr2", cex.axis = 0.7, las = 2)
+```
+
+Ou original reduced model includes as many variables as we can in order to maximize our adjusted $R^2$, which lead to adjusted $R^2 = 0.58.$. This still included many variables, so we wanted to see how many we could take out while still having a high adjusted $R^2$.
+
+```{r fig.width=14, fig.height=6.5, echo = FALSE}
+MoreReducedModel <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience +
+    title_nurse +
+    title_software +
+    skill_business +
+    req_master +
+    req_phd +
+    req_license,
+  data = train_data
+)
+
+df_more_reduced <- model.frame(MoreReducedModel)
+
+BestSubsetsMoreReduced <- regsubsets(
+  LogSalary ~ .,
+  data = df_more_reduced,
+  nvmax = 20,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsMoreReduced, scale = "adjr2", cex.axis = 0.7, las = 2)
+```
+
+To see how much we could actually make our model simpler, we tested `MoreReducedModel` with only eight predictors which included experience, nursing and software titles, business skills, and advanced degrees/licenses. Although these variables are strong predictors on their own, adjusted $R^2$ drops significantly compared to `Reduced2Model`, which indicates that location and broader seniority/role flags still add meaningful predictive power.
+
+```{r fig.width=14, fig.height=6, echo = FALSE}
+BareReducedModel <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience,
+  data = train_data
+)
+
+df_bare <- model.frame(BareReducedModel)
+
+BestSubsetsBare <- regsubsets(
+  LogSalary ~ .,
+  data = df_bare,
+  nvmax = 20,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsBare, scale = "adjr2", cex.axis = 0.7, las = 2)
+```
+We also built `BareReducedModel` using just `ExperienceLevel` and `years_experience` to see how much work experience by itself does. Those 2 variables together get us to an adjusted $R^2$ of 0.41 which means experience by itself explains about 41% of the variation in log salary, and then adding role, location, and degree indicators in `Reduced2Model`, the model ended up choosing, increases that to about 0.58.
+
+### Interaction Terms
+
+We tested lots of interaction terms including `years_experience` paired with seniority flags, degrees, and job types, as well as AI skills paired with engineering and data roles—to see if experience or AI skills pay differently depending on the job. Even though a few interaction terms stayed in the forward selection plot, they honestly barely moved our adjusted $R^2$, so we left them out to keep the model simpler and easier to interpret.
+
+```{r fig.width=14, fig.height=7, echo = FALSE}
+InteractionModel <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience +
+    HighCostLocation +
+    title_senior_flag +
+    title_manager_flag +
+    title_exec_flag +
+    title_eng +
+    title_data +
+    title_leg +
+    title_supp +
+    title_physician +
+    title_nurse +
+    skill_ai +
+    req_highschool +
+    req_master +
+    req_phd +
+    years_experience:title_senior_flag +
+    years_experience:title_manager_flag +
+    years_experience:title_exec_flag +
+    years_experience:req_highschool +
+    years_experience:req_master +
+    years_experience:req_phd +
+    skill_ai:title_eng +
+    skill_ai:title_data +
+    years_experience:title_eng +
+    years_experience:title_data +
+    years_experience:title_leg +
+    years_experience:title_supp +
+    years_experience:title_physician +
+    years_experience:title_nurse,
+  data = train_data
+)
+
+df_int <- model.frame(InteractionModel)
+interaction_formula <- formula(InteractionModel)
+
+BestSubsetsInteraction <- regsubsets(
+  interaction_formula,
+  data = df_int,
+  nvmax = 40,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsInteraction, scale = "adjr2", cex.axis = 0.65, las = 2)
+```
+
+## Optimal Best Subsets
+
+```{r fig.width=14, fig.height=7, echo = FALSE}
+Reduced2Model <- lm(
+  LogSalary ~
+    ExperienceLevel +
+    years_experience +
+    I(State %in% c("CA", "DC", "IL", "MA", "NJ", "NY", "TX", "US", "VA", "WA")) +
+    HighCostLocation +
+    title_senior_flag +
+    title_manager_flag +
+    title_exec_flag +
+    title_eng +
+    title_data +
+    title_leg +
+    title_supp +
+    title_physician +
+    title_nurse +
+    skill_ai +
+    req_highschool +
+    req_master +
+    req_phd,
+  data = train_data
+)
+
+df_reduced2 <- model.frame(Reduced2Model)
+
+BestSubsetsReduced2 <- regsubsets(
+  LogSalary ~ .,
+  data = df_reduced2,
+  nvmax = 25,
+  nbest = 3,
+  method = "forward"
+)
+
+par(mar = c(8.5, 6.5, 2.5, 2))
+plot(BestSubsetsReduced2, scale = "adjr2", cex.axis = 0.7, las = 2)
+```
+
+This model ended up being the most optimal that we found. It has an $R^2$ of 0.58. We chose this threshold because adding in more variables doesn't seem like it produces a much better model than 0.58. Therefore, we removed the ones that did not appear to have statistical significance. We decided not to go below 0.58 and continue removing variables because most of the remaining variables have a similar level of significance and change the $R^2$ a similar amount when we got rid of them. If we only removed a few then the threshold line would be more arbitrary. If we kept removing until we saw a significant drop we'd basically have to continue removing variables until we only had two left, and an $R^2$ of 0.41. We're aiming for the best model, which in this case means it is slightly more complicated but has the highest accuracy we could achieve within reason.
