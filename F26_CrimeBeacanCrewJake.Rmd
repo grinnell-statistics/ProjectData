@@ -1,0 +1,502 @@
+---
+title: "Final Project Data Clean"
+author: "Beacan, Jake, and Crew"
+date: "2026-12-01"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1.
+```{r}
+library(dplyr)
+library(readxl)
+
+# Finds a file anywhere inside F26_CrimeRaw by its table name
+read_acs <- function(name, ...) {
+  f <- list.files("F26_CrimeRaw",
+                  pattern = paste0(name, "-Data\\.csv$"),
+                  recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("Can't find a file for ", name)
+  read.csv(f[1], ...)
+}
+
+# Census ACS 2024 5-Year tables
+vacancy  <- read_acs("ACSDT5Y2024.B25002", fileEncoding = "UTF-8-BOM")
+tenure   <- read_acs("ACSDT5Y2024.B25003")
+rent     <- read_acs("ACSDT5Y2024.B25070")
+mobility <- read_acs("ACSDT5Y2024.B07003")
+income   <- read_acs("ACSDT5Y2024.B19013")
+poverty  <- read_acs("ACSST5Y2024.S1701")
+educ     <- read_acs("ACSST5Y2024.S1501")
+employ   <- read_acs("ACSST5Y2024.S2301")
+
+# FBI 2024 crime by city
+fbiraw <- read_excel("CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2024.xlsx",
+                     skip = 3)
+```
+
+2.
+```{r}
+acsraw <- vacancy %>%
+  select(GEO_ID, NAME, B25002_001E, B25002_003E) %>%
+  left_join(select(tenure, GEO_ID, B25003_001E, B25003_003E), by = "GEO_ID") %>%
+  left_join(select(rent, GEO_ID, B25070_001E, B25070_007E, B25070_008E,
+                   B25070_009E, B25070_010E, B25070_011E), by = "GEO_ID") %>%
+  left_join(select(mobility, GEO_ID, B07003_001E, B07003_004E), by = "GEO_ID") %>%
+  left_join(select(income, GEO_ID, B19013_001E), by = "GEO_ID") %>%
+  left_join(select(poverty, GEO_ID, S1701_C03_001E), by = "GEO_ID") %>%
+  left_join(select(educ, GEO_ID, S1501_C02_015E), by = "GEO_ID") %>%
+  left_join(select(employ, GEO_ID, S2301_C04_001E), by = "GEO_ID")
+
+acsraw <- acsraw[-1, ]   # removal of the label row
+nrow(acsraw)
+head(acsraw)
+```
+3. 
+```{r}
+acsnum <- acsraw %>%
+  mutate(across(B25002_001E:S2301_C04_001E, ~ as.numeric(gsub("[^0-9.]", "", .x))))
+
+str(acsnum)
+colSums(is.na(acsnum))
+nrow(acsnum)
+```
+
+4.
+```{r}
+acsclean <- acsnum %>%
+  mutate(State = sub(".*, ", "", NAME),
+         City  = sub(", [^,]*$", "", NAME),
+         City  = sub(" (city|town|village|municipality|borough|CDP|urban county|consolidated government.*|metropolitan government.*|unified government.*)( \\(balance\\))?$", "", City),
+         VacancyRate  = B25002_003E / B25002_001E * 100,
+         PctRenter    = B25003_003E / B25003_001E * 100,
+         RentBurden   = (B25070_007E + B25070_008E + B25070_009E + B25070_010E) /
+                        (B25070_001E - B25070_011E) * 100,
+         PctMoved     = (B07003_001E - B07003_004E) / B07003_001E * 100,
+         MedHHIncome  = B19013_001E,
+         PovertyRate  = S1701_C03_001E,
+         PctBachelors = S1501_C02_015E,
+         UnempRate    = S2301_C04_001E,
+         ACSPop       = B07003_001E) %>%
+  filter(State != "Puerto Rico", !grepl("CDP", NAME)) %>%
+  select(GEO_ID, City, State, ACSPop, PovertyRate, UnempRate, MedHHIncome,
+         PctBachelors, VacancyRate, RentBurden, PctRenter, PctMoved)
+
+sum(grepl("Puerto Rico", acsnum$NAME))  # This line shows how many Puerto Rico rows were removed
+sum(grepl("CDP", acsnum$NAME) & !grepl("Puerto Rico", acsnum$NAME))  # This line shows how many CDPs were removed
+nrow(acsclean)
+colSums(is.na(acsclean))
+head(acsclean)
+```
+
+5.
+```{r}
+fbiclean <- fbiraw[, 1:12]
+names(fbiclean) <- c("State", "City", "Population", "ViolentCrime", "Murder", "Rape",
+                "Robbery", "AggAssault", "PropertyCrime", "Burglary", "Larceny", "MVTheft")
+
+fbiclean <- fbiclean %>%
+  filter(!is.na(City)) %>%
+  mutate(State = tools::toTitleCase(tolower(gsub("[0-9]+$", "", State))),
+         City  = gsub("[0-9]+$", "", City))
+
+nrow(fbiclean)
+colSums(is.na(fbiclean))
+head(fbiclean)
+```
+
+6.
+```{r}
+# A few big cities have different names in the FBI file
+fbiclean <- fbiclean %>%
+  mutate(City = case_when(
+    City == "Metropolitan Nashville Police Department" ~ "Nashville-Davidson",
+    City == "Charlotte-Mecklenburg"                    ~ "Charlotte",
+    City == "Lexington" & State == "Kentucky"          ~ "Lexington-Fayette",
+    City == "West Valley" & State == "Utah"            ~ "West Valley City",
+    City == "Camden County Police Department"          ~ "Camden",
+    TRUE ~ City))
+
+crime <- inner_join(acsclean, fbiclean, by = c("City", "State"))
+
+nrow(acsclean) - nrow(crime) # This line shows the number of no FBI matches that were removed
+nrow(crime)
+colSums(is.na(crime))
+crime %>% count(City, State) %>% filter(n > 1)
+```
+
+7.
+```{r}
+crimeclean <- crime %>%
+  filter(Population >= 20000,
+         Population / ACSPop > 0.75,
+         Population / ACSPop < 1.33)
+
+crime20 <- crime %>% filter(Population >= 20000)
+sum(crime$Population < 20000) # This line counts how many populations under 20,000 were removed
+nrow(crime20)
+sum(crime20$Population / crime20$ACSPop <= 0.75 |
+    crime20$Population / crime20$ACSPop >= 1.33)  # This is the populations that are removed due to mismatch between datasets
+nrow(crimeclean)
+colSums(is.na(crimeclean))
+crimeclean %>% count(City, State) %>% filter(n > 1)
+```
+
+8.
+```{r}
+northeast <- c("Connecticut", "Maine", "Massachusetts", "New Hampshire", "Rhode Island",
+               "Vermont", "New Jersey", "New York", "Pennsylvania")
+midwest   <- c("Illinois", "Indiana", "Michigan", "Ohio", "Wisconsin", "Iowa", "Kansas",
+               "Minnesota", "Missouri", "Nebraska", "North Dakota", "South Dakota")
+south     <- c("Delaware", "District of Columbia", "Florida", "Georgia", "Maryland",
+               "North Carolina", "South Carolina", "Virginia", "West Virginia", "Alabama",
+               "Kentucky", "Mississippi", "Tennessee", "Arkansas", "Louisiana", "Oklahoma", "Texas")
+
+crimerates <- crimeclean %>%
+  mutate(Region = case_when(State %in% northeast ~ "Northeast",
+                            State %in% midwest   ~ "Midwest",
+                            State %in% south     ~ "South",
+                            TRUE                 ~ "West"),
+         ViolentCrimeRate  = ViolentCrime  / Population * 100000,
+         PropertyCrimeRate = PropertyCrime / Population * 100000,
+         MurderRate        = Murder        / Population * 100000,
+         RapeRate          = Rape          / Population * 100000,
+         RobberyRate       = Robbery       / Population * 100000,
+         AggAssaultRate    = AggAssault    / Population * 100000,
+         WeightedViolentRate = (7.12 * Murder + 3.84 * Rape + 1.92 * Robbery + AggAssault) /
+                               Population * 100000)
+
+nrow(crimerates)
+summary(crimerates$ViolentCrimeRate)
+table(crimerates$Region)
+```
+
+9.
+```{r}
+nrow(crimerates)
+colSums(is.na(crimerates))
+```
+
+10.
+```{r}
+crimefinal <- crimerates %>%
+  select(City, State, Region, Population, ViolentCrimeRate, WeightedViolentRate,
+         PovertyRate, UnempRate, MedHHIncome, PctBachelors, VacancyRate, RentBurden,
+         PctRenter, PctMoved, PropertyCrimeRate, MurderRate, RapeRate, RobberyRate,
+         AggAssaultRate) %>%
+  arrange(State, City)
+
+str(crimefinal)
+
+write.csv(crimefinal, "Output.csv", row.names = FALSE)
+nrow(crimefinal)
+```
+
+
+```{r}
+# ---------- NAs per variable at each cleaning step ----------
+acsall <- acsnum %>%
+  mutate(VacancyRate  = B25002_003E / B25002_001E * 100,
+         PctRenter    = B25003_003E / B25003_001E * 100,
+         RentBurden   = (B25070_007E + B25070_008E + B25070_009E + B25070_010E) /
+                        (B25070_001E - B25070_011E) * 100,
+         PctMoved     = (B07003_001E - B07003_004E) / B07003_001E * 100,
+         MedHHIncome  = B19013_001E,
+         PovertyRate  = S1701_C03_001E,
+         PctBachelors = S1501_C02_015E,
+         UnempRate    = S2301_C04_001E)
+
+vars <- c("PovertyRate", "UnempRate", "MedHHIncome", "PctBachelors",
+          "VacancyRate", "RentBurden", "PctRenter", "PctMoved")
+
+rbind(Raw          = colSums(is.na(acsall[, vars])),
+      NoPR_NoCDP   = colSums(is.na(acsclean[, vars])),
+      MatchedFBI   = colSums(is.na(crime[, vars])),
+      Over20000    = colSums(is.na(crime20[, vars])),
+      Final        = colSums(is.na(crimeclean[, vars])))
+```
+
+
+\newpage
+
+
+**Research Question:** After accounting for city size, region, and other socioeconomic and housing characteristics, is median household income associated with violent crime rates in U.S. cities in 2024?
+
+We compare two models using an extra sum of squares test:
+
+- **Reduced model:** log(violent crime rate) on the variables selected by best subsets and the interaction tests, without income.
+- **Full model:** the reduced model plus median household income.
+
+**Hypothesis:**
+
+$H_0$: The income coefficient is 0 once the reduced-model variables are included, so income adds no explanatory power.
+
+$H_a$: The income coefficient is not 0, so income adds explanatory power.
+
+**First best subsets** (raw crime rate, income left out so it doesn't affect variable selection): we picked the 8 variable model from all 11 predictors (adj $R^2$ = 0.433), but its residual plots had problems.
+
+```{r}
+library(dplyr)
+library(leaps)
+
+df1 <- read.csv("Output.csv")
+
+# Region dummies (Midwest left out as the baseline)
+df1 <- df1 %>%
+  mutate(Northeast = ifelse(Region == "Northeast", 1, 0)) %>%
+  mutate(South = ifelse(Region == "South", 1, 0)) %>%
+  mutate(West = ifelse(Region == "West", 1, 0))
+
+# All predictors except MedHHIncome
+df2 <- select(df1, PovertyRate, UnempRate, PctBachelors, VacancyRate, RentBurden,
+              PctRenter, PctMoved, Population, Northeast, South, West)
+
+best.lm <- leaps(df2, df1$ViolentCrimeRate, method = "adjr2", names = names(df2), nbest = 3)
+
+
+data1 = cbind(best.lm$which, best.lm$adjr2)
+data1
+
+best2 <- regsubsets(ViolentCrimeRate ~ PovertyRate + UnempRate + PctBachelors + VacancyRate +
+                    RentBurden + PctRenter + PctMoved + Population + Northeast + South + West,
+                    data = df1, nvmax = 11)
+plot(best2, scale = "adjr2", main = "Best Subsets: Raw Crime Rate")
+```
+
+
+Raw Residuals:
+
+The residuals fan out as fitted values increase, so the spread is not constant, and some fitted values are below 0, which is impossible for a rate. This indicates unequal variance and motivates transforming the response.
+
+The Q-Q plot curves sharply upward in the right tail, showing strong right skew. A few cities have far higher crime than the model predicts, so the normality assumption is not met on the raw scale.
+
+```{r}
+library(ggplot2)
+
+# The 8-variable model from the best subsets model
+model1 <- lm(ViolentCrimeRate ~ PovertyRate + UnempRate + PctBachelors + VacancyRate +
+               PctRenter + PctMoved + Population + Northeast, data = df1)
+summary(model1)
+
+df1$residuals1 <- residuals(model1)
+df1$fitted1 <- fitted(model1)
+
+# Equal variance check
+ggplot(df1, aes(x = fitted1, y = residuals1)) +
+  geom_point() +
+  geom_hline(yintercept = 0, color = "red") +
+  labs(title = "Residuals vs Fitted (raw crime rate)")
+
+# Normality check
+ggplot(df1, aes(sample = residuals1)) +
+  stat_qq() + stat_qq_line() +
+  labs(title = "Normal Q-Q Plot (raw crime rate)")
+```
+
+
+Log and Second Best Subsets:
+
+Adj $R^2$ climbed up to 6 variables (0.573) and then leveled off. Using all 11 only got to 0.582, so we went with the 6 variable model.
+
+```{r}
+dflog <- df1 %>%
+  mutate(LogViolent = log(ViolentCrimeRate)) %>%
+  mutate(LogPop = log(Population))
+
+df3 <- select(dflog, PovertyRate, UnempRate, PctBachelors, VacancyRate, RentBurden,
+              PctRenter, PctMoved, LogPop, Northeast, South, West)
+
+best.log <- leaps(df3, dflog$LogViolent, method = "adjr2", names = names(df3), nbest = 3)
+data2 = cbind(best.log$which, best.log$adjr2)
+data2
+
+best.log2 <- regsubsets(LogViolent ~ PovertyRate + UnempRate + PctBachelors + VacancyRate +
+                        RentBurden + PctRenter + PctMoved + LogPop + Northeast + South + West,
+                        data = dflog, nvmax = 11)
+plot(best.log2, scale = "adjr2", main = "Best Subsets: Log Crime Rate")
+```
+
+
+Logged Residuals:
+
+After taking the log of violent crime rate and population, the funnel shape is gone and the residuals form a roughly even band around zero. The spread appears approximately constant.
+
+The residuals follow the line closely through the middle and upper range, a clear improvement over the raw model. A small number of cities fall below the line in the left tail, with lower crime than predicted, which may reflect incomplete FBI reporting.
+
+```{r}
+# The 6-variable model from the second best subsets (logged)
+model2 <- lm(LogViolent ~ UnempRate + PctBachelors + VacancyRate + PctRenter +
+               LogPop + Northeast, data = dflog)
+summary(model2)
+
+dflog$residuals2 <- residuals(model2)
+dflog$fitted2 <- fitted(model2)
+
+# Equal variance check
+ggplot(dflog, aes(x = fitted2, y = residuals2)) +
+  geom_point() +
+  geom_hline(yintercept = 0, color = "red") +
+  labs(title = "Residuals vs Fitted (log crime rate)")
+
+# Normality check
+ggplot(dflog, aes(sample = residuals2)) +
+  stat_qq() + stat_qq_line() +
+  labs(title = "Normal Q-Q Plot (log crime rate)")
+```
+
+
+Interactions:
+
+All two-way interactions were significant as a group (F = 3.64, p < 0.001), and 3 were significant on their own.
+
+```{r}
+# All two-way interactions among the 6 reduced-model variables
+model3 <- lm(LogViolent ~ (UnempRate + PctBachelors + VacancyRate + PctRenter +
+                             LogPop + Northeast)^2, data = dflog)
+summary(model3)
+
+anova(model2, model3)
+```
+
+
+Third Best Subsets and final reduced model:
+
+We added the 3 significant two-way interactions to a third best subsets. Its top model dropped VacancyRate but kept its interactions. An interaction should not be in the model without its main variables, so we kept all 6 main variables and fit a model with all 3 interactions (model3b). Vacancy $\times$ LogPop is almost perfectly correlated with VacancyRate (r = 0.99) because LogPop varies very little across cities, so the two carry the same information. In model3b this made VacancyRate non-significant (p = 0.575) and Vacancy $\times$ LogPop was not significant either (p = 0.077), so we dropped Vacancy $\times$ LogPop. The final 2 interactions (Unemployment $\times$ Renter and Bachelors $\times$ Vacancy) raised adj $R^2$ from 0.573 to 0.583.
+
+```{r}
+# Creates the 3 significant interactions as new columns
+dfint <- dflog %>%
+  mutate(Unemp_Renter = UnempRate * PctRenter) %>%
+  mutate(Bach_Vacancy = PctBachelors * VacancyRate) %>%
+  mutate(Vacancy_LogPop = VacancyRate * LogPop)
+
+# Third best subsets: 6 main variables + 3 interactions (still no income)
+df4 <- select(dfint, UnempRate, PctBachelors, VacancyRate, PctRenter, LogPop, Northeast,
+              Unemp_Renter, Bach_Vacancy, Vacancy_LogPop)
+
+best.int <- leaps(df4, dfint$LogViolent, method = "adjr2", names = names(df4), nbest = 1)
+data3 = cbind(best.int$which, best.int$adjr2)
+data3
+
+# All 6 main variables + all 3 interactions
+model3b <- lm(LogViolent ~ UnempRate + PctBachelors + VacancyRate + PctRenter + LogPop +
+                Northeast + Unemp_Renter + Bach_Vacancy + Vacancy_LogPop, data = dfint)
+summary(model3b)
+cor(dfint$VacancyRate, dfint$Vacancy_LogPop)
+
+model4 <- lm(LogViolent ~ UnempRate + PctBachelors + VacancyRate + PctRenter + LogPop +
+               Northeast + Unemp_Renter + Bach_Vacancy, data = dfint)
+summary(model4)
+anova(model2, model4)
+
+best.int2 <- regsubsets(LogViolent ~ UnempRate + PctBachelors + VacancyRate + PctRenter + LogPop +
+                        Northeast + Unemp_Renter + Bach_Vacancy + Vacancy_LogPop,
+                        data = dfint, nvmax = 9)
+plot(best.int2, scale = "adjr2", main = "Best Subsets: With Interactions")
+```
+
+
+Final Residuals
+
+**Proposed Reduced Model:**
+
+log(ViolentCrimeRate) = 1.269 + 0.1527 UnempRate - 0.0146 PctBachelors + 0.0547 VacancyRate + 0.0370 PctRenter + 0.2682 log(Population) - 0.3419 Northeast - 0.00252 (UnempRate $\times$ PctRenter) - 0.00065 (PctBachelors $\times$ VacancyRate)
+
+$R^2$ = 0.585, Adj $R^2$ = 0.583. All terms are significant (p < 0.01).
+
+```{r}
+# Assumptions check for model 4
+dfint$residuals4 <- residuals(model4)
+dfint$fitted4 <- fitted(model4)
+
+# Equal variance check
+ggplot(dfint, aes(x = fitted4, y = residuals4)) +
+  geom_point() +
+  geom_hline(yintercept = 0, color = "red") +
+  labs(title = "Residuals vs Fitted (final reduced model)")
+
+# Normality check
+ggplot(dfint, aes(sample = residuals4)) +
+  stat_qq() + stat_qq_line() +
+  labs(title = "Normal Q-Q Plot (final reduced model)")
+```
+
+**Equal variance and normality:** the residual plots for the final model show an even spread, and the Q-Q plot is normal except a few low-crime cities in the left tail.
+
+**Independence:** reasonable since each city is its own observation, though cities in the same state might share reporting practices.
+
+**ESS Test:**
+
+H0: The income coefficient is 0 once the reduced-model variables are included.
+
+Ha: The income coefficient is not 0.
+
+```{r}
+# Full model: reduced model + median household income
+model5 <- lm(LogViolent ~ UnempRate + PctBachelors + VacancyRate + PctRenter + LogPop +
+               Northeast + Unemp_Renter + Bach_Vacancy + MedHHIncome, data = dfint)
+summary(model5)
+
+# ESS test: reduced (model4) vs full (model5)
+anova(model4, model5)
+
+# Income by itself
+summary(lm(LogViolent ~ MedHHIncome, data = dfint))
+```
+
+**Results:** Adding median household income did not significantly improve the model (F = 0.16, p = 0.69), so we fail to reject $H_0$. Adj $R^2$ went from 0.583 to 0.582. On its own, income is strongly related to violent crime ($R^2$ = 0.31, p < 0.001), with higher-income cities having less violent crime. But after accounting for unemployment, education, renter share, vacancy, population, region, and the two interactions, income adds no explanatory power. This suggests income's relationship with violent crime runs through these other city characteristics rather than independently.
+
+
+
+
+# Data Visualization Scatterplot
+```{r}
+library(ggplot2)
+
+# Income in $10,000 units, region as a labeled factor
+dfplot <- dfint %>%
+  mutate(Income10k = MedHHIncome / 10000,
+         Region = factor(Region, levels = c("Midwest", "Northeast", "South", "West")))
+
+fig_income <- ggplot(dfplot, aes(x = Income10k, y = LogViolent)) +
+  geom_point(aes(color = Region), alpha = 0.55, size = 1.8) +
+  geom_smooth(method = "lm", se = TRUE, color = "black", linewidth = 1) +
+  scale_color_brewer(palette = "Set2") +
+  scale_x_continuous(labels = function(x) paste0("$", x * 10, "k")) +
+  labs(title = "Median Household Income and Violent Crime Across U.S. Cities",
+       subtitle = "Income alone predicts lower crime (R² = 0.31), but adds nothing after the reduced model (p = 0.69)",
+       x = "Median household income",
+       y = "log(violent crime rate per 100,000)",
+       color = "Region") +
+  theme_bw(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(face = "bold"),
+        plot.subtitle = element_text(size = 10))
+
+fig_income
+
+# Saves a high-resolution image you can insert into Word
+ggsave("income_vs_logcrime.png", fig_income, width = 7, height = 4.5, dpi = 300)
+```
+ 
+midwest
+
+
+```{r}
+# install.packages("car")   # run once if you don't have it
+library(car)
+
+# VIFs for the full model (reduced model + income)
+vif(model5)
+
+# Just income's VIF
+vif(model5)["MedHHIncome"]
+```
+
+
+
+
