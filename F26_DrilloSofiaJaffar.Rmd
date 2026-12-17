@@ -1,0 +1,112 @@
+---
+title: "Final Project"
+output: html_document
+date: "2026-11-17"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(readr)
+library(dplyr)
+library(mosaic)
+library(ggplot2)
+```
+
+```{r}
+
+#city_list <- read_csv("~/Documents/STA310/Final Project/used_cars_data.csv",
+#                      col_select = c(city, dealer_zip))
+#city_counts <- count(city_list, city, sort = TRUE)
+#head(city_counts, 60)
+
+
+
+
+```
+
+```{r}
+#my_cities <- c("Houston", "Dallas", "Chicago", "Indianapolis",       # Central
+#               "San Jose", "San Diego", "Sacramento", "Los Angeles", # West Coast
+#               "Miami", "Charlotte", "Tampa", "Pittsburgh")          # East Coast
+```
+
+
+```{r}
+# 
+# raw_data <- read_csv("~/Documents/STA310/Final Project/used_cars_data.csv",
+#                 col_select = c(price, year, mileage, make_name, body_type, is_new,
+#                                owner_count, maximum_seating, horsepower,
+#                                engine_displacement, fuel_type, fuel_tank_volume,
+#                                city_fuel_economy, highway_fuel_economy, transmission,
+#                                wheel_system, length, width, height, wheelbase,
+#                                front_legroom, back_legroom, listing_color,
+#                                has_accidents, frame_damaged, salvage, theft_title,
+#                                isCab, fleet, franchise_dealer, franchise_make,
+#                                seller_rating, daysonmarket, listed_date, city))
+# 
+# raw_data <- filter(raw_data, city %in% my_cities)
+
+
+```
+
+
+```{r}
+#write_csv(raw_data, "~/Documents/STA310/Final Project/used_cars_12cities_raw.csv")
+raw_data=read.csv("./used_cars_12cities_raw.csv")
+```
+
+```{r}
+df1 <- raw_data
+nrow(df1)   # start
+
+# keep only used cars
+df1 <- filter(df1, is_new == FALSE)
+nrow(df1)
+
+# turn text like "101.2 in" into numbers
+#https://www.reddit.com/r/RStudio/comments/sr44q8/how_to_convert_to_numeric/
+df1$wheelbase        <- parse_number(df1$wheelbase)
+df1$length           <- parse_number(df1$length)
+df1$width            <- parse_number(df1$width)
+df1$height           <- parse_number(df1$height)
+df1$front_legroom    <- parse_number(df1$front_legroom)
+df1$back_legroom     <- parse_number(df1$back_legroom)
+df1$maximum_seating  <- parse_number(df1$maximum_seating)
+df1$fuel_tank_volume <- parse_number(df1$fuel_tank_volume)
+
+df1 <- filter(df1, !is.na(city_fuel_economy), !is.na(highway_fuel_economy),
+              !is.na(owner_count))
+nrow(df1)
+
+df1 <- filter(df1, !is.na(has_accidents), !is.na(frame_damaged), !is.na(salvage),
+              !is.na(theft_title), !is.na(isCab), !is.na(fleet),
+              !is.na(franchise_dealer))
+nrow(df1)
+
+```
+
+```{r}
+df1$front_legroom[df1$front_legroom == 0] <- NA
+df1$back_legroom[df1$back_legroom == 0]   <- NA
+
+df1$post_year <- as.numeric(format(df1$listed_date, "%Y"))   # year first posted
+df1$car_age   <- 2020 - df1$year
+df1$log_price <- log(df1$price)
+
+df1$region <- case_when(
+  df1$city %in% c("Houston", "Dallas", "Chicago", "Indianapolis") ~ "Central",
+  df1$city %in% c("San Jose", "San Diego", "Sacramento", "Los Angeles") ~ "West Coast",
+  df1$city %in% c("Miami", "Charlotte", "Tampa", "Pittsburgh") ~ "East Coast")
+
+write_csv(df1, "~/Documents/STA310/Final Project/used_cars_clean.csv")
+```
+
+
+
+
+```{r}
+
+```
+
+
+
