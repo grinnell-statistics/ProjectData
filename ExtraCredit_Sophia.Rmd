@@ -1,0 +1,593 @@
+---
+title: "Extra Credit Assignment"
+author: "Sophia Cruz"
+date: "December 17th"
+output:
+  pdf_document:
+    toc: true
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 4.5)
+```
+
+```{r library}
+library(dplyr)
+library(ggplot2)
+```
+
+# Data cleaning: 
+
+## Reading the Raw File
+
+```{r read}
+# Read 20 columns and combine them back later
+raw <- read.csv("data (77).csv",
+                header = FALSE, skip = 1,
+                col.names = paste0("V", 1:20),
+                fill = TRUE, strip.white = TRUE,
+                quote = "", comment.char = "",
+                na.strings = character(0),  # keep "NA" as text, a player could be named NA)
+                colClasses = "character",
+                encoding = "UTF-8")
+dim(raw)
+```
+
+```{r glue-var3}
+# Keep piece 14 as Var1, piece 15 as Var2, and glue pieces 16 to 20 back
+# together as Var3
+raw$V16_20 <- paste(raw$V16, raw$V17, raw$V18, raw$V19, raw$V20, sep = ", ")
+# remove the leftover ", " separators that came from empty pieces
+raw$V16_20 <- gsub("(, )+$", "", raw$V16_20)
+raw$V16_20 <- gsub("^(, )+", "", raw$V16_20)
+```
+
+## Assign Columns Names and Types
+
+```{r rename}
+tangrams <- data.frame(
+  GameID       = as.integer(raw$V1),
+  DateTime     = as.POSIXct(raw$V2, format = "%Y-%m-%d %H:%M:%S", tz = "UTC"),
+  PlayerID     = raw$V3,
+  GroupID      = raw$V4,
+  TimeSec      = as.numeric(raw$V5),
+  Puzzle       = raw$V6,
+  Win          = as.integer(raw$V7),
+  NumClicks    = as.integer(raw$V8),
+  TimeLimitSec = as.integer(raw$V9),
+  TimerShown   = as.integer(raw$V10),
+  HintsAllowed = as.integer(raw$V11),
+  NumHints     = as.integer(raw$V12),
+  FirstHintSec = as.numeric(raw$V13),
+  Var1         = raw$V14,
+  Var2         = raw$V15,
+  Var3         = raw$V16_20)
+str(tangrams)
+```
+
+## Blank text as NA
+
+```{r blanks}
+tangrams$Var1[tangrams$Var1 == ""] <- NA
+tangrams$Var2[tangrams$Var2 == ""] <- NA
+tangrams$Var3[tangrams$Var3 == ""] <- NA
+```
+
+## Checking for impossible values
+
+```{r}
+summary(tangrams[, c("TimeSec", "NumClicks", "NumHints", "FirstHintSec")])
+
+# Any missing values in the numeric columns?
+colSums(is.na(tangrams)) #Only the optional Var columns have missing values
+
+# Win must be 0 or 1. Time limit must be 0, 60, 120, or 180.
+table(tangrams$Win) 
+table(tangrams$TimeLimitSec) # Note: 0 means "no time limit" (unlimited)
+
+# Every game number should appear only once
+sum(duplicated(tangrams$GameID)) #All game numbers are unique, no duplicated rows.
+
+#All times are positive and the longest game is about 15 minutes
+```
+
+## Free Text Columns
+
+```{r lower}
+# Make everything lower case and trim spaces
+tangrams$v1 <- tolower(trimws(tangrams$Var1))
+tangrams$v2 <- tolower(trimws(tangrams$Var2))
+tangrams$v3 <- tolower(trimws(tangrams$Var3))
+```
+
+```{r top-entries}
+# Look at the most common entries
+all_entries <- c(tangrams$v1, tangrams$v2, tangrams$v3)
+all_entries <- all_entries[!is.na(all_entries)]
+top <- sort(table(all_entries), decreasing = TRUE)
+head(top, 60)
+
+# Big themes: Sex, Gamer, Device, Music, Major 
+# It seems like numbers mean age, but I can't be sure
+```
+
+## Creating Sex Variable
+
+### Finding every version of "male" and "female"
+
+```{r sex-search}
+sex_words <- grepl("fem|wom|mujer|male|hombre|mascul|^man$|^men$|guy|sexo|gender|^m$|^f$|^h$",
+                   names(top))
+top[sex_words]
+```
+
+```{r h-groups}
+# Remove "sexo", spaces, and punctuation so "sexo: h" and "(h)" become just "h"
+letters1 <- gsub("[^a-z]", "", gsub("sexo", "", tangrams$v1))
+letters2 <- gsub("[^a-z]", "", gsub("sexo", "", tangrams$v2))
+letters3 <- gsub("[^a-z]", "", gsub("sexo", "", tangrams$v3))
+
+# M in English = Male but in Spanish means Women (Mujer) so I am able to determine 
+# which is which by analyzing whether other members with same GroupID are English
+# or Spanish speakers
+
+h_groups <- unique(tangrams$GroupID[letters1 %in% "h" | letters2 %in% "h" | letters3 %in% "h"])
+tangrams$group_uses_h <- tangrams$GroupID %in% h_groups
+```
+
+```{r sex-function}
+find_sex <- function(x, group_uses_h) {
+  just_letters <- gsub("[^a-z]", "", gsub("sexo", "", x))
+  without_female <- gsub("female", "", x)
+
+  is_female <- grepl("female|woman|women|mujer|femenin|femlae", x) |
+               just_letters %in% "f" |
+               (just_letters %in% "m" & group_uses_h)
+
+  is_male <- grepl("male|hombre|masculin", without_female) |
+             x %in% c("man", "men", "guy") |
+             just_letters %in% "h" |
+             (just_letters %in% "m" & !group_uses_h)
+
+  result <- rep(NA, length(x))
+  result[is_male] <- "Male"
+  result[is_female] <- "Female"
+  result[is_male & is_female] <- "Unknown"
+  result
+}
+
+tangrams$sex1 <- find_sex(tangrams$v1, tangrams$group_uses_h)
+tangrams$sex2 <- find_sex(tangrams$v2, tangrams$group_uses_h)
+tangrams$sex3 <- find_sex(tangrams$v3, tangrams$group_uses_h)
+```
+
+```{r sex-combine}
+# Combine the three columns into one column:
+any_female <- tangrams$sex1 %in% "Female" | tangrams$sex2 %in% "Female" | tangrams$sex3 %in% "Female"
+any_male   <- tangrams$sex1 %in% "Male"   | tangrams$sex2 %in% "Male"   | tangrams$sex3 %in% "Male"
+
+tangrams$Sex <- "Unknown"
+tangrams$Sex[any_female & !any_male] <- "Female"
+tangrams$Sex[any_male & !any_female] <- "Male"
+tangrams$Sex <- factor(tangrams$Sex, levels = c("Female", "Male", "Unknown"))
+
+table(tangrams$Sex)
+
+# Group 00798 only ever used "m" (no "h" or "f"), so we can't tell if "m" means
+# male or mujer. I set Sex to NA (missing) for this group instead of guessing.
+tangrams$Sex[tangrams$GroupID == "00798"] <- NA
+table(tangrams$Sex, useNA = "ifany")
+```
+
+### Checking if "Sex" Variable Creation is good 
+
+```{r sex-check}
+check <- tangrams %>%
+  filter(Sex != "Unknown") %>%
+  count(Var1, Var2, Var3, Sex, sort = TRUE)
+head(check, 30)
+```
+
+## Creating Gamer Dummy Variable
+
+```{r all-vars}
+tangrams$all_vars <- paste(tangrams$v1, tangrams$v2, tangrams$v3, sep = " | ")
+```
+
+```{r gamer}
+tangrams <- tangrams %>%
+  mutate(Gamer = case_when(
+    grepl("gamer/|gamer o no", all_vars)~ NA, # typed the instructions
+    grepl("no gamer|no-gamer|nogamer|not a gamer|non-gamer|non gamer", all_vars) ~ "No",
+    grepl("gamer", all_vars)~ "Yes",
+    TRUE~ NA))
+table(tangrams$Gamer, useNA = "ifany")
+```
+
+## Creating Music Dummy Variable
+
+```{r music}
+tangrams <- tangrams %>%
+  mutate(Music = case_when(
+    grepl("no music|sin m|sinm|without music|no song|no classical", all_vars) ~ "No",
+    grepl("music|músic|musica", all_vars)~ "Yes",
+    TRUE ~ NA))
+table(tangrams$Music, useNA = "ifany")
+```
+
+## Creating Device (What was Used to Play the Game)
+
+```{r device}
+touchpad_words <- c("touchpad", "touch pad", "trackpad", "trackerpad", "toucgpad",
+                    "i7 touchpad", "i7 toucpad", "devices(touchpad)", "track")
+mouse_words    <- c("mouse", "mouse pad", "mousepad")
+screen_words   <- c("touch screen", "touchscreen", "i7 touchscreen")
+tablet_words   <- c("ipad")
+computer_words <- c("pc", "laptop", "laptop(pc)", "mac", "windows", "computer")
+
+has_word <- function(words) {
+  tangrams$v1 %in% words | tangrams$v2 %in% words | tangrams$v3 %in% words
+}
+
+tangrams <- tangrams %>%
+  mutate(Device = case_when(
+    has_word(touchpad_words) ~ "Touchpad",
+    has_word(mouse_words)    ~ "Mouse",
+    has_word(screen_words)   ~ "Touchscreen",
+    has_word(tablet_words)   ~ "Tablet",
+    has_word(computer_words) ~ "Computer (input not stated)",
+    TRUE                     ~ NA
+  ))
+table(tangrams$Device, useNA = "ifany")
+```
+
+## Creating Major of Player
+
+```{r major}
+tangrams <- tangrams %>%
+  mutate(Major = case_when(
+    grepl("psi|psic", all_vars) & !grepl("pepsi", all_vars) ~ "Psychology",
+    grepl("engin|ingenier|mecatr|industrial", all_vars) |
+      has_word(c("ce", "ee", "me", "imt", "iis")) ~ "Engineering",
+    grepl("computer science", all_vars) | has_word("cs") ~ "Computer Science",
+    grepl("biolog|zoolog|genetic|microbio|biostat|global health|community health|health services|salud|ciencias",
+          all_vars)~ "Science/Health",
+    grepl("math|statistic", all_vars) ~ "Math/Statistics",
+    grepl("letras", all_vars)~ "Humanities",
+    grepl("business", all_vars)~ "Business",
+    TRUE~ NA))
+table(tangrams$Major, useNA = "ifany")
+```
+
+# Feature engineering
+
+## New features
+
+```{r features}
+tangrams <- tangrams %>%
+  mutate(
+    Year = as.integer(format(DateTime, "%Y")), # Year the game was played
+  # 2. Time limit as a category, now with a clear label for "no limit":
+    TimeLimit = factor(ifelse(TimeLimitSec == 0, "Unlimited", paste(TimeLimitSec, "sec")),
+                       levels = c("60 sec", "120 sec", "180 sec", "Unlimited")),
+    UsedHint = ifelse(NumHints > 0, "Yes", "No"), # 3. Did the player use at least one hint? 
+    ClicksPerSec = round(NumClicks / TimeSec, 3), # Clicks per second
+    LogTime = log(TimeSec))  # log of time
+
+# Count how many times each player has played each puzzle so far
+# Player as the combination of PlayerID and GroupID
+tangrams <- tangrams %>%
+  arrange(DateTime, GameID) %>%
+  group_by(PlayerID, GroupID) %>%
+  mutate(PlayerGameNumber = row_number()) %>% # nth playing game overall for this player
+  group_by(PlayerID, GroupID, Puzzle) %>%
+  mutate(PuzzleAttempt = row_number()) %>%  # nth time playing THIS puzzle
+  ungroup() %>%
+  arrange(GameID)
+
+summary(tangrams$PuzzleAttempt)
+```
+
+# Exploratory data analysis
+
+## Potential Response Variables
+
+### Option 1: Win
+
+```{r win-table}
+table(tangrams$TimeLimit, tangrams$Win)
+```
+
+```{r win-plot}
+win_rates <- tangrams %>%
+  group_by(TimeLimit) %>%
+  summarise(WinRate = mean(Win), Games = n())
+win_rates
+
+ggplot(win_rates, aes(x = TimeLimit, y = WinRate)) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Win rate by time limit",
+       x = "Time limit", y = "Proportion of games won")
+
+# Most games are unlimited, so Win 
+# barely varies overall (about 95% wins)
+# Win is only interesting for the smaller set of timed games
+```
+
+### Option 2: NumClicks
+
+```{r clicks-vs-time}
+ggplot(tangrams, aes(x = NumClicks, y = TimeSec)) +
+  geom_point(alpha = 0.1) +
+  labs(title = "Clicks vs. time", x = "Number of clicks", y = "Time (seconds)")
+
+fit <- lm(NumClicks ~ TimeSec, data = tangrams)
+r2 <- summary(fit)$r.squared
+vif <- 1 / (1 - r2)
+vif
+
+# Clicks and time go up together very strongly (the correlation is high). More
+# clicks basically means more time spent. NumClicks tells nearly the same
+# story as time.
+```
+
+### Option 3: TimeSec
+
+```{r wins-only}
+# When a player loses a timed game, their time is equal to the
+#  time limit. That's not their real
+# completion time, so for analyzing time I look at games that were won
+
+wins <- tangrams %>% filter(Win == 1)
+nrow(wins)
+```
+
+## What does completion time look like?
+
+```{r time-hist}
+ggplot(wins, aes(x = TimeSec)) +
+  geom_histogram(bins = 60, fill = "steelblue", color = "white") +
+  labs(title = "Completion time (won games)", x = "Time (seconds)", y = "Number of games")
+summary(wins$TimeSec)
+```
+
+Time is right-skewed: most games take under 2 minutes, but a few take
+more than 10 minutes. The mean is pulled up by those long games, so the median is a
+better example of a "common" value. I look at the log of time:
+
+```{r logtime-hist}
+ggplot(wins, aes(x = LogTime)) +
+  geom_histogram(bins = 60, fill = "darkorange", color = "white") +
+  labs(title = "log(Completion time)", x = "log(Time in seconds)", y = "Number of games")
+```
+
+## Which puzzles are hardest?
+
+```{r puzzle-box}
+# Harder Puzzles have Higher Median Values
+ggplot(wins, aes(x = reorder(Puzzle, TimeSec, FUN = median), y = TimeSec)) +
+  geom_boxplot(fill = "lightblue", outlier.alpha = 0.1) +
+  scale_y_log10() +
+  coord_flip() +
+  labs(title = "Completion time by puzzle (log scale)",
+       x = "", y = "Time (seconds, log scale)")
+
+wins %>%
+  group_by(Puzzle) %>%
+  summarise(Games = n(), MedianTime = median(TimeSec)) %>%
+  arrange(MedianTime) # The puzzles are different in difficulty
+```
+
+## Do players get faster with practice?
+
+```{r learning}
+learning <- wins %>%
+  filter(PuzzleAttempt <= 8) %>%
+  group_by(PuzzleAttempt) %>%
+  summarise(MedianTime = median(TimeSec), Games = n())
+learning
+
+ggplot(learning, aes(x = PuzzleAttempt, y = MedianTime)) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(size = 3, color = "steelblue") +
+  scale_x_continuous(breaks = 1:8) +
+  labs(title = "Players get faster each time they replay a puzzle",
+       x = "Attempt number at this puzzle", y = "Median time (seconds)")
+
+# Note: players who replay a puzzle many times might just be better players
+```
+
+## Hints x Longer Play Times
+
+```{r hints}
+ggplot(wins, aes(x = UsedHint, y = TimeSec)) +
+  geom_boxplot(fill = "lightgreen", outlier.alpha = 0.1) +
+  scale_y_log10() +
+  labs(title = "Graph on Time and Whether a Hint was Used",
+       x = "Used at least one hint?", y = "Time (seconds, log scale)")
+```
+
+## Our new variables: Sex, Device, Music, Gamer
+
+```{r sex-plot}
+# Only recorded for some players, so I drop NA and Unknown values
+
+wins %>%
+  filter(Sex != "Unknown") %>%
+  ggplot(aes(x = Sex, y = TimeSec, fill = Sex)) +
+  geom_boxplot(outlier.alpha = 0.1, show.legend = FALSE) +
+  scale_y_log10() +
+  labs(title = "Completion time by sex", y = "Time (seconds, log scale)", x = "")
+
+wins %>%
+  group_by(Sex) %>%
+  summarise(Games = n(), Players = n_distinct(paste(PlayerID, GroupID)),
+            MedianTime = median(TimeSec))
+```
+
+```{r device-plot}
+wins %>%
+  filter(Device %in% c("Touchpad", "Mouse", "Touchscreen")) %>%
+  ggplot(aes(x = Device, y = TimeSec, fill = Device)) +
+  geom_boxplot(outlier.alpha = 0.1, show.legend = FALSE) +
+  scale_y_log10() +
+  labs(title = "Completion time by device", y = "Time (seconds, log scale)", x = "")
+
+wins %>%
+  filter(!is.na(Device)) %>%
+  group_by(Device) %>%
+  summarise(Games = n(), MedianTime = median(TimeSec))
+```
+
+```{r music-gamer}
+wins %>%
+  filter(!is.na(Music)) %>%
+  group_by(Music) %>%
+  summarise(Games = n(), MedianTime = median(TimeSec))
+
+wins %>%
+  filter(!is.na(Gamer)) %>%
+  group_by(Gamer) %>%
+  summarise(Games = n(), MedianTime = median(TimeSec))
+```
+
+```{r device-by-puzzle}
+wins %>%
+  filter(Device %in% c("Touchpad", "Mouse")) %>%
+  group_by(Puzzle, Device) %>%
+  summarise(Games = n(), MedianTime = median(TimeSec), .groups = "drop") %>%
+  filter(Games >= 20)
+```
+
+## Does the device change how fast people click?
+
+```{r clicks-per-sec-device}
+speed <- wins %>% filter(!is.na(Device), TimeSec > 0)
+
+ggplot(speed, aes(x = Device, y = ClicksPerSec)) +
+  geom_boxplot() +
+  labs(title = "Clicking speed by device (won games)",
+       x = "Device", y = "Clicks per second")
+
+speed %>% group_by(Device) %>%
+  summarize(n = n(), median_cps = median(ClicksPerSec))
+```
+
+## Summary of interesting features:
+
+Completion time of won games is a good response variable
+  
+Time is right-skewed, so medians and log(Time) should be used
+
+The type of puzzle is the biggest driver of time; any comparison must account for it
+
+Players get faster with practice
+
+Using a hint means playing for a longer time
+  
+Graphs and Summary Stats on sex, device, music, and gamer status
+
+### Potential Research questions:
+
+1. Does completion time decrease with the number of times
+   a player has played a puzzle? Is the drop bigger for
+   harder puzzles?
+
+2. Among wins, do players with time limit play faster
+   than players with no limit?
+
+# Save the cleaned data set and the codebook
+
+```{r save-clean}
+clean <- tangrams %>%
+  select(GameID, DateTime, Year, PlayerID, GroupID, Puzzle,
+         TimeSec, LogTime, Win, NumClicks, ClicksPerSec,
+         TimeLimitSec, TimeLimit, TimerShown, HintsAllowed, NumHints, UsedHint, FirstHintSec,
+         PlayerGameNumber, PuzzleAttempt,
+         Var1, Var2, Var3, Sex, Gamer, Music, Device, Major)
+
+clean$DateTime <- format(clean$DateTime, "%Y-%m-%d %H:%M:%S")
+write.csv(clean, "tangrams_clean.csv", row.names = FALSE, na = "")
+dim(clean)
+head(clean)
+```
+
+## Codebook
+
+```{r codebook}
+codebook <- data.frame(
+  SourceName = c("Game", "Date", "", "PlayerID", "GroupID", "Puzzle",
+                 "Time", "", "Win", "NumClicks", "",
+                 "RegTime", "", "DisplayTime", "HintOn", "NumHints", "", "HintTime",
+                 "", "",
+                 "Var1", "Var2", "Var3", "", "", "", "", ""),
+  VariableName = names(clean),
+  Description = c(
+    "Unique game number",
+    "Date and time the game was played (Year-Month-Day Hour:Minute:Second)",
+    "Year the game was played (from DateTime)",
+    "Player's chosen ID (alpha-numeric)",
+    "Group/class ID, often the same for a whole class",
+    "Name of the puzzle (shape) played",
+    "Time in seconds the game lasted (for a loss this equals the time limit)",
+    "Natural log of TimeSec (less skewed)",
+    "1 = won (puzzle completed), 0 = lost (ran out of time)",
+    "Number of clicks used in the game",
+    "NumClicks / TimeSec, clicks per second",
+    "Time limit in seconds; 0 = unlimited",
+    "Time limit as a category",
+    "1 = timer displayed, 0 = timer hidden",
+    "1 = hints allowed, 0 = hints not allowed",
+    "Number of hints used",
+    "Yes if at least one hint was used",
+    "Time (seconds) when the first hint was used; 0 if no hint",
+    "Game number for this player (PlayerID + GroupID), in time order",
+    "Number of times this player has played this puzzle, including this game",
+    "Player-chosen extra variable 1 (free text, original)",
+    "Player-chosen extra variable 2 (free text, original)",
+    "Player-chosen extra variable 3 (free text, original; extra comma pieces glued here)",
+    "Sex found in Var1-Var3 (Female/Male); Unknown if not recorded or conflicting",
+    "Self-described video gamer, found in Var1-Var3",
+    "Music playing during the game, found in Var1-Var3",
+    "Device used to move the pieces, found in Var1-Var3",
+    "Broad major category, found in Var1-Var3"),
+  Type = sapply(clean, function(x) {
+    if (is.numeric(x)) paste("Quantitative (", class(x)[1], ")", sep = "")
+    else paste("Categorical (", class(x)[1], ")", sep = "")
+  }),
+  LevelsOrRange = sapply(clean, function(x) {
+    if (is.numeric(x)) paste(round(min(x, na.rm = TRUE), 2), "to", round(max(x, na.rm = TRUE), 2))
+    else if (length(unique(na.omit(x))) <= 12) paste(sort(unique(na.omit(as.character(x)))), collapse = ", ")
+    else paste(length(unique(na.omit(x))), "different values")
+  }),
+  NMissing = colSums(is.na(clean)),
+  SourceTable = c(rep("data (77).csv (Stat2Games Tangrams download)", 2), "Created from DateTime",
+    rep("data (77).csv (Stat2Games Tangrams download)", 4), "Created from TimeSec",
+    rep("data (77).csv (Stat2Games Tangrams download)", 2), "Created from NumClicks, TimeSec",
+    "data (77).csv (Stat2Games Tangrams download)", "Created from TimeLimitSec",
+    rep("data (77).csv (Stat2Games Tangrams download)", 3), "Created from NumHints",
+    "data (77).csv (Stat2Games Tangrams download)",
+    "Created from PlayerID, GroupID, DateTime", "Created from PlayerID, GroupID, Puzzle, DateTime",
+                  rep("data (77).csv (Stat2Games Tangrams download)", 3),
+                  rep("Created from Var1, Var2, Var3", 5)),row.names = NULL)
+
+knitr::kable(codebook)
+write.csv(codebook, "tangrams_codebook.csv", row.names = FALSE)
+```
+
+### Number of Rows Remained the Same, Number of Columns Increased
+
+```{r}
+data.frame(
+  Dataset = c("Raw", "Cleaned"),
+  Rows    = c(nrow(raw), nrow(clean)),
+  Columns = c(ncol(raw), ncol(clean)))
+```
+
+### Acknowledgement 
+AI was used to aid with coding, with permission from the professor.
