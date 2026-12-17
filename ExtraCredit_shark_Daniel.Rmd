@@ -1,0 +1,221 @@
+---
+title: "Additional Credit"
+author: "Daniel Gendelsman"
+date: "2026-12-15"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+```{r}
+library(ggplot2)
+library(dplyr)
+library(readr)
+GSAF5_UTF8 <- read_csv("./raw_data.csv")
+
+###Removing cases before 1926 (to have 100 years of data)
+Sharks <- GSAF5_UTF8
+Sharks <- Sharks |>
+  filter(Year >= 1926)
+
+###Removing unnecessary variables that are useless
+Sharks <- Sharks |>
+  select(-Location,
+         -Name,
+         -Type,
+         -'Investigator or Source',
+         -pdf,
+         -'href formula',
+         -href,
+         -'Case Number...20',
+         -'Case Number...21',
+         -'original order',
+         -'...23',
+         -'...24')
+
+###Removing the "Reported" from the "Date" observations to simplify.
+Sharks <- Sharks |>
+  mutate(Date = trimws(gsub("Reported", "", Date)))
+
+###Removing observations without month in the "Date" variable
+Sharks <- Sharks |>
+  filter(grepl("Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec",
+               Date, ignore.case = TRUE))
+
+###Keeping the months only (without year and day) in the "Date" variable.
+library(stringr)
+Sharks <- Sharks |>
+  mutate(Date = str_extract(Date, 
+         "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"))
+
+###Exploring what observation types there are in the "Time" variable.
+unique(Sharks$Time)
+
+###Making the "Time" variable look consistent.
+Sharks <- Sharks |>
+  mutate(Time = ifelse(grepl("^[0-9]{1,2}h[0-9]{2}$", Time),
+                       Time, NA))
+
+###Removing all "NA" observations from the "Time" variable.
+Sharks <- Sharks |>
+  filter(!is.na(Time))
+
+###Grouping the "Time" variable, to have 4 types of observations.
+Sharks <- Sharks |>
+  mutate(Hour = as.numeric(sub("h.*", "", Time)),
+         TimeGroup = case_when(
+           Hour >= 6 & Hour < 12 ~ "Morning",
+           Hour >= 12 & Hour < 18 ~ "Afternoon",
+           Hour >= 18 & Hour < 21 ~ "Evening",
+           Hour >= 21 | Hour < 6 ~ "Night"
+         ))
+
+###Removing the "Hour" variable, because we don't need it anymore.
+Sharks <- Sharks |>
+  select(-Hour)
+
+###Removing the "Species" variable, because there is too much uncertainty and too many species.
+Sharks <- Sharks |>
+  select(-`Species`)
+
+###Removing the "Area" variable, because there are too many types of observations.
+Sharks <- Sharks |>
+  select(-Area)
+
+###Keeping only USA, Australia, and South Africa in the "Coutry" variable, because they contribute the most.
+Sharks <- Sharks |>
+  filter(Country %in% c("USA", "AUSTRALIA", "SOUTH AFRICA"))
+
+###Removing "NA" observations from "Age" and "Sex" variables.
+Sharks <- Sharks |>
+  filter(!is.na(Age),
+         !is.na(`Sex`))
+
+###Exploring what observation types there are in the "Age" variable
+unique(Sharks$Age)
+
+###Keeping "Age" observations that are normally recorded only.
+Sharks <- Sharks |>
+  filter(grepl("^[0-9]+$", Age))
+
+###Grouping the "Age" observations.
+Sharks <- Sharks |>
+  mutate(AgeGroup = case_when(
+    Age < 18 ~ "Teens",
+    Age >= 18 & Age < 35 ~ "Younger Adults",
+    Age >= 35 & Age < 65 ~ "Older Adults",
+    Age >= 65 ~ "Seniors"
+  ))
+
+###Exploring what types of observations there are in the "Activity" variable.
+unique(Sharks$Activity)
+
+###Grouping the "Activity" variable.
+Sharks <- Sharks |>
+  mutate(ActivityGroup = case_when(
+    grepl("spearfish|spear fish|spearing fish", Activity, ignore.case = TRUE) ~ "Spearfishing",
+    grepl("surfing|surfboard|surf.ski|body.?board|boogie.?board|kite.?board", Activity, ignore.case = TRUE) ~ "Surfing",
+    grepl("fishing|netting|angling", Activity, ignore.case = TRUE) ~ "Fishing",
+    grepl("diving|snorkel|scuba", Activity, ignore.case = TRUE) ~ "Diving",
+    grepl("swimming|bathing|floating|treading", Activity, ignore.case = TRUE) ~ "Swimming",
+    grepl("boat|kayak|canoe|sailing|rowing|paddle|sculling|raft", Activity, ignore.case = TRUE) ~ "Boating",
+    grepl("wading|standing|walking|playing|splashing", Activity, ignore.case = TRUE) ~ "Shallow Water",
+    TRUE ~ "Other"
+  ))
+
+###Removing the "Others" observation type from "Activity group" variable.
+Sharks <- Sharks |>
+  filter(ActivityGroup != "Other")
+
+###Removing "NA" and Unknown" observations from "Fatality" variable.
+Sharks <- Sharks |>
+  filter(`Fatal (Y/N)` %in% c("Y", "N"))
+```
+
+
+**Figure 1. Fatality vs. Activity**
+```{r}
+ggplot(Sharks, aes(x = ActivityGroup, fill = as.factor(`Fatal (Y/N)`))) +
+  geom_bar(position = "fill") +
+  labs(title = "Proportion of fatal shark attacks by activity",
+       x = "Activity",
+       y = "Proportion of attacks",
+       fill = "Fatality") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+
+**Figure 2. Fatality vs. Age**
+```{r}
+ggplot(Sharks, aes(x = AgeGroup, fill = as.factor(`Fatal (Y/N)`))) +
+  geom_bar(position = "fill") +
+  labs(title = "Proportion of fatal shark attacks by age group",
+       x = "Age group",
+       y = "Proportion of attacks",
+       fill = "Fatality") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+
+**Figure 3. Fatality vs. Time of day**
+```{r}
+ggplot(Sharks, aes(x = TimeGroup, fill = as.factor(`Fatal (Y/N)`))) +
+  geom_bar(position = "fill") +
+  labs(title = "Proportion of fatal shark attacks by time of day",
+       x = "Time of day",
+       y = "Proportion of attacks",
+       fill = "Fatality")
+```
+
+
+**Figure 4. Number of shark attacks by month**
+```{r}
+Sharks <- Sharks |>
+  mutate(Date = factor(Date,
+         levels = c("Jan", "Feb", "Mar", "Apr",
+                    "May", "Jun", "Jul", "Aug",
+                    "Sep", "Oct", "Nov", "Dec")))
+
+ggplot(Sharks, aes(x = Date)) +
+  geom_bar() +
+  labs(title = "Number of shark attacks by month",
+       x = "Month",
+       y = "Number of attacks")
+```
+
+
+**Figure 5.  Number of shark attacks by time of day**
+```{r}
+Sharks <- Sharks |>
+  mutate(TimeGroup = factor(TimeGroup,
+         levels = c("Morning", "Afternoon", "Evening", "Night")))
+
+ggplot(Sharks, aes(x = TimeGroup)) +
+  geom_bar() +
+  labs(title = "Number of shark attacks by time of day",
+       x = "Time of day",
+       y = "Number of attacks")
+```
+
+
+**Figure 6. Number of shark attacks by time of day doing different activities**
+```{r}
+ggplot(Sharks, aes(x = TimeGroup)) +
+  geom_bar() +
+  facet_wrap(~ActivityGroup) +
+  labs(title = "Number of shark attacks by time of day and activity",
+       x = "Time of day",
+       y = "Number of attacks") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+
+
+###Downloading the cleaned dataset
+```{r}
+write.csv(Sharks, "Sharks_Cleaned.csv", row.names = FALSE)
+```
+
+
+
+
