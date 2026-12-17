@@ -1,0 +1,80 @@
+---
+title: "Mexico"
+output: html_document
+---
+
+```{r}
+library(dplyr)
+library(readr)
+library(tidyr)
+```
+
+
+```{r}
+covidmexico2020 <- read_csv("COVID19MEXICO2020.csv",
+                col_types = cols(.default = col_character()))
+```
+
+## Distribution of the Response Variable
+```{r}
+nrow(covidmexico2020)
+table(covidmexico2020$RESULTADO_LAB)
+round(prop.table(table(covidmexico2020$RESULTADO_LAB)), 3)
+```
+
+
+
+## Clean and Save
+```{r}
+covidmexicoclean <- covidmexico2020 %>%
+  filter(RESULTADO_LAB %in% c("1", "2")) %>%
+  select(-FECHA_ACTUALIZACION)%>%
+  mutate(registration_ID = ID_REGISTRO, .keep = "unused")%>%
+  select(-ORIGEN)%>%
+  select(-SECTOR)%>%
+  select(-ENTIDAD_UM)%>%
+  mutate(national_entity = ENTIDAD_NAC, .keep = "unused")%>%
+  mutate(entity_res = ENTIDAD_RES, .keep = "unused")%>%
+  mutate(municipality_res= MUNICIPIO_RES, .keep = "unused")%>%
+  mutate(Patient_Type = TIPO_PACIENTE, .keep = "unused")%>%
+  select(-FECHA_DEF)%>%
+  select(-INTUBADO)%>%
+  select(-HABLA_LENGUA_INDIG)%>%
+  mutate(Indigenous=INDIGENA, .keep = "unused")%>%
+  mutate(Other_dis=OTRA_COM, .keep = "unused")%>%
+  select(-TOMA_MUESTRA_LAB)%>%
+  select(-RESULTADO_ANTIGENO)%>%
+  select(-TOMA_MUESTRA_ANTIGENO)%>%
+  select(-CLASIFICACION_FINAL)%>%
+  mutate(Migrant = MIGRANTE, .keep = "unused")%>%
+  mutate(Country_Nationality = PAIS_NACIONALIDAD, .keep = "unused")%>%
+  mutate(Country_Origin = PAIS_ORIGEN, .keep = "unused")%>%
+  select(-UCI)%>%
+  mutate(Result = case_when(RESULTADO_LAB == "1" ~ "Positive",
+                            RESULTADO_LAB == "2" ~ "Negative")) %>%
+  mutate(Positive = ifelse(RESULTADO_LAB == "1", 1, 0), .keep = "unused") %>%
+  mutate(Male = ifelse(SEXO == "2", 1, 0),.keep = "unused") %>%
+  mutate(Pneumonia = ifelse(NEUMONIA == "1", 1, ifelse(NEUMONIA == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Age = as.numeric(EDAD), .keep = "unused") %>%
+  mutate(age_group = cut(Age, breaks = c(seq(0, 90, by = 10), Inf), right = FALSE,
+                         labels = c(paste0(seq(0, 80, 10), "-", seq(9, 89, 10)), "90+")), .keep = "unused") %>%
+  mutate(Foreign = ifelse(NACIONALIDAD == "2", 1, 0), .keep = "unused") %>%
+  mutate(Pregnant = ifelse(EMBARAZO == "1", 1, ifelse(EMBARAZO %in% c("2", "97"), 0, NA)), .keep = "unused") %>%
+  mutate(AdmitDate = as.Date(FECHA_INGRESO, format = "%Y/%m/%d"), .keep = "unused") %>%
+  mutate(SymptomDate = as.Date(FECHA_SINTOMAS, format = "%Y/%m/%d"), .keep = "unused") %>%
+  mutate(Symptom_onset = AdmitDate-SymptomDate)%>%
+  mutate(Month = format(AdmitDate, "%m"), .keep = "unused") %>%
+  mutate(Diabetes = ifelse(DIABETES == "1", 1, ifelse(DIABETES == "2", 0, NA)), .keep = "unused") %>%
+  mutate(COPD = ifelse(EPOC == "1", 1, ifelse(EPOC == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Asthma = ifelse(ASMA == "1", 1, ifelse(ASMA == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Immunosupp = ifelse(INMUSUPR == "1", 1, ifelse(INMUSUPR == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Hypertension = ifelse(HIPERTENSION == "1", 1, ifelse(HIPERTENSION == "2", 0, NA)), .keep = "unused") %>%
+  mutate(ContactCase = ifelse(OTRO_CASO == "1", 1, ifelse(OTRO_CASO == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Cardiovascular = ifelse(CARDIOVASCULAR == "1", 1, ifelse(CARDIOVASCULAR == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Obesity = ifelse(OBESIDAD == "1", 1, ifelse(OBESIDAD == "2", 0, NA)), .keep = "unused") %>%
+  mutate(ChronicKidney = ifelse(RENAL_CRONICA == "1", 1, ifelse(RENAL_CRONICA == "2", 0, NA)), .keep = "unused") %>%
+  mutate(Smoking = ifelse(TABAQUISMO == "1", 1, ifelse(TABAQUISMO == "2", 0, NA)), .keep = "unused")
+ 
+
+head(covidmexicoclean)
+```
