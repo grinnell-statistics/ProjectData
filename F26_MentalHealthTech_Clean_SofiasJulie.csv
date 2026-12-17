@@ -1,0 +1,1234 @@
+Age,SelfEmployed,FamilyHistory,Treatment,RemoteWork,TechCompany,Benefits,CareOptions,WellnessProgram,SeekHelp,Anonymity,MHConsequence,Coworkers,Supervisor,MHInterview,MentalVsPhysical,ObsConsequence,TreatmentYN,GenderGroup,CountryGroup,CompanySize,Leave
+46,Yes,Yes,No,Yes,Yes,Yes,Not sure,Yes,Don't know,Yes,No,Yes,Yes,No,Yes,Yes,0,Male,United States,1-5,Very easy
+36,Yes,Yes,No,Yes,Yes,No,No,Yes,No,Yes,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,6-25,Somewhat easy
+29,No,Yes,Yes,No,Yes,Yes,Yes,No,No,No,Maybe,Some of them,Some of them,No,No,No,1,Male,United States,100-500,Somewhat difficult
+31,Yes,No,No,Yes,Yes,No,No,No,No,Yes,No,Some of them,Some of them,No,Yes,No,0,Male,United States,1-5,Somewhat difficult
+46,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,1,Male,United States,26-100,Don't know
+41,No,No,Yes,No,No,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+33,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,Yes,Yes,No,Yes,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+35,No,Yes,Yes,No,No,Yes,Yes,No,Don't know,No,Yes,Some of them,Yes,No,No,No,1,Male,United States,More than 1000,Very easy
+33,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,1-5,Don't know
+35,No,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Female,United States,6-25,Don't know
+34,No,No,Yes,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,No,No,No,No,1,Male,United States,26-100,Somewhat difficult
+37,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,No,0,Male,United Kingdom,6-25,Very difficult
+32,No,No,No,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,0,Male,United Kingdom,6-25,Don't know
+31,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,No,Yes,0,Male,United States,1-5,Somewhat difficult
+30,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,Yes,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United Kingdom,500-1000,Somewhat easy
+42,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Male,United States,26-100,Very easy
+40,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,No,No,Yes,No,1,Female,United States,1-5,Don't know
+27,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,6-25,Very easy
+29,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,Canada,1-5,Very easy
+38,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Other,100-500,Somewhat easy
+50,No,No,No,No,Yes,Yes,Yes,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+35,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,More than 1000,Very easy
+24,No,No,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,No,Yes,1,Male,United Kingdom,6-25,Don't know
+35,No,No,No,Yes,Yes,Yes,Not sure,Don't know,Yes,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Somewhat difficult
+27,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,Some of them,No,No,Yes,No,1,Male,Canada,1-5,Very difficult
+18,No,No,No,No,Yes,No,Not sure,No,No,Don't know,Yes,No,Some of them,No,No,No,0,Male,Other,6-25,Somewhat difficult
+30,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,No,No,No,No,Don't know,No,1,Male,United States,26-100,Don't know
+38,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Female,United States,26-100,Somewhat easy
+28,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United Kingdom,26-100,Don't know
+34,No,No,No,No,Yes,No,No,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+26,Yes,No,No,No,Yes,No,Yes,Yes,No,Don't know,No,Yes,Yes,No,Yes,No,0,Male,Canada,1-5,Don't know
+30,No,Yes,Yes,No,Yes,Yes,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+22,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,No,No,No,Don't know,No,1,Male,United States,6-25,Very difficult
+33,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,100-500,Don't know
+31,No,No,No,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,100-500,Don't know
+32,No,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,1-5,Don't know
+28,No,No,No,No,Yes,No,No,No,No,Don't know,No,No,No,No,Don't know,No,0,Male,Other,100-500,Don't know
+27,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,No,No,No,Don't know,No,1,Other/nonbinary,United States,26-100,Don't know
+32,No,Yes,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,6-25,Somewhat easy
+24,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Yes,No,No,1,Male,United States,26-100,Don't know
+26,No,No,No,No,No,No,No,No,No,Yes,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,26-100,Somewhat easy
+33,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,No,Yes,No,No,No,Don't know,No,1,Male,Canada,6-25,Somewhat difficult
+44,No,Yes,Yes,No,No,Yes,No,No,Don't know,Don't know,Yes,Some of them,No,No,Don't know,Yes,1,Male,United States,More than 1000,Don't know
+26,No,No,Yes,Yes,Yes,Don't know,Not sure,Yes,Yes,Yes,No,Yes,Yes,Maybe,Yes,No,1,Female,Other,26-100,Very easy
+27,No,No,No,No,Yes,Yes,Not sure,No,Yes,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United Kingdom,100-500,Somewhat easy
+26,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,No,Yes,0,Male,Other,26-100,Very easy
+35,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,Canada,6-25,Somewhat easy
+40,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Some of them,No,No,No,Yes,0,Male,United States,More than 1000,Don't know
+23,No,Yes,Yes,Yes,Yes,No,Not sure,No,No,Don't know,No,Some of them,Yes,No,Yes,No,1,Female,Other,1-5,Very easy
+36,No,No,No,Yes,Yes,Yes,No,Don't know,Yes,Don't know,Maybe,Some of them,Some of them,Maybe,Yes,No,0,Male,United States,100-500,Don't know
+31,No,No,No,Yes,No,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Female,United States,26-100,Don't know
+34,Yes,No,No,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,1-5,Don't know
+28,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,26-100,Don't know
+34,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,Canada,6-25,Somewhat easy
+23,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Maybe,Yes,Yes,No,No,No,0,Female,United States,More than 1000,Somewhat difficult
+38,No,No,No,No,Yes,No,No,No,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,26-100,Somewhat easy
+33,No,No,No,No,Yes,Don't know,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,0,Male,United States,More than 1000,Don't know
+19,No,No,No,No,Yes,No,Yes,No,No,No,Yes,No,No,No,No,No,0,Male,United Kingdom,1-5,Somewhat difficult
+25,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Don't know
+31,Yes,Yes,No,Yes,Yes,No,No,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,1-5,Somewhat difficult
+32,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,No,1,Male,United States,26-100,Somewhat difficult
+28,No,No,No,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Some of them,Maybe,Yes,No,0,Male,Other,6-25,Very easy
+38,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,Don't know,No,Yes,Some of them,Maybe,Yes,No,0,Male,United States,100-500,Don't know
+23,No,No,No,No,Yes,Yes,Not sure,Yes,Don't know,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,26-100,Very easy
+30,No,No,No,No,No,No,No,No,No,Don't know,No,Some of them,Yes,No,No,No,0,Male,Canada,26-100,Don't know
+27,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,1-5,Very easy
+33,No,Yes,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,United States,More than 1000,Don't know
+31,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,No,No,0,Male,United States,26-100,Don't know
+39,Yes,No,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,No,Yes,1,Male,United Kingdom,6-25,Very difficult
+34,No,Yes,Yes,Yes,Yes,Yes,Not sure,No,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Female,United States,500-1000,Don't know
+29,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,No,Yes,1,Female,United States,26-100,Don't know
+32,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,500-1000,Don't know
+31,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,500-1000,Somewhat easy
+40,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,No,1,Male,United States,26-100,Very difficult
+34,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Somewhat easy
+18,No,No,No,Yes,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,Don't know,No,0,Other/nonbinary,Other,26-100,Somewhat easy
+25,No,No,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Female,Canada,26-100,Don't know
+29,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Yes,Yes,Maybe,No,No,0,Male,United States,26-100,Don't know
+24,No,Yes,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Somewhat easy
+31,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Maybe,No,No,1,Male,Other,6-25,Don't know
+33,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,6-25,Somewhat easy
+30,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,1-5,Somewhat easy
+26,No,Yes,Yes,No,No,No,Yes,No,No,No,Yes,No,No,No,No,Yes,1,Female,Canada,26-100,Very difficult
+44,No,No,No,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Female,United States,100-500,Don't know
+25,No,Yes,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,26-100,Very easy
+33,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,26-100,Somewhat easy
+29,No,No,No,No,Yes,Yes,Not sure,Yes,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+35,No,Yes,No,No,Yes,Yes,Not sure,No,No,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+35,No,Yes,Yes,Yes,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,No,No,No,1,Male,United States,26-100,Somewhat easy
+28,No,Yes,Yes,No,Yes,No,No,No,No,No,Maybe,Yes,Yes,No,Don't know,Yes,1,Male,Other,6-25,Don't know
+34,No,Yes,No,Yes,Yes,Yes,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+32,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,26-100,Somewhat difficult
+22,No,No,Yes,No,Yes,Yes,Yes,No,Don't know,Yes,Yes,No,No,No,No,No,1,Male,United States,500-1000,Don't know
+28,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,No,1,Male,United States,26-100,Somewhat easy
+45,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,1,Male,United States,6-25,Very easy
+32,No,No,No,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,100-500,Don't know
+28,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+26,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,Yes,0,Male,United Kingdom,6-25,Very easy
+21,Yes,No,No,Yes,No,No,Yes,No,No,Yes,Yes,Some of them,Yes,No,No,No,0,Male,United Kingdom,1-5,Very difficult
+27,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Don't know,No,0,Male,Canada,6-25,Very easy
+18,No,No,Yes,Yes,Yes,No,No,No,No,Yes,No,Some of them,No,No,Don't know,No,1,Male,United States,1-5,Very easy
+35,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,26-100,Don't know
+29,No,No,No,No,Yes,Yes,Yes,No,Yes,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+25,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,26-100,Very easy
+33,No,Yes,Yes,Yes,Yes,Don't know,No,Don't know,Don't know,Yes,No,Yes,Yes,No,Yes,No,1,Male,United States,6-25,Very easy
+36,No,No,No,No,Yes,Yes,No,No,No,Yes,Maybe,No,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+27,No,No,Yes,No,No,Yes,Not sure,No,No,Don't know,Maybe,Some of them,Yes,No,No,Yes,1,Male,Canada,100-500,Very difficult
+27,No,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Some of them,No,No,Don't know,No,0,Male,United States,500-1000,Don't know
+27,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+32,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No,Yes,No,Don't know,No,1,Male,United States,100-500,Don't know
+31,No,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,Yes,No,0,Male,United Kingdom,6-25,Somewhat easy
+19,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+33,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Yes,Some of them,No,No,No,1,Male,United States,More than 1000,Very easy
+32,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Yes,Some of them,No,Don't know,No,0,Male,United States,1-5,Very difficult
+27,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Don't know,No,0,Male,United States,26-100,Don't know
+38,No,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Maybe,No,No,0,Male,Other,26-100,Somewhat easy
+24,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,1,Male,Canada,26-100,Don't know
+39,No,No,No,No,No,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,United Kingdom,26-100,Don't know
+28,No,No,No,No,Yes,Don't know,No,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,6-25,Very easy
+39,No,No,Yes,No,Yes,Yes,Not sure,No,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+29,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Female,United States,6-25,Somewhat easy
+22,No,No,No,Yes,Yes,Don't know,No,Don't know,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+38,No,Yes,Yes,No,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,100-500,Don't know
+37,Yes,No,Yes,No,No,No,Yes,Yes,Yes,Yes,Yes,Some of them,No,No,Yes,No,1,Male,United Kingdom,More than 1000,Very difficult
+35,No,No,No,Yes,No,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+30,No,Yes,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,United States,More than 1000,Don't know
+37,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,No,1,Male,United States,100-500,Somewhat easy
+24,No,No,No,No,Yes,No,No,No,No,Yes,Maybe,No,Some of them,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+23,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,0,Male,United States,6-25,Somewhat easy
+30,No,No,Yes,No,Yes,No,Yes,Yes,Yes,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,Other,100-500,Somewhat easy
+29,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Female,United States,100-500,Don't know
+19,Yes,Yes,No,Yes,Yes,Don't know,Not sure,No,Yes,Yes,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,Canada,1-5,Somewhat easy
+32,No,Yes,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Some of them,No,No,No,0,Male,United States,26-100,Very easy
+28,No,No,No,Yes,Yes,No,No,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,Other,6-25,Don't know
+36,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+37,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Some of them,No,No,No,Yes,1,Male,United Kingdom,More than 1000,Somewhat difficult
+25,No,Yes,Yes,No,No,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Male,United States,26-100,Somewhat difficult
+27,No,Yes,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,No,No,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+26,No,No,No,No,No,Don't know,Not sure,No,No,Don't know,Yes,Some of them,Yes,No,No,No,0,Male,United States,26-100,Don't know
+27,No,No,Yes,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,Yes,1,Male,United States,26-100,Somewhat difficult
+25,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,Don't know,Yes,1,Male,United States,26-100,Very easy
+36,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United Kingdom,More than 1000,Somewhat easy
+25,No,Yes,Yes,No,Yes,Yes,No,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Female,United States,500-1000,Don't know
+31,No,No,No,No,Yes,Yes,No,No,Yes,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+26,No,Yes,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Don't know
+33,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Female,United States,1-5,Very difficult
+27,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,0,Female,United Kingdom,1-5,Somewhat easy
+34,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,26-100,Very easy
+42,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Yes,Yes,No,No,No,0,Male,United States,6-25,Very difficult
+23,Yes,Yes,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,Other,1-5,Very difficult
+24,No,No,No,No,Yes,Don't know,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,100-500,Very easy
+26,No,No,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Yes,No,Yes,Yes,No,Don't know,No,1,Male,United Kingdom,More than 1000,Somewhat easy
+31,Yes,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United Kingdom,6-25,Don't know
+22,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,No,No,Maybe,No,No,1,Male,Other,More than 1000,Very difficult
+23,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Yes,No,0,Female,United States,6-25,Don't know
+34,No,Yes,Yes,No,No,Yes,Yes,Yes,No,Don't know,No,Some of them,Yes,No,No,No,1,Female,Canada,More than 1000,Somewhat easy
+31,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,United States,26-100,Don't know
+28,No,No,No,No,No,No,Not sure,No,Yes,Yes,No,Some of them,Some of them,Maybe,Yes,No,0,Male,United Kingdom,100-500,Somewhat easy
+32,No,No,Yes,Yes,Yes,Yes,Not sure,Don't know,Don't know,Yes,No,Yes,Yes,No,Yes,Yes,1,Female,United States,6-25,Very easy
+45,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Female,United States,1-5,Somewhat difficult
+33,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,6-25,Very easy
+29,No,No,No,Yes,Yes,No,No,No,No,No,Maybe,No,Yes,Maybe,No,No,0,Male,Other,6-25,Don't know
+26,Yes,No,No,No,No,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,Other,6-25,Somewhat easy
+28,No,No,No,No,Yes,Don't know,No,No,Don't know,Yes,No,Yes,Yes,Maybe,Don't know,No,0,Female,United Kingdom,26-100,Somewhat easy
+45,No,No,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+43,No,Yes,Yes,Yes,Yes,Yes,Not sure,No,Don't know,Don't know,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Very difficult
+37,No,No,No,Yes,Yes,Yes,No,No,No,Don't know,Yes,Some of them,No,Maybe,No,No,0,Male,United States,500-1000,Don't know
+24,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,6-25,Somewhat easy
+26,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,No,Some of them,No,No,Yes,No,0,Male,Other,6-25,Somewhat easy
+23,No,Yes,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United Kingdom,1-5,Don't know
+35,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,No,Yes,Maybe,No,No,No,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+38,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Female,Other,1-5,Somewhat easy
+28,No,Yes,Yes,No,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,26-100,Somewhat easy
+28,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,26-100,Don't know
+35,No,No,Yes,No,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,Don't know,No,1,Male,United States,6-25,Don't know
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,0,Female,Other,100-500,Very difficult
+31,Yes,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+35,No,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Female,United States,500-1000,Don't know
+26,No,No,No,No,Yes,Yes,No,No,No,Yes,No,Some of them,Yes,No,No,No,0,Male,United States,More than 1000,Somewhat easy
+27,No,Yes,No,Yes,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Yes,No,0,Male,United States,6-25,Somewhat easy
+28,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United Kingdom,More than 1000,Don't know
+27,No,Yes,Yes,No,Yes,Yes,No,No,No,Don't know,No,Some of them,Some of them,No,Yes,No,1,Female,United States,26-100,Very easy
+34,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,500-1000,Somewhat easy
+41,No,No,Yes,Yes,Yes,No,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Male,United States,6-25,Very difficult
+37,No,No,No,No,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,1-5,Very difficult
+34,No,Yes,No,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,No,Yes,No,0,Male,Other,100-500,Very easy
+32,No,Yes,Yes,Yes,Yes,Don't know,Not sure,No,No,Don't know,Yes,No,No,No,No,Yes,1,Male,United Kingdom,100-500,Somewhat difficult
+21,No,No,Yes,Yes,Yes,No,Yes,No,No,Don't know,No,Some of them,Some of them,Maybe,Yes,No,1,Male,Canada,6-25,Somewhat difficult
+30,No,No,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,Yes,Yes,No,Don't know,No,1,Male,United States,26-100,Somewhat easy
+24,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+26,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,Don't know,No,0,Male,Other,100-500,Very easy
+40,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Female,United States,26-100,Somewhat easy
+37,No,Yes,No,No,No,No,No,No,No,Don't know,Yes,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,26-100,Don't know
+26,Yes,No,Yes,Yes,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,1,Male,United Kingdom,1-5,Don't know
+32,No,Yes,Yes,No,Yes,Don't know,No,No,No,No,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,6-25,Don't know
+32,No,No,Yes,No,No,Yes,Yes,Don't know,Don't know,Yes,No,Yes,Yes,No,Yes,No,1,Female,United States,100-500,Very easy
+27,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Don't know,Don't know,No,Some of them,No,No,Don't know,No,1,Female,United States,1-5,Very difficult
+30,Yes,No,Yes,Yes,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,Other,6-25,Very difficult
+31,Yes,No,No,No,Yes,Yes,Yes,No,Don't know,Yes,No,Some of them,Some of them,No,Yes,No,0,Male,Canada,6-25,Very easy
+29,No,No,Yes,No,No,Yes,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Female,United States,500-1000,Somewhat difficult
+41,No,No,No,No,Yes,Yes,Not sure,No,No,Don't know,Yes,No,Some of them,No,Don't know,No,0,Male,United States,26-100,Very easy
+34,No,No,No,No,Yes,Yes,No,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Female,United States,6-25,Somewhat easy
+33,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,Yes,Don't know,No,0,Male,United Kingdom,26-100,Don't know
+28,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,6-25,Don't know
+28,No,No,Yes,No,Yes,No,Yes,No,No,Yes,Yes,No,Some of them,No,No,No,1,Male,United States,More than 1000,Very difficult
+23,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,No,Yes,No,Yes,No,0,Male,United States,26-100,Don't know
+24,No,No,No,No,Yes,Don't know,No,Don't know,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,1-5,Very easy
+32,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,1-5,Very difficult
+34,Yes,No,No,Yes,Yes,Don't know,Not sure,Yes,Yes,Don't know,Yes,No,No,No,Yes,No,0,Male,Other,1-5,Somewhat difficult
+24,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Don't know,Maybe,Some of them,No,Maybe,Yes,No,0,Male,United States,6-25,Very easy
+26,Yes,No,Yes,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Male,United Kingdom,1-5,Don't know
+36,No,No,Yes,No,Yes,Yes,No,No,Yes,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,26-100,Don't know
+41,No,No,Yes,Yes,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,No,Maybe,No,No,1,Male,United States,500-1000,Don't know
+38,No,No,Yes,No,No,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,No,No,No,No,No,1,Male,United Kingdom,More than 1000,Very difficult
+38,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Yes,No,No,No,0,Male,United States,26-100,Don't know
+30,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Yes,No,Some of them,Some of them,No,Yes,No,0,Male,Other,26-100,Somewhat easy
+25,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,United Kingdom,26-100,Somewhat difficult
+37,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,Canada,26-100,Don't know
+34,No,Yes,No,No,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,No,Yes,0,Male,United Kingdom,6-25,Somewhat difficult
+37,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,No,1,Female,United States,More than 1000,Somewhat easy
+28,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,No,Yes,1,Female,Canada,6-25,Don't know
+22,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Maybe,No,No,0,Male,Other,6-25,Don't know
+34,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,Yes,1,Male,United States,1-5,Somewhat difficult
+33,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Don't know,No,1,Male,United States,26-100,Somewhat easy
+25,No,No,No,No,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,No,No,No,0,Male,Other,6-25,Somewhat difficult
+27,No,No,No,Yes,Yes,Yes,Yes,Don't know,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Somewhat easy
+40,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,No,Yes,1,Male,United States,More than 1000,Don't know
+21,No,No,Yes,No,No,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+29,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,United Kingdom,6-25,Very easy
+32,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,1,Male,United States,1-5,Don't know
+29,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Don't know,Yes,Maybe,Some of them,No,Maybe,Don't know,No,1,Female,United States,500-1000,Don't know
+23,No,Yes,Yes,Yes,No,Don't know,No,No,Don't know,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Male,United States,26-100,Somewhat easy
+28,No,Yes,No,No,Yes,Yes,No,No,Don't know,Yes,No,Some of them,Yes,No,Yes,Yes,0,Male,United States,100-500,Somewhat easy
+31,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,100-500,Very easy
+27,No,No,No,No,No,Don't know,Not sure,Don't know,Don't know,No,Maybe,Yes,Yes,No,Don't know,No,0,Male,United Kingdom,100-500,Very easy
+24,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+29,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Canada,6-25,Somewhat difficult
+23,No,No,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Female,United Kingdom,6-25,Don't know
+42,No,No,No,Yes,Yes,No,Yes,No,Yes,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,6-25,Somewhat easy
+24,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,0,Male,United Kingdom,1-5,Don't know
+25,No,Yes,Yes,No,Yes,No,Yes,No,No,No,Yes,No,No,No,No,Yes,1,Male,Other,6-25,Very difficult
+27,No,No,Yes,No,Yes,Yes,No,No,No,Yes,Maybe,Yes,No,No,Don't know,No,1,Female,United States,6-25,Don't know
+27,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,Some of them,Some of them,No,No,No,0,Male,Canada,6-25,Very difficult
+30,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,100-500,Don't know
+29,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,Some of them,Some of them,No,No,No,1,Male,Other,6-25,Very difficult
+43,Yes,No,No,Yes,Yes,No,Not sure,No,No,Don't know,Maybe,Yes,Yes,Yes,Don't know,No,0,Male,Canada,6-25,Somewhat easy
+32,No,No,No,No,Yes,No,Yes,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Very easy
+41,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Don't know,No,Yes,Yes,Yes,Yes,No,1,Male,United States,26-100,Very easy
+32,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Yes,Some of them,Maybe,Don't know,Yes,1,Male,United Kingdom,1-5,Very easy
+37,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,United States,26-100,Don't know
+32,No,No,No,Yes,Yes,No,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,6-25,Very easy
+30,Yes,No,No,Yes,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,No,No,0,Male,Other,1-5,Somewhat difficult
+23,No,Yes,Yes,No,No,Yes,No,Don't know,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Female,United States,100-500,Don't know
+30,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Very easy
+34,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Yes,Some of them,No,Don't know,No,0,Male,United Kingdom,26-100,Somewhat easy
+38,No,No,Yes,Yes,Yes,Yes,No,No,No,Don't know,Yes,No,No,No,No,No,1,Male,United States,26-100,Don't know
+33,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,Canada,100-500,Don't know
+34,No,No,No,No,No,Yes,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+28,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+28,No,No,Yes,No,No,Yes,Yes,Yes,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Male,United States,100-500,Very easy
+23,No,Yes,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,No,No,0,Male,United States,100-500,Don't know
+22,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,Yes,Yes,Don't know,Maybe,Some of them,Yes,No,No,Yes,1,Male,Other,6-25,Somewhat easy
+27,No,No,No,No,Yes,No,No,No,No,Yes,Yes,No,No,No,Don't know,No,0,Male,Other,6-25,Don't know
+18,No,No,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+35,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,No,Some of them,No,Don't know,No,1,Male,United States,26-100,Somewhat difficult
+25,No,No,No,No,No,Don't know,Not sure,No,No,Don't know,No,Some of them,Some of them,No,No,No,0,Male,Canada,100-500,Don't know
+27,No,Yes,Yes,No,Yes,No,No,No,No,Yes,Maybe,Yes,Yes,Yes,Yes,No,1,Male,United Kingdom,6-25,Somewhat easy
+26,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+18,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Yes,No,0,Male,United States,26-100,Very easy
+38,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,No,Some of them,No,No,Don't know,Yes,1,Female,United States,1-5,Don't know
+26,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+30,Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,Yes,No,Yes,No,0,Male,Other,1-5,Somewhat easy
+35,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+45,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+32,No,No,No,No,Yes,Yes,No,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+56,No,No,Yes,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,No,Yes,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+24,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,No,No,No,No,0,Female,United States,500-1000,Don't know
+30,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Don't know,Don't know,No,Yes,Yes,No,Yes,No,1,Female,United States,26-100,Very easy
+60,No,No,No,No,Yes,Yes,No,Don't know,Yes,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Don't know
+33,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+37,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,More than 1000,Don't know
+23,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Some of them,No,Yes,No,1,Female,United States,More than 1000,Don't know
+31,No,No,Yes,No,Yes,Yes,Not sure,Don't know,Don't know,Yes,No,Yes,Yes,No,Yes,No,1,Female,United States,More than 1000,Somewhat easy
+26,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+28,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Some of them,Yes,No,Yes,No,1,Female,United States,100-500,Somewhat easy
+37,No,No,Yes,No,Yes,Yes,Yes,Don't know,Yes,Don't know,No,Some of them,Yes,No,Yes,No,1,Female,United States,More than 1000,Somewhat easy
+26,No,Yes,Yes,No,Yes,Yes,No,No,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Yes,No,1,Male,Canada,6-25,Don't know
+30,No,Yes,Yes,No,Yes,Yes,Not sure,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Other/nonbinary,United States,26-100,Somewhat easy
+26,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,Yes,0,Male,United States,26-100,Don't know
+25,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+27,No,No,No,No,Yes,Yes,Not sure,Yes,Yes,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+25,No,No,Yes,Yes,No,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,Canada,6-25,Somewhat difficult
+35,No,No,Yes,No,Yes,Yes,Not sure,Don't know,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United States,100-500,Don't know
+36,Yes,No,Yes,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,1-5,Somewhat easy
+26,No,Yes,Yes,No,Yes,Yes,Not sure,No,Don't know,Don't know,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Don't know
+27,No,Yes,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Very easy
+30,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,6-25,Don't know
+29,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,100-500,Don't know
+25,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Very easy
+22,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,No,Some of them,No,Yes,Yes,1,Female,United States,More than 1000,Somewhat easy
+29,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,26-100,Somewhat easy
+41,No,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,100-500,Somewhat easy
+29,No,No,Yes,No,Yes,Yes,No,No,Don't know,Don't know,Yes,Some of them,Some of them,No,No,No,1,Male,United States,More than 1000,Don't know
+32,No,No,No,No,Yes,Yes,Not sure,Don't know,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,500-1000,Somewhat easy
+24,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Maybe,Some of them,No,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+25,No,No,Yes,No,Yes,Yes,No,Don't know,No,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+25,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+30,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,No,Some of them,No,Don't know,No,0,Female,United States,More than 1000,Somewhat easy
+25,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Yes,Don't know,No,Yes,Yes,No,Yes,No,1,Male,United States,More than 1000,Don't know
+30,Yes,No,No,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,1-5,Don't know
+33,Yes,Yes,Yes,No,No,No,No,No,No,Don't know,Yes,No,No,Maybe,Yes,Yes,1,Male,Other,1-5,Somewhat difficult
+24,No,No,No,No,Yes,Yes,Not sure,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,No,0,Male,United States,26-100,Very easy
+25,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Yes,Some of them,No,No,No,No,1,Male,Canada,More than 1000,Don't know
+31,No,No,No,No,No,Don't know,No,No,No,Yes,Maybe,No,No,No,No,No,0,Male,United States,100-500,Somewhat easy
+45,Yes,No,Yes,No,Yes,No,No,No,No,Don't know,No,No,No,No,Don't know,No,1,Male,Other,1-5,Very difficult
+29,No,No,No,Yes,No,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,Maybe,No,No,0,Male,Other,6-25,Don't know
+46,No,No,No,No,Yes,Yes,Not sure,Yes,Don't know,Don't know,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,26-100,Very easy
+30,No,No,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United Kingdom,26-100,Don't know
+29,Yes,No,No,No,Yes,Yes,Not sure,Don't know,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,United States,More than 1000,Very easy
+24,No,No,No,No,Yes,Yes,Yes,Don't know,Don't know,Yes,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+29,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,26-100,Very easy
+35,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,No,Yes,Yes,No,No,No,0,Male,United States,26-100,Don't know
+33,No,Yes,No,Yes,Yes,No,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,0,Female,United States,26-100,Very difficult
+27,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,No,No,No,No,No,0,Male,United States,More than 1000,Very easy
+36,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+33,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,United Kingdom,1-5,Don't know
+25,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,No,Don't know,No,1,Female,United States,26-100,Don't know
+23,No,Yes,Yes,No,No,Don't know,No,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,100-500,Don't know
+54,No,Yes,Yes,No,Yes,Don't know,No,Yes,Yes,Don't know,No,No,Yes,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+22,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+25,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Other/nonbinary,United States,More than 1000,Don't know
+29,No,No,No,No,No,Don't know,No,No,No,Don't know,Maybe,Yes,Yes,Maybe,Don't know,No,0,Male,Other,6-25,Don't know
+27,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,No,Yes,No,1,Male,United States,More than 1000,Don't know
+30,No,No,No,No,Yes,No,No,No,Don't know,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United Kingdom,6-25,Very easy
+26,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,Yes,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+25,No,Yes,No,No,Yes,Yes,Yes,Yes,No,Don't know,No,Some of them,Yes,No,No,No,0,Female,Other,6-25,Somewhat easy
+31,No,No,Yes,No,No,No,Yes,No,Don't know,Yes,No,Some of them,No,No,No,No,1,Male,United States,500-1000,Don't know
+33,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+34,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Yes,Yes,Maybe,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+34,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,100-500,Somewhat easy
+29,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,1-5,Very easy
+33,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,United States,6-25,Somewhat difficult
+34,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,Don't know,No,Yes,Yes,No,Yes,No,1,Male,Other,26-100,Somewhat difficult
+26,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,No,Maybe,Some of them,Yes,No,No,No,1,Male,United States,100-500,Don't know
+32,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,More than 1000,Don't know
+28,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,No,No,No,No,1,Male,United States,More than 1000,Somewhat difficult
+35,No,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Very easy
+36,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,No,Some of them,Some of them,No,Don't know,No,1,Male,United States,100-500,Very easy
+21,No,Yes,Yes,No,Yes,Yes,No,No,Don't know,Yes,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,100-500,Don't know
+21,No,No,Yes,No,No,Don't know,Not sure,No,No,No,Yes,Some of them,No,No,No,No,1,Male,United Kingdom,6-25,Very easy
+22,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Some of them,No,Yes,No,0,Female,United States,More than 1000,Somewhat easy
+41,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Don't know,Maybe,Yes,Some of them,No,No,Yes,1,Male,United States,More than 1000,Somewhat difficult
+55,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,1,Male,United States,More than 1000,Very easy
+32,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,26-100,Somewhat easy
+21,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Female,United States,26-100,Somewhat easy
+45,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+27,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,No,No,No,No,No,1,Female,United States,More than 1000,Don't know
+25,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,26-100,Don't know
+34,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Female,United States,More than 1000,Very difficult
+26,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Maybe,No,No,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+41,No,No,Yes,No,Yes,Yes,Not sure,No,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Male,Canada,500-1000,Somewhat easy
+27,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,More than 1000,Don't know
+31,No,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+25,No,Yes,Yes,Yes,Yes,No,No,No,No,Yes,No,Yes,Yes,No,No,No,1,Male,Other,26-100,Somewhat easy
+26,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,No,No,No,No,1,Male,United States,6-25,Don't know
+27,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,No,Yes,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+42,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,500-1000,Don't know
+29,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Yes,Some of them,No,No,No,No,1,Other/nonbinary,United States,1-5,Very difficult
+25,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Female,United States,6-25,Somewhat difficult
+33,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Maybe,Some of them,No,No,Don't know,No,1,Female,Other,More than 1000,Don't know
+40,No,Yes,Yes,No,No,Yes,No,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+31,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+26,No,Yes,Yes,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,No,Yes,No,1,Male,Canada,26-100,Very easy
+24,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,0,Female,United States,500-1000,Very difficult
+29,No,No,No,No,No,Yes,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+48,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,No,No,No,No,No,0,Male,United Kingdom,26-100,Don't know
+35,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,No,Yes,0,Male,United Kingdom,6-25,Very difficult
+32,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Female,United States,100-500,Don't know
+29,No,No,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Male,Canada,100-500,Somewhat easy
+26,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,1,Male,United States,6-25,Somewhat difficult
+28,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,26-100,Don't know
+23,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,No,No,No,0,Male,United States,More than 1000,Don't know
+35,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,No,Yes,1,Male,United States,100-500,Very difficult
+29,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Male,Other,26-100,Very easy
+26,No,Yes,No,No,Yes,Yes,Yes,No,Yes,Yes,No,Some of them,Yes,Maybe,No,No,0,Male,United States,6-25,Very easy
+33,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Yes,Some of them,No,Yes,No,1,Male,United States,26-100,Don't know
+33,No,No,No,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,Yes,Some of them,No,No,Yes,No,0,Male,United States,More than 1000,Don't know
+22,Yes,No,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,0,Male,Other,6-25,Somewhat easy
+30,No,Yes,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Female,Other,500-1000,Don't know
+33,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Somewhat easy
+31,No,Yes,Yes,No,No,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,No,No,1,Female,United States,More than 1000,Very difficult
+21,No,Yes,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,Yes,0,Male,United States,More than 1000,Don't know
+31,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Yes,No,No,No,Yes,No,1,Other/nonbinary,United Kingdom,More than 1000,Don't know
+26,No,No,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Yes,No,1,Female,United States,100-500,Somewhat difficult
+30,No,Yes,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+30,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,No,Yes,Yes,Maybe,No,No,1,Other/nonbinary,Other,100-500,Somewhat difficult
+23,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,Maybe,No,No,0,Male,Other,6-25,Don't know
+34,No,No,No,No,Yes,No,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+55,No,Yes,Yes,Yes,Yes,No,Yes,No,Don't know,Don't know,Yes,No,No,No,No,Yes,1,Male,United States,1-5,Don't know
+28,No,Yes,Yes,Yes,Yes,Yes,No,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Male,Other,1-5,Very easy
+26,No,No,No,Yes,Yes,Don't know,No,Don't know,No,Don't know,No,Some of them,No,No,Don't know,No,0,Male,Other,26-100,Don't know
+28,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,No,Yes,Yes,Yes,Yes,No,1,Male,Other,6-25,Very easy
+32,No,Yes,Yes,No,Yes,No,No,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United Kingdom,6-25,Somewhat easy
+28,No,No,Yes,No,No,Yes,Yes,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+21,No,No,No,No,No,Don't know,Not sure,No,Yes,Yes,No,Some of them,Some of them,Maybe,Yes,No,0,Male,United States,6-25,Don't know
+24,No,Yes,Yes,No,Yes,No,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Male,United States,100-500,Somewhat difficult
+26,No,No,No,No,No,Yes,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Female,United States,More than 1000,Don't know
+23,No,No,No,No,No,Yes,No,No,No,Don't know,No,Yes,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+24,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,Yes,Yes,No,0,Female,United States,More than 1000,Somewhat easy
+28,Yes,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Yes,No,0,Male,Canada,100-500,Somewhat easy
+24,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Yes,No,Some of them,No,Yes,No,1,Female,United States,6-25,Very easy
+33,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes,Yes,Some of them,Some of them,Yes,Don't know,No,1,Male,United States,1-5,Somewhat easy
+34,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+27,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,United States,26-100,Somewhat difficult
+28,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Don't know
+26,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,Yes,0,Male,United States,More than 1000,Don't know
+20,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,Other,100-500,Very easy
+23,No,No,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Female,United States,26-100,Don't know
+29,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,1-5,Somewhat easy
+26,No,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,No,No,0,Male,United Kingdom,6-25,Don't know
+36,No,No,No,Yes,Yes,Yes,No,Yes,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+41,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,Maybe,Yes,Yes,1,Male,United States,More than 1000,Don't know
+33,No,No,No,Yes,Yes,Yes,No,Don't know,No,Don't know,No,Some of them,Yes,No,Yes,No,0,Female,United States,100-500,Don't know
+23,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Male,Canada,6-25,Very easy
+39,No,Yes,No,No,Yes,Yes,No,No,Don't know,Don't know,Yes,Some of them,Some of them,No,No,Yes,0,Male,United States,More than 1000,Don't know
+34,No,Yes,No,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,0,Male,United States,More than 1000,Don't know
+26,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,100-500,Somewhat difficult
+24,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+37,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,Canada,More than 1000,Don't know
+43,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,6-25,Very easy
+40,No,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Yes,Yes,No,Some of them,No,Yes,No,0,Other/nonbinary,United States,More than 1000,Don't know
+30,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,United States,More than 1000,Very difficult
+34,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+27,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,100-500,Don't know
+36,No,No,No,No,Yes,Don't know,No,No,No,Yes,No,Yes,Yes,Maybe,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+27,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Other,6-25,Somewhat easy
+35,No,Yes,No,No,Yes,Yes,No,No,No,Yes,Yes,No,No,No,Don't know,No,0,Male,Other,100-500,Don't know
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,Yes,No,0,Male,United Kingdom,6-25,Don't know
+37,No,No,No,No,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,500-1000,Don't know
+29,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,26-100,Don't know
+33,No,No,No,No,Yes,Yes,Not sure,Yes,Yes,Don't know,Maybe,Some of them,Yes,No,Yes,No,0,Female,United States,500-1000,Very easy
+28,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+26,No,Yes,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,No,No,0,Female,United States,26-100,Somewhat difficult
+27,No,Yes,Yes,Yes,Yes,Don't know,No,Yes,Don't know,Don't know,Yes,Some of them,Yes,No,Yes,No,1,Male,United States,6-25,Somewhat easy
+38,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United Kingdom,26-100,Somewhat easy
+57,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,1,Male,United States,More than 1000,Don't know
+28,No,No,Yes,No,Yes,No,No,No,No,No,Yes,No,Some of them,No,No,No,1,Male,United Kingdom,More than 1000,Very difficult
+26,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Yes,Yes,Maybe,No,No,0,Male,Other,6-25,Don't know
+42,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Yes,Yes,Some of them,No,No,Don't know,No,1,Female,Other,100-500,Don't know
+31,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,100-500,Very easy
+58,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,More than 1000,Somewhat easy
+29,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,United States,6-25,Very difficult
+39,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United Kingdom,More than 1000,Don't know
+34,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Very difficult
+57,No,No,Yes,No,Yes,Yes,Not sure,Yes,Yes,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+27,No,Yes,Yes,No,Yes,No,Not sure,No,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,Other,6-25,Somewhat difficult
+23,Yes,Yes,Yes,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Don't know,No,1,Male,Other,26-100,Don't know
+18,No,No,No,Yes,No,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,500-1000,Very easy
+30,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Female,United States,100-500,Don't know
+23,No,No,No,No,No,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,26-100,Don't know
+43,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+18,No,Yes,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Female,United Kingdom,1-5,Don't know
+29,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+48,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+43,No,No,Yes,No,No,No,Yes,Don't know,No,Don't know,Maybe,Some of them,Some of them,No,No,Yes,1,Male,Other,26-100,Somewhat easy
+28,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Female,United States,26-100,Don't know
+30,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Male,United States,1-5,Very easy
+26,No,No,No,No,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,No,Yes,No,0,Male,Other,6-25,Very easy
+33,No,No,No,No,No,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Other,6-25,Don't know
+31,No,No,No,No,Yes,Yes,Not sure,Don't know,Don't know,Yes,No,No,Some of them,No,Yes,No,0,Male,United States,More than 1000,Don't know
+30,No,No,No,No,No,Don't know,Not sure,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,100-500,Don't know
+27,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,0,Male,Other,26-100,Somewhat difficult
+24,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,Yes,1,Female,United States,1-5,Don't know
+25,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+23,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,No,Don't know,Maybe,Some of them,Some of them,No,Yes,Yes,1,Female,United States,More than 1000,Don't know
+36,No,No,Yes,No,No,Yes,Not sure,No,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,United States,More than 1000,Somewhat difficult
+25,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,No,No,Yes,Yes,Some of them,No,No,No,Yes,1,Female,United States,1-5,Somewhat difficult
+54,No,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,No,Yes,Yes,Maybe,No,No,1,Male,United Kingdom,More than 1000,Very easy
+34,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Yes,No,0,Male,Other,6-25,Somewhat easy
+38,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,No,No,No,No,No,1,Female,United States,26-100,Don't know
+40,Yes,Yes,No,No,Yes,No,No,No,No,No,Yes,Some of them,No,No,No,Yes,0,Male,Other,More than 1000,Don't know
+32,No,No,No,No,Yes,No,Not sure,No,Don't know,Don't know,No,No,Some of them,No,Don't know,No,0,Male,United Kingdom,26-100,Don't know
+25,No,No,No,No,No,Don't know,Not sure,Don't know,Yes,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,Other,More than 1000,Don't know
+35,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,No,No,1,Female,United States,100-500,Don't know
+46,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,No,No,Yes,No,1,Male,United States,More than 1000,Don't know
+42,No,No,No,No,No,Yes,No,Yes,No,Don't know,Maybe,Yes,Yes,Maybe,No,No,0,Male,United States,100-500,Very difficult
+32,No,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,United Kingdom,6-25,Don't know
+47,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,No,Yes,No,1,Male,United States,More than 1000,Very easy
+22,No,No,No,No,Yes,Yes,Not sure,Yes,Don't know,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Don't know
+33,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Female,United States,500-1000,Very easy
+25,No,No,No,No,Yes,No,No,No,No,No,Maybe,Some of them,No,No,Yes,No,0,Female,United States,6-25,Somewhat easy
+29,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+39,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,0,Male,United States,26-100,Very easy
+38,No,Yes,Yes,No,Yes,Yes,Not sure,Yes,Yes,Yes,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Don't know
+43,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+46,No,No,Yes,Yes,Yes,Yes,Not sure,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,500-1000,Don't know
+38,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Yes,Yes,No,No,Yes,1,Female,United States,More than 1000,Very easy
+33,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,Some of them,Some of them,No,No,No,1,Male,Other,6-25,Very easy
+34,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,Yes,Yes,No,No,No,1,Male,United Kingdom,26-100,Very easy
+62,No,No,No,No,Yes,Yes,Yes,Don't know,Yes,Don't know,Maybe,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Don't know
+23,No,No,No,No,No,Don't know,Not sure,Don't know,Don't know,Yes,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,United States,More than 1000,Don't know
+35,No,No,No,No,No,No,No,No,No,Don't know,Maybe,No,No,No,No,No,0,Male,United States,More than 1000,Don't know
+25,No,Yes,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,Yes,0,Male,Other,26-100,Don't know
+36,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Don't know,No,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,1-5,Somewhat difficult
+41,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Female,United States,500-1000,Very easy
+24,Yes,No,No,No,Yes,Yes,Yes,Don't know,Don't know,Yes,No,Some of them,Some of them,Maybe,Yes,No,0,Male,Other,1-5,Somewhat easy
+51,No,No,Yes,Yes,Yes,No,Yes,Yes,No,No,Yes,No,No,No,Don't know,Yes,1,Male,Other,26-100,Somewhat difficult
+29,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,No,Some of them,No,Yes,No,1,Male,United States,6-25,Very easy
+31,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Female,Canada,100-500,Don't know
+27,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+31,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Yes,Yes,Yes,No,No,1,Male,Other,100-500,Somewhat easy
+27,Yes,Yes,No,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,0,Female,Other,1-5,Very difficult
+23,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,Other,6-25,Very easy
+21,No,No,No,No,Yes,Don't know,Not sure,Don't know,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Canada,26-100,Don't know
+27,No,Yes,Yes,No,Yes,No,Yes,No,No,No,Yes,Some of them,Some of them,No,No,No,1,Female,Other,6-25,Somewhat difficult
+39,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Some of them,Yes,No,No,No,1,Male,United States,26-100,Somewhat easy
+26,No,Yes,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,No,No,1,Male,United States,More than 1000,Don't know
+27,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+22,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,No,Some of them,Some of them,No,No,Yes,1,Female,United States,500-1000,Don't know
+26,No,Yes,Yes,No,No,Don't know,No,No,No,Don't know,Maybe,No,No,No,No,No,1,Female,United States,100-500,Somewhat difficult
+31,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Female,United States,100-500,Somewhat easy
+32,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,Yes,Yes,No,0,Male,United Kingdom,6-25,Don't know
+28,No,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,100-500,Don't know
+28,No,Yes,Yes,No,Yes,No,Not sure,No,No,Yes,Yes,Some of them,Some of them,Yes,No,Yes,1,Other/nonbinary,United Kingdom,100-500,Somewhat difficult
+23,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,No,Some of them,No,Yes,No,0,Female,United Kingdom,6-25,Very easy
+30,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United Kingdom,26-100,Very easy
+36,No,Yes,Yes,No,Yes,Yes,No,No,Yes,Don't know,Yes,Some of them,Yes,No,No,No,1,Male,United States,More than 1000,Somewhat difficult
+21,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Don't know
+30,No,No,No,No,Yes,No,No,Don't know,No,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,26-100,Somewhat easy
+25,No,Yes,No,No,No,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,United States,500-1000,Don't know
+32,No,No,Yes,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,1,Male,Other,6-25,Very easy
+29,No,No,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Female,Canada,1-5,Don't know
+21,No,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Other/nonbinary,United Kingdom,26-100,Somewhat easy
+27,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,Other,100-500,Somewhat easy
+32,No,No,Yes,No,No,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,Canada,More than 1000,Don't know
+34,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,Other,More than 1000,Very easy
+33,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+22,No,Yes,Yes,Yes,Yes,No,Not sure,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Yes,No,1,Male,Other,6-25,Somewhat easy
+24,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,0,Male,United States,More than 1000,Don't know
+65,Yes,No,No,Yes,No,No,No,No,No,Don't know,Maybe,Some of them,No,No,Yes,No,0,Male,United States,6-25,Very easy
+27,No,Yes,Yes,Yes,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,No,No,Yes,No,1,Male,United States,100-500,Don't know
+33,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,Other,More than 1000,Very easy
+36,No,No,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+40,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,No,No,0,Male,Canada,26-100,Somewhat difficult
+28,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,No,No,1,Male,United States,More than 1000,Somewhat difficult
+39,No,No,Yes,No,Yes,Yes,Not sure,Yes,Don't know,Yes,Yes,Yes,Yes,No,Don't know,No,1,Male,United States,500-1000,Don't know
+32,No,No,Yes,No,Yes,Yes,No,No,Yes,Don't know,No,Yes,Some of them,Maybe,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+31,No,Yes,No,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,No,Some of them,No,No,No,0,Male,United States,More than 1000,Somewhat easy
+38,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,100-500,Don't know
+23,No,Yes,Yes,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,1-5,Don't know
+42,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Yes,Yes,Maybe,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+27,No,No,No,No,Yes,Don't know,Not sure,Don't know,Yes,Don't know,No,Some of them,Yes,No,Yes,No,0,Female,United States,500-1000,Don't know
+26,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,No,No,Yes,1,Female,United States,26-100,Somewhat difficult
+50,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,No,No,No,No,No,No,0,Male,United States,26-100,Don't know
+37,No,Yes,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,26-100,Somewhat easy
+23,No,No,No,No,Yes,Don't know,No,Don't know,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+33,No,Yes,No,Yes,Yes,Don't know,Not sure,No,No,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,6-25,Very easy
+29,Yes,No,No,Yes,Yes,Yes,Yes,No,No,Yes,Yes,Some of them,No,No,No,No,0,Male,Canada,26-100,Very difficult
+34,No,Yes,Yes,Yes,No,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+41,No,Yes,Yes,No,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,More than 1000,Don't know
+50,No,Yes,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,100-500,Don't know
+29,No,No,Yes,No,No,Yes,Not sure,Yes,Yes,Yes,Maybe,Some of them,No,No,Don't know,Yes,1,Male,Canada,More than 1000,Somewhat difficult
+35,No,No,No,No,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,6-25,Very easy
+27,No,No,No,Yes,Yes,No,No,No,No,Yes,Yes,Some of them,Yes,No,No,No,0,Male,Other,1-5,Don't know
+40,No,No,No,No,No,Don't know,Not sure,No,No,Don't know,Maybe,Yes,Yes,Maybe,Don't know,No,0,Female,United States,26-100,Somewhat easy
+27,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,No,Yes,1,Male,Other,100-500,Don't know
+29,No,No,No,No,Yes,Yes,Yes,Yes,No,Yes,Maybe,Some of them,Some of them,No,Don't know,Yes,0,Female,United States,26-100,Don't know
+31,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,1,Male,United States,6-25,Somewhat easy
+43,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United States,6-25,Somewhat easy
+34,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,26-100,Don't know
+29,No,Yes,Yes,No,Yes,Don't know,No,No,No,No,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Somewhat difficult
+19,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,Canada,1-5,Don't know
+41,No,Yes,Yes,No,Yes,Yes,Not sure,Yes,Yes,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Male,United States,More than 1000,Don't know
+29,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,100-500,Don't know
+23,No,No,No,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Yes,No,0,Male,United States,100-500,Don't know
+24,No,Yes,Yes,No,Yes,Yes,Not sure,No,No,Don't know,Yes,No,No,No,No,Yes,1,Female,United States,100-500,Somewhat difficult
+31,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+43,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,500-1000,Don't know
+31,No,Yes,Yes,No,Yes,No,No,No,Don't know,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,United States,100-500,Somewhat difficult
+29,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+35,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,6-25,Very easy
+33,No,Yes,Yes,No,No,Yes,Not sure,No,No,Yes,Yes,No,No,No,No,No,1,Male,United States,100-500,Somewhat difficult
+30,Yes,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,No,1,Female,United States,1-5,Somewhat difficult
+27,No,No,No,No,Yes,Yes,Not sure,Don't know,Don't know,Yes,Maybe,No,No,No,No,No,0,Male,United States,More than 1000,Don't know
+32,No,No,No,No,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,100-500,Don't know
+50,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,No,0,Male,United States,1-5,Don't know
+24,No,No,No,No,No,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,No,No,0,Male,United States,26-100,Don't know
+27,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,26-100,Don't know
+27,No,No,No,Yes,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,1-5,Don't know
+32,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,6-25,Somewhat easy
+42,Yes,No,No,Yes,No,No,Yes,No,No,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,6-25,Very easy
+37,No,No,No,No,No,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,No,No,0,Male,United States,More than 1000,Don't know
+30,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,No,Yes,0,Male,Other,26-100,Somewhat easy
+29,No,No,No,No,Yes,Yes,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Very easy
+30,Yes,No,Yes,Yes,Yes,No,Not sure,No,Yes,Don't know,No,Yes,Yes,No,Yes,No,1,Male,United States,6-25,Somewhat difficult
+35,No,No,No,No,Yes,Yes,No,Yes,Don't know,Don't know,No,Some of them,Some of them,Maybe,Yes,No,0,Male,United States,26-100,Don't know
+35,No,Yes,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,Some of them,No,No,No,No,1,Male,United States,100-500,Very difficult
+38,No,Yes,No,Yes,Yes,No,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,26-100,Don't know
+22,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,United Kingdom,100-500,Very easy
+24,No,Yes,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,Other,100-500,Somewhat easy
+22,Yes,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,No,Yes,0,Male,Other,1-5,Don't know
+31,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Female,United States,26-100,Very easy
+23,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+31,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Female,United States,100-500,Don't know
+28,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,Maybe,No,Some of them,No,No,No,1,Female,United States,500-1000,Somewhat difficult
+37,No,Yes,Yes,No,No,Yes,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,1,Other/nonbinary,Canada,100-500,Somewhat difficult
+34,Yes,Yes,Yes,No,Yes,No,Yes,No,No,Yes,No,Some of them,Some of them,No,No,No,1,Male,United States,6-25,Somewhat easy
+32,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Some of them,No,No,No,Yes,0,Other/nonbinary,Canada,26-100,Very difficult
+28,No,Yes,Yes,Yes,Yes,Yes,Not sure,No,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,26-100,Don't know
+24,No,No,Yes,No,Yes,No,No,No,No,Don't know,Maybe,No,Some of them,No,Don't know,No,1,Female,United Kingdom,100-500,Don't know
+56,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,6-25,Don't know
+31,No,No,No,Yes,Yes,No,No,No,No,No,No,Yes,Yes,Maybe,Yes,No,0,Male,Other,6-25,Very easy
+34,No,No,Yes,Yes,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,100-500,Somewhat easy
+35,No,No,Yes,No,No,Don't know,No,Yes,Don't know,Don't know,No,Some of them,Yes,No,Yes,No,1,Male,Other,100-500,Very easy
+28,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,Yes,Don't know,No,0,Male,Other,26-100,Somewhat easy
+36,Yes,Yes,Yes,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,Maybe,Yes,Yes,1,Male,Other,6-25,Somewhat easy
+30,No,No,Yes,No,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United Kingdom,26-100,Somewhat easy
+35,Yes,No,No,Yes,Yes,Yes,Not sure,No,No,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,1-5,Very easy
+49,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Don't know,Yes,No,No,No,No,Yes,1,Male,Other,1-5,Somewhat difficult
+36,No,No,No,No,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,Other,26-100,Very easy
+35,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,26-100,Very easy
+29,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,No,Yes,Some of them,Some of them,No,No,Yes,1,Female,Other,More than 1000,Somewhat difficult
+57,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No,No,No,Don't know,Yes,0,Male,United States,26-100,Somewhat difficult
+31,No,Yes,Yes,No,No,Yes,No,No,No,No,Maybe,Some of them,No,No,Don't know,Yes,1,Female,Other,100-500,Don't know
+37,Yes,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,6-25,Don't know
+25,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Male,Other,26-100,Don't know
+30,No,No,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,Other,26-100,Very easy
+26,No,Yes,No,No,No,No,Yes,Yes,Yes,Don't know,No,Yes,Yes,No,Don't know,No,0,Female,Other,100-500,Somewhat easy
+22,No,No,No,No,Yes,No,No,No,No,Don't know,No,No,Some of them,No,Don't know,No,0,Female,Other,6-25,Don't know
+39,No,No,No,Yes,No,Don't know,No,Yes,Yes,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+29,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,No,No,No,No,No,1,Male,United Kingdom,100-500,Don't know
+54,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Yes,Don't know,Yes,1,Male,United Kingdom,1-5,Very easy
+34,No,Yes,No,No,No,Don't know,No,Yes,Yes,Don't know,Yes,No,No,No,Don't know,Yes,0,Female,Other,500-1000,Don't know
+32,No,No,Yes,No,No,Yes,Not sure,Yes,Yes,Don't know,Maybe,No,No,No,Yes,No,1,Male,United States,500-1000,Very easy
+25,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,0,Male,Other,6-25,Don't know
+29,No,No,No,No,Yes,No,No,No,No,No,No,Some of them,No,No,Yes,No,0,Male,Other,1-5,Somewhat difficult
+32,Yes,No,No,Yes,Yes,No,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,Other,1-5,Don't know
+30,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United Kingdom,More than 1000,Don't know
+31,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,6-25,Somewhat easy
+20,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,No,0,Female,Other,More than 1000,Somewhat easy
+27,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United Kingdom,1-5,Don't know
+32,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+26,Yes,No,No,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,Maybe,Yes,No,0,Male,Other,1-5,Somewhat difficult
+30,No,No,No,No,No,Don't know,No,No,No,Yes,No,Some of them,Some of them,No,Don't know,No,0,Male,Other,More than 1000,Very easy
+30,No,No,Yes,Yes,Yes,No,No,Don't know,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,Other,26-100,Very difficult
+22,Yes,No,No,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Yes,Yes,0,Male,Other,1-5,Very easy
+24,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,No,No,No,Don't know,No,0,Male,Other,More than 1000,Don't know
+26,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Male,Other,26-100,Don't know
+43,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,100-500,Don't know
+26,No,No,No,No,Yes,No,Not sure,No,Don't know,Don't know,No,Some of them,No,No,Don't know,No,0,Male,Other,26-100,Somewhat difficult
+23,No,Yes,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+26,No,No,No,Yes,Yes,Yes,Not sure,Don't know,Yes,Don't know,No,Some of them,Some of them,No,Yes,No,0,Male,Canada,100-500,Somewhat easy
+26,No,Yes,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Yes,No,0,Female,Other,100-500,Don't know
+35,No,Yes,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Canada,26-100,Don't know
+28,No,No,Yes,Yes,No,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+22,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,26-100,Don't know
+29,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Yes,No,No,No,Don't know,No,1,Female,United States,6-25,Don't know
+29,Yes,No,No,No,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No,0,Male,Other,1-5,Very easy
+45,No,No,Yes,Yes,Yes,Yes,Not sure,No,Yes,Don't know,No,Yes,Yes,No,Yes,No,1,Male,United States,1-5,Very easy
+33,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,Other,26-100,Somewhat easy
+38,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+19,No,Yes,Yes,No,No,Don't know,Not sure,No,No,Don't know,Maybe,No,No,No,No,No,1,Female,United States,26-100,Somewhat difficult
+29,No,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Yes,No,No,Yes,No,Don't know,No,1,Female,Canada,More than 1000,Somewhat easy
+21,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Female,United Kingdom,6-25,Don't know
+23,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Female,Other,More than 1000,Don't know
+33,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Female,United States,More than 1000,Somewhat easy
+49,No,Yes,Yes,No,Yes,Yes,Not sure,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Male,United States,100-500,Somewhat easy
+28,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+27,No,No,Yes,Yes,Yes,Don't know,Not sure,Yes,Don't know,Yes,No,Yes,Yes,Maybe,Yes,No,1,Female,United Kingdom,6-25,Very easy
+23,No,No,Yes,No,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,Canada,6-25,Somewhat easy
+29,No,No,No,Yes,Yes,No,No,No,No,Yes,No,Yes,Yes,No,Yes,No,0,Male,Other,1-5,Somewhat easy
+30,No,No,No,No,Yes,Don't know,No,No,Don't know,Yes,No,Some of them,No,Maybe,Don't know,No,0,Male,Other,26-100,Somewhat easy
+28,No,No,No,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Female,Canada,More than 1000,Somewhat easy
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,No,No,0,Male,United Kingdom,6-25,Don't know
+32,No,No,Yes,No,No,Yes,Yes,No,No,Yes,No,No,Yes,No,Yes,No,1,Male,United Kingdom,26-100,Very easy
+37,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Other,100-500,Somewhat easy
+39,No,No,No,Yes,No,No,Yes,No,No,Don't know,Yes,No,No,No,No,No,0,Female,United States,More than 1000,Very difficult
+31,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Yes,No,0,Male,Other,500-1000,Don't know
+29,No,No,No,No,Yes,No,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,6-25,Somewhat difficult
+30,No,No,No,No,No,Yes,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+33,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,1,Male,United States,1-5,Very difficult
+37,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Yes,Maybe,Yes,Yes,No,Don't know,No,1,Male,United States,100-500,Don't know
+23,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,26-100,Somewhat easy
+43,No,Yes,Yes,No,No,Yes,Not sure,No,Yes,Don't know,Yes,No,No,No,No,No,1,Male,United States,26-100,Somewhat easy
+32,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Yes,Yes,No,No,Yes,1,Male,United Kingdom,100-500,Don't know
+26,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,Some of them,No,No,No,No,0,Male,United States,26-100,Don't know
+32,Yes,No,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,Yes,Don't know,No,1,Male,United States,1-5,Very easy
+37,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,0,Female,United States,26-100,Don't know
+29,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,26-100,Very easy
+34,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,6-25,Somewhat easy
+27,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,No,Yes,No,0,Male,Other,6-25,Don't know
+30,No,Yes,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Very easy
+29,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,6-25,Don't know
+32,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Don't know,Don't know,Don't know,Yes,Some of them,No,No,No,No,1,Male,United States,1-5,Very difficult
+25,No,No,No,No,Yes,Yes,Yes,Don't know,Yes,Yes,Maybe,Some of them,Yes,Yes,Yes,No,0,Male,Other,500-1000,Somewhat easy
+37,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,6-25,Somewhat easy
+29,No,Yes,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,Other,6-25,Very easy
+27,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+33,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+30,No,Yes,Yes,No,No,Don't know,No,No,No,No,Yes,Some of them,No,No,No,Yes,1,Male,Canada,More than 1000,Very difficult
+29,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,0,Male,Canada,1-5,Somewhat difficult
+25,No,Yes,Yes,Yes,Yes,Don't know,No,Yes,Don't know,Don't know,Yes,Some of them,Yes,No,No,No,1,Male,United States,6-25,Don't know
+33,No,Yes,Yes,No,No,No,Yes,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,1,Male,United States,1-5,Don't know
+31,No,No,No,Yes,Yes,No,No,No,No,No,No,Some of them,Some of them,No,No,No,0,Male,Other,100-500,Don't know
+21,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,Other,6-25,Very easy
+30,No,Yes,Yes,No,Yes,Don't know,No,No,No,No,Yes,No,No,No,No,No,1,Male,Other,26-100,Very difficult
+29,No,No,No,No,No,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,No,No,No,0,Male,United States,More than 1000,Don't know
+43,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No,No,No,Yes,1,Male,Other,1-5,Very difficult
+37,No,No,Yes,No,Yes,No,No,No,No,Don't know,Yes,Yes,Yes,Maybe,No,No,1,Male,United Kingdom,6-25,Don't know
+24,No,No,No,No,Yes,No,No,Yes,No,Don't know,Maybe,Yes,Some of them,No,Don't know,No,0,Male,Other,26-100,Don't know
+29,No,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,6-25,Very easy
+31,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+33,Yes,No,No,No,No,No,Not sure,No,No,Don't know,No,Yes,Some of them,No,No,No,0,Male,United Kingdom,100-500,Very easy
+43,No,No,No,No,No,Yes,Yes,Don't know,Yes,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+33,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United Kingdom,26-100,Don't know
+27,No,No,No,No,Yes,No,No,No,Yes,Yes,Maybe,Yes,Some of them,No,Yes,No,0,Male,United Kingdom,6-25,Don't know
+36,No,Yes,Yes,Yes,No,Don't know,No,Don't know,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+37,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,No,Yes,Yes,1,Male,Other,26-100,Very easy
+32,No,No,No,No,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,No,No,0,Male,Other,6-25,Very difficult
+39,No,No,Yes,No,Yes,No,No,No,No,Don't know,No,No,Some of them,No,Yes,No,1,Male,United Kingdom,100-500,Very easy
+31,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,No,1,Male,United States,26-100,Somewhat easy
+36,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Male,United States,100-500,Very difficult
+30,Yes,No,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+28,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,Canada,6-25,Very easy
+32,No,No,No,No,Yes,No,No,No,No,No,Maybe,Some of them,No,Maybe,No,No,0,Male,Other,6-25,Somewhat difficult
+35,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,6-25,Very easy
+19,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,Canada,26-100,Somewhat difficult
+33,No,Yes,No,No,Yes,Yes,Yes,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,Other,26-100,Very easy
+42,No,No,No,Yes,Yes,Don't know,Not sure,Yes,Yes,Yes,No,Some of them,No,No,Yes,No,0,Male,Other,More than 1000,Very easy
+37,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,100-500,Don't know
+40,Yes,No,No,No,Yes,No,No,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,Other,6-25,Very easy
+36,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Very easy
+29,No,Yes,Yes,Yes,No,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Female,United States,26-100,Don't know
+38,No,Yes,Yes,No,No,Yes,Not sure,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Female,United States,26-100,Don't know
+26,No,Yes,Yes,No,Yes,Yes,No,Yes,Don't know,Don't know,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Somewhat difficult
+34,No,No,No,No,Yes,No,No,No,No,Yes,Maybe,No,Some of them,Maybe,Yes,No,0,Male,Other,26-100,Somewhat easy
+21,No,No,Yes,No,No,No,Yes,No,No,No,Yes,Some of them,Some of them,No,No,Yes,1,Male,United States,More than 1000,Don't know
+31,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,No,No,No,No,Yes,No,0,Male,Canada,1-5,Somewhat easy
+37,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Maybe,Yes,Some of them,No,Yes,No,1,Female,United States,26-100,Don't know
+37,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,Other,1-5,Very easy
+38,No,Yes,Yes,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,1,Male,Other,1-5,Very difficult
+27,No,No,Yes,No,Yes,Don't know,Not sure,Yes,Don't know,Don't know,Yes,Some of them,No,No,No,No,1,Female,United States,100-500,Somewhat easy
+39,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,Other,6-25,Somewhat easy
+33,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,No,No,No,No,1,Female,United States,1-5,Somewhat easy
+27,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,No,Yes,Don't know,No,0,Male,United Kingdom,26-100,Somewhat easy
+36,No,No,Yes,Yes,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Female,United States,6-25,Don't know
+28,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United Kingdom,26-100,Somewhat easy
+39,No,No,Yes,No,No,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United Kingdom,500-1000,Don't know
+33,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,Maybe,Yes,Yes,No,Yes,No,1,Male,United States,1-5,Very easy
+32,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,More than 1000,Don't know
+28,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Some of them,Yes,No,No,0,Male,United Kingdom,More than 1000,Don't know
+37,No,Yes,Yes,No,Yes,No,No,No,No,Yes,Yes,Some of them,Yes,No,No,Yes,1,Male,United Kingdom,6-25,Somewhat easy
+39,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Some of them,Yes,No,No,Yes,1,Male,Canada,100-500,Very easy
+43,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,No,No,0,Male,United States,6-25,Don't know
+32,No,No,Yes,No,No,Don't know,No,Yes,Yes,Don't know,No,Yes,Some of them,Yes,Yes,Yes,1,Other/nonbinary,United Kingdom,More than 1000,Don't know
+27,No,No,No,No,Yes,Don't know,Not sure,No,Yes,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Female,United States,More than 1000,Don't know
+31,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,0,Female,United Kingdom,6-25,Don't know
+43,No,No,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,No,Yes,Yes,Yes,Don't know,No,1,Male,United Kingdom,26-100,Don't know
+33,No,No,Yes,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Don't know,No,1,Male,United States,6-25,Somewhat difficult
+34,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United Kingdom,More than 1000,Very easy
+33,Yes,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United States,1-5,Don't know
+25,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Don't know
+25,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,No,Yes,1,Male,United States,More than 1000,Don't know
+32,Yes,Yes,No,No,Yes,No,Yes,No,No,Yes,No,No,Yes,No,No,No,0,Male,United Kingdom,1-5,Somewhat easy
+25,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+37,No,No,No,Yes,No,Don't know,No,Don't know,Don't know,Don't know,Maybe,Yes,Yes,No,Don't know,No,0,Male,Other,100-500,Somewhat easy
+39,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,No,1,Male,Other,More than 1000,Somewhat easy
+29,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,No,Don't know,Yes,0,Male,United Kingdom,100-500,Somewhat easy
+33,No,No,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+37,No,No,Yes,Yes,Yes,Don't know,Not sure,No,No,Yes,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,6-25,Somewhat difficult
+35,No,No,Yes,No,No,Yes,No,No,No,Yes,Yes,No,Some of them,No,No,Yes,1,Female,United States,100-500,Very difficult
+22,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,More than 1000,Very difficult
+38,No,No,No,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Yes,No,No,Yes,0,Male,United States,26-100,Somewhat easy
+32,No,Yes,Yes,No,Yes,Yes,No,No,Don't know,Don't know,Yes,Some of them,Yes,No,Don't know,No,1,Female,United States,100-500,Don't know
+28,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,Maybe,No,Yes,0,Male,Other,26-100,Don't know
+27,No,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,0,Male,Other,26-100,Don't know
+35,No,No,Yes,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Yes,No,1,Female,United States,100-500,Very easy
+29,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Don't know,No,0,Male,United States,100-500,Very easy
+23,No,Yes,Yes,No,Yes,No,Yes,No,No,Don't know,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,6-25,Very easy
+39,No,No,No,Yes,Yes,Yes,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,26-100,Don't know
+30,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,No,No,Yes,No,0,Female,United States,More than 1000,Very easy
+32,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,United Kingdom,26-100,Somewhat easy
+28,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,26-100,Somewhat difficult
+40,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Don't know,Yes,1,Female,United States,100-500,Don't know
+36,No,Yes,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,No,Some of them,No,Yes,No,0,Female,United States,6-25,Don't know
+27,No,No,No,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,United States,26-100,Very easy
+41,No,Yes,No,No,Yes,Yes,Yes,No,Yes,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,More than 1000,Don't know
+29,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+29,No,No,Yes,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,No,No,1,Male,United Kingdom,100-500,Somewhat difficult
+35,No,No,Yes,No,No,No,No,No,No,Yes,Yes,Some of them,Some of them,No,No,Yes,1,Male,United States,1-5,Very difficult
+28,No,No,Yes,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,6-25,Don't know
+36,Yes,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Female,United Kingdom,1-5,Don't know
+39,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,0,Female,United States,26-100,Don't know
+39,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,500-1000,Very difficult
+44,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,No,Yes,Some of them,No,No,Yes,No,1,Male,United States,1-5,Very easy
+26,Yes,No,Yes,Yes,Yes,No,Not sure,Yes,Yes,Yes,No,Some of them,Some of them,Maybe,Yes,No,1,Other/nonbinary,Other,6-25,Very easy
+35,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No,Don't know,No,Some of them,Some of them,Maybe,Yes,No,1,Male,Other,1-5,Somewhat easy
+40,No,Yes,Yes,No,No,Yes,Not sure,Yes,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,1,Female,United States,100-500,Don't know
+35,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No,Don't know,No,Some of them,Some of them,Maybe,Yes,No,1,Male,Other,1-5,Somewhat easy
+38,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Very difficult
+34,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Don't know
+43,No,No,No,No,Yes,Yes,No,Yes,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+48,No,Yes,No,No,Yes,Don't know,No,No,No,No,Yes,No,Some of them,No,No,Yes,0,Female,United States,26-100,Very difficult
+20,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,26-100,Don't know
+40,Yes,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,1-5,Somewhat easy
+29,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Female,United Kingdom,6-25,Don't know
+35,No,Yes,Yes,No,No,No,Yes,No,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,1-5,Don't know
+29,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Maybe,Some of them,No,No,Yes,No,0,Male,United States,More than 1000,Very easy
+40,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,100-500,Don't know
+29,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,Other,6-25,Very easy
+29,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Female,United States,100-500,Don't know
+34,No,No,Yes,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,1-5,Don't know
+44,No,Yes,Yes,No,No,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,No,Yes,1,Male,United Kingdom,500-1000,Somewhat difficult
+24,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,No,No,Yes,1,Female,United States,6-25,Very easy
+47,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,No,No,0,Female,United States,100-500,Very difficult
+43,No,Yes,No,No,No,Don't know,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,More than 1000,Very easy
+36,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,No,No,0,Male,United States,More than 1000,Somewhat difficult
+43,No,No,Yes,No,No,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,More than 1000,Very difficult
+36,Yes,No,No,Yes,Yes,No,No,No,No,Don't know,No,Yes,Yes,No,Don't know,Yes,0,Male,United Kingdom,6-25,Somewhat difficult
+31,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,No,Yes,Yes,Maybe,Don't know,No,1,Female,United States,100-500,Somewhat difficult
+35,No,No,No,No,Yes,Don't know,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+33,No,Yes,No,No,No,Yes,No,No,No,Yes,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,26-100,Somewhat difficult
+37,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,Some of them,No,No,No,No,0,Male,Other,26-100,Don't know
+34,No,No,Yes,No,Yes,Don't know,No,Yes,Don't know,Yes,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,100-500,Don't know
+36,Yes,No,Yes,No,Yes,No,No,No,No,Don't know,No,Yes,No,No,Yes,No,1,Male,Other,1-5,Very easy
+40,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Male,United States,1-5,Very easy
+40,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+42,No,No,Yes,Yes,Yes,No,Yes,No,No,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,1-5,Somewhat easy
+23,No,Yes,No,Yes,Yes,Yes,Yes,No,Don't know,Yes,Maybe,No,Some of them,No,Don't know,No,0,Male,United States,26-100,Don't know
+21,No,Yes,No,No,No,No,No,No,No,Yes,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,6-25,Somewhat easy
+26,No,No,No,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,0,Male,Canada,6-25,Very difficult
+31,No,Yes,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,6-25,Don't know
+25,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Very easy
+51,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,0,Male,United States,More than 1000,Very easy
+24,No,No,No,No,Yes,Don't know,Not sure,Don't know,No,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+33,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,0,Male,United States,100-500,Don't know
+32,No,Yes,Yes,No,No,No,No,No,No,No,Yes,Some of them,No,No,No,No,1,Male,United Kingdom,6-25,Don't know
+32,No,Yes,Yes,No,No,No,No,No,No,No,Yes,Some of them,No,No,No,No,1,Male,United Kingdom,6-25,Don't know
+26,Yes,No,Yes,Yes,Yes,No,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,United Kingdom,1-5,Somewhat difficult
+23,No,No,No,No,No,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,100-500,Don't know
+33,No,Yes,Yes,Yes,Yes,No,Yes,No,No,Don't know,Yes,Some of them,Yes,No,No,No,1,Male,United States,6-25,Very difficult
+46,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,Yes,No,1,Male,United States,More than 1000,Somewhat easy
+34,No,No,No,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,0,Male,United Kingdom,6-25,Somewhat difficult
+35,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,6-25,Somewhat easy
+39,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Maybe,Some of them,Yes,Maybe,No,No,0,Male,United States,1-5,Very difficult
+32,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Some of them,Some of them,Maybe,No,No,0,Male,Other,1-5,Somewhat easy
+43,Yes,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,Other,More than 1000,Don't know
+56,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Yes,No,Yes,Yes,Yes,Yes,No,1,Male,United States,More than 1000,Somewhat easy
+32,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Female,United Kingdom,100-500,Somewhat difficult
+41,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,No,Yes,0,Male,United Kingdom,26-100,Don't know
+39,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+37,No,Yes,No,No,No,Yes,Yes,No,No,Yes,Maybe,No,No,No,No,No,0,Male,United States,500-1000,Very easy
+30,Yes,Yes,Yes,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,6-25,Very difficult
+31,No,No,No,No,Yes,Yes,No,Yes,No,Yes,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,26-100,Somewhat easy
+29,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+23,No,Yes,No,No,No,No,No,No,Yes,Don't know,Yes,No,No,No,Don't know,No,0,Female,United Kingdom,More than 1000,Somewhat easy
+31,No,No,Yes,No,Yes,Yes,Yes,No,Don't know,Yes,Maybe,No,No,No,Don't know,No,1,Male,United States,26-100,Very easy
+29,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Male,United States,26-100,Don't know
+30,No,No,No,Yes,Yes,Yes,Yes,Don't know,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,26-100,Very easy
+37,No,No,No,Yes,Yes,Yes,No,Yes,Don't know,Don't know,Maybe,Some of them,Yes,No,Yes,Yes,0,Male,United States,500-1000,Don't know
+36,Yes,No,No,No,Yes,Yes,No,No,Don't know,Don't know,No,Some of them,Yes,Yes,Yes,No,0,Male,United States,1-5,Somewhat difficult
+35,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,26-100,Don't know
+41,No,Yes,No,Yes,No,Don't know,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,500-1000,Don't know
+31,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,United Kingdom,6-25,Don't know
+38,No,Yes,No,No,No,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Yes,No,No,No,0,Male,United Kingdom,500-1000,Somewhat easy
+26,Yes,No,No,No,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,Yes,No,0,Male,Other,100-500,Very easy
+39,No,Yes,No,No,Yes,Yes,No,Yes,Yes,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,Yes,0,Male,United States,More than 1000,Don't know
+42,Yes,Yes,No,Yes,No,Yes,Not sure,Don't know,Yes,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+32,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,1,Male,United States,1-5,Very difficult
+29,No,Yes,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Don't know
+30,No,Yes,No,No,Yes,Yes,No,Don't know,Yes,Don't know,Yes,Some of them,No,Maybe,No,No,0,Male,United States,100-500,Very difficult
+40,No,Yes,Yes,Yes,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,500-1000,Don't know
+51,No,No,No,No,No,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Somewhat difficult
+33,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Somewhat easy
+34,Yes,No,Yes,Yes,Yes,No,Not sure,No,No,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,Other,1-5,Somewhat difficult
+50,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,1-5,Somewhat easy
+24,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,No,Some of them,Yes,No,No,No,0,Male,United States,26-100,Somewhat easy
+25,No,Yes,Yes,No,No,No,No,No,No,Don't know,Yes,No,No,No,No,No,1,Male,United States,26-100,Don't know
+43,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,United Kingdom,26-100,Very difficult
+25,Yes,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Yes,Yes,1,Female,United States,1-5,Very easy
+24,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,No,No,No,No,Yes,No,0,Male,United Kingdom,1-5,Very easy
+51,Yes,No,No,No,Yes,No,Yes,No,No,Yes,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,1-5,Somewhat difficult
+49,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes,1,Male,United States,More than 1000,Somewhat difficult
+30,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+25,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Don't know,Yes,No,No,No,No,No,1,Female,United States,More than 1000,Don't know
+36,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Male,United States,500-1000,Don't know
+48,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Yes,Yes,No,Yes,Yes,1,Male,United States,More than 1000,Don't know
+48,No,No,Yes,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Male,Other,6-25,Somewhat easy
+53,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+24,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Female,United Kingdom,6-25,Very easy
+33,No,Yes,Yes,No,Yes,Don't know,Yes,No,Yes,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United States,26-100,Somewhat easy
+25,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,No,Don't know,No,1,Female,Canada,6-25,Somewhat easy
+30,No,No,Yes,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,No,1,Male,United Kingdom,26-100,Somewhat difficult
+30,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,United States,1-5,Somewhat easy
+34,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes,No,Some of them,Some of them,No,Yes,No,1,Male,United Kingdom,1-5,Somewhat difficult
+31,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Male,United States,More than 1000,Very easy
+22,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+28,No,Yes,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+35,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,Maybe,Some of them,Some of them,No,No,No,1,Male,United States,26-100,Somewhat difficult
+28,No,Yes,Yes,No,No,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Male,United States,26-100,Don't know
+42,No,No,Yes,No,No,No,Yes,Don't know,No,Yes,Yes,Some of them,Some of them,No,No,Yes,1,Male,Other,More than 1000,Somewhat difficult
+33,No,Yes,No,No,Yes,Yes,No,Don't know,Don't know,Don't know,No,Yes,Yes,Yes,Yes,No,0,Male,United States,500-1000,Very easy
+29,No,No,No,No,Yes,Yes,No,Yes,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+43,No,Yes,No,No,No,Yes,Not sure,No,Don't know,Don't know,Maybe,No,Some of them,No,No,No,0,Male,United States,500-1000,Don't know
+29,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Some of them,Maybe,Yes,No,0,Male,United States,26-100,Somewhat easy
+25,No,No,No,Yes,Yes,Yes,No,No,No,Yes,No,Yes,Yes,Maybe,Don't know,No,0,Male,United States,100-500,Don't know
+31,No,Yes,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,100-500,Very easy
+35,No,Yes,Yes,No,No,Yes,Not sure,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,6-25,Somewhat difficult
+34,No,No,No,No,Yes,Don't know,No,No,Yes,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,1-5,Very easy
+43,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Some of them,No,No,No,Yes,1,Male,United States,100-500,Very difficult
+38,No,Yes,Yes,No,Yes,No,Not sure,No,No,Don't know,Yes,No,Some of them,No,No,No,1,Male,United States,100-500,Very difficult
+26,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Yes,Yes,Maybe,Some of them,Some of them,Yes,No,Yes,1,Male,United States,More than 1000,Very difficult
+38,Yes,Yes,Yes,Yes,No,No,No,No,No,Yes,Maybe,No,No,No,No,No,1,Male,United Kingdom,1-5,Very difficult
+42,No,No,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+33,No,Yes,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,Yes,1,Male,Other,6-25,Don't know
+32,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+44,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,No,No,1,Male,United States,6-25,Somewhat difficult
+28,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,More than 1000,Don't know
+40,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,More than 1000,Very difficult
+31,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Yes,Maybe,Some of them,Yes,No,Yes,No,1,Female,United States,500-1000,Somewhat easy
+32,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,100-500,Don't know
+28,No,Yes,Yes,No,Yes,Don't know,No,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,More than 1000,Somewhat easy
+39,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,Some of them,No,No,No,No,1,Male,United States,26-100,Don't know
+45,No,No,No,No,No,Yes,Yes,Yes,Yes,Don't know,No,Some of them,Some of them,No,Yes,No,0,Male,United States,More than 1000,Don't know
+43,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,More than 1000,Somewhat easy
+35,No,No,Yes,No,Yes,Yes,Yes,Don't know,Yes,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Very difficult
+40,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,6-25,Very easy
+34,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,Other,26-100,Very easy
+24,No,Yes,Yes,No,No,Don't know,Yes,No,No,No,Yes,Some of them,Yes,No,No,Yes,1,Male,United Kingdom,26-100,Somewhat easy
+61,Yes,No,Yes,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,Yes,No,No,Yes,1,Male,Other,1-5,Very difficult
+36,No,Yes,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,1,Female,United States,6-25,Don't know
+38,No,No,No,No,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+33,No,Yes,Yes,No,Yes,Don't know,Not sure,Yes,No,Yes,No,Some of them,Yes,Yes,Yes,No,1,Male,Other,26-100,Somewhat easy
+30,No,Yes,No,No,No,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,No,No,0,Male,United States,More than 1000,Don't know
+34,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Some of them,No,Yes,No,1,Male,Other,1-5,Very easy
+26,No,No,Yes,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,No,No,1,Male,United States,More than 1000,Don't know
+33,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United Kingdom,More than 1000,Don't know
+32,No,No,No,No,Yes,Don't know,No,No,No,Don't know,No,No,Yes,No,No,No,0,Male,United Kingdom,6-25,Very easy
+25,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,Yes,Yes,No,0,Male,Other,6-25,Somewhat easy
+35,Yes,No,Yes,Yes,No,Don't know,No,No,No,Don't know,Yes,Yes,No,No,Don't know,No,1,Male,Other,26-100,Somewhat difficult
+24,Yes,Yes,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United Kingdom,1-5,Don't know
+55,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Yes,No,Some of them,No,No,Yes,1,Male,United Kingdom,More than 1000,Somewhat easy
+33,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,No,Yes,Some of them,Some of them,No,No,Yes,1,Male,United Kingdom,1-5,Very difficult
+26,Yes,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,Yes,No,1,Female,United Kingdom,1-5,Very easy
+25,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Yes,Yes,No,Don't know,No,0,Male,United Kingdom,6-25,Very easy
+45,No,Yes,No,No,No,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United Kingdom,100-500,Don't know
+33,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,Don't know,No,1,Female,United Kingdom,1-5,Very easy
+43,No,No,No,Yes,Yes,No,Not sure,No,No,Don't know,Yes,No,No,No,No,Yes,0,Male,United States,More than 1000,Very difficult
+30,Yes,No,Yes,No,Yes,No,Yes,No,No,No,Yes,No,No,No,Yes,Yes,1,Male,United Kingdom,6-25,Very difficult
+40,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United States,6-25,Don't know
+49,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,0,Male,United States,More than 1000,Don't know
+29,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,6-25,Somewhat easy
+26,No,No,No,No,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,500-1000,Don't know
+38,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,No,Yes,0,Male,United States,More than 1000,Somewhat easy
+27,No,Yes,No,No,No,Yes,Yes,Don't know,No,Yes,Maybe,No,Some of them,No,Don't know,Yes,0,Male,Other,500-1000,Somewhat easy
+26,No,No,No,No,Yes,Yes,No,No,No,No,Maybe,No,No,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+28,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,No,No,No,1,Male,United Kingdom,26-100,Somewhat easy
+40,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,No,No,1,Male,United States,1-5,Don't know
+37,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,Yes,Some of them,Some of them,Maybe,Don't know,Yes,1,Female,Canada,1-5,Somewhat easy
+34,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,Some of them,No,No,Don't know,No,1,Female,United Kingdom,26-100,Somewhat easy
+28,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,100-500,Don't know
+27,No,No,No,No,Yes,Yes,Not sure,Yes,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,Canada,26-100,Very easy
+29,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,No,Yes,Yes,No,Yes,No,1,Male,United Kingdom,6-25,Very easy
+39,No,Yes,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Yes,No,No,No,No,Yes,0,Female,United Kingdom,500-1000,Somewhat difficult
+28,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,0,Male,United Kingdom,6-25,Somewhat difficult
+23,No,Yes,No,No,Yes,Yes,Not sure,Yes,Yes,Yes,No,No,No,No,Don't know,No,0,Male,United States,26-100,Somewhat easy
+38,No,No,No,Yes,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,1-5,Somewhat easy
+19,No,No,No,No,Yes,Yes,No,No,Yes,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United Kingdom,6-25,Very easy
+30,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Don't know,Yes,No,Some of them,No,No,Yes,No,1,Female,United States,26-100,Very easy
+28,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes,Maybe,No,No,No,Yes,No,0,Male,United Kingdom,1-5,Very easy
+20,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,Yes,No,No,No,Yes,No,1,Male,Other,26-100,Don't know
+35,Yes,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,1-5,Somewhat easy
+39,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,100-500,Very easy
+31,No,Yes,No,No,No,Yes,Not sure,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,0,Female,United States,More than 1000,Don't know
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,United Kingdom,500-1000,Don't know
+27,No,No,No,No,Yes,No,No,No,No,Don't know,No,No,No,No,Don't know,No,0,Male,Other,6-25,Don't know
+25,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,Yes,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,6-25,Somewhat easy
+42,No,Yes,Yes,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,United States,6-25,Don't know
+34,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,100-500,Very easy
+26,No,No,Yes,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,Maybe,Don't know,Yes,1,Female,United States,26-100,Don't know
+35,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Yes,Some of them,Some of them,No,Yes,Yes,1,Male,United Kingdom,1-5,Very easy
+34,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Yes,Yes,No,Yes,No,0,Male,United Kingdom,500-1000,Very easy
+38,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,No,1,Male,United States,100-500,Very easy
+34,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,100-500,Don't know
+39,No,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,6-25,Somewhat easy
+44,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Female,United States,100-500,Don't know
+40,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,No,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+33,Yes,No,No,Yes,Yes,No,Yes,Don't know,Don't know,Yes,Maybe,No,Some of them,No,Yes,No,0,Female,United States,1-5,Somewhat easy
+24,No,Yes,No,No,No,Yes,Yes,No,Don't know,Don't know,Yes,Some of them,Some of them,No,No,Yes,0,Female,United States,More than 1000,Somewhat difficult
+38,No,Yes,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Don't know,No,0,Female,United States,26-100,Don't know
+31,No,No,No,No,Yes,Yes,Not sure,Yes,Yes,Yes,Yes,Some of them,Some of them,No,Yes,No,0,Male,United States,More than 1000,Don't know
+23,No,No,No,No,Yes,Don't know,Not sure,No,No,Yes,Maybe,Some of them,Yes,Maybe,Don't know,No,0,Male,Other,100-500,Very easy
+26,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Yes,Yes,No,Yes,No,0,Female,United States,6-25,Somewhat easy
+46,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Yes,Some of them,Some of them,No,No,Yes,1,Female,United States,More than 1000,Don't know
+30,No,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,26-100,Don't know
+25,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,Yes,0,Male,United States,26-100,Somewhat easy
+19,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Some of them,Some of them,No,No,No,0,Male,Canada,26-100,Somewhat easy
+30,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,No,Yes,1,Female,United States,500-1000,Somewhat easy
+32,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,No,Yes,Yes,No,Yes,No,0,Male,United States,6-25,Somewhat easy
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+37,No,Yes,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,26-100,Somewhat easy
+42,No,Yes,Yes,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,6-25,Don't know
+25,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,Yes,Maybe,Yes,No,0,Female,United States,More than 1000,Don't know
+19,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,1-5,Don't know
+40,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Don't know,Yes,No,No,No,Don't know,No,0,Female,United States,100-500,Don't know
+34,No,No,No,No,No,Yes,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+26,No,Yes,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,No,Yes,No,0,Male,United States,6-25,Don't know
+31,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,6-25,Don't know
+40,No,Yes,No,Yes,No,Yes,Not sure,Yes,Don't know,Don't know,Yes,Some of them,Some of them,No,No,No,0,Male,United States,More than 1000,Don't know
+31,No,Yes,Yes,No,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,1,Female,United States,26-100,Very difficult
+36,No,No,No,No,No,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,Yes,0,Male,United States,100-500,Don't know
+35,No,Yes,No,Yes,Yes,No,Yes,No,No,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,Canada,6-25,Don't know
+26,No,Yes,Yes,Yes,Yes,No,No,No,No,Yes,No,Yes,Yes,No,Yes,No,1,Male,Other,26-100,Don't know
+44,No,No,No,Yes,No,Don't know,No,Don't know,Don't know,Yes,Yes,Some of them,No,No,No,No,0,Male,United States,More than 1000,Don't know
+34,No,No,No,No,Yes,No,Not sure,No,No,Don't know,No,Some of them,Yes,No,Yes,No,0,Female,United States,1-5,Very easy
+35,No,No,No,Yes,Yes,No,No,No,No,Don't know,No,No,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+28,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,1,Female,United States,26-100,Somewhat easy
+33,No,No,No,Yes,Yes,Yes,No,Don't know,Yes,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,6-25,Don't know
+40,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Don't know,Yes,No,No,No,Don't know,No,1,Male,United States,More than 1000,Don't know
+26,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+29,No,No,Yes,No,No,Yes,Yes,No,No,Don't know,Maybe,Some of them,No,No,No,Yes,1,Female,United Kingdom,More than 1000,Don't know
+26,No,Yes,Yes,No,Yes,Yes,Not sure,No,No,Yes,Maybe,Some of them,No,No,Don't know,No,1,Female,Canada,100-500,Don't know
+33,No,Yes,Yes,No,Yes,No,Not sure,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+28,No,Yes,No,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,Yes,0,Male,Other,100-500,Somewhat easy
+41,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,No,Some of them,Some of them,No,Yes,Yes,1,Male,United States,1-5,Very difficult
+39,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,1,Male,United Kingdom,1-5,Somewhat difficult
+26,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,No,Some of them,Yes,No,No,Yes,1,Female,United States,More than 1000,Don't know
+23,No,Yes,No,No,No,No,No,No,No,Don't know,Yes,No,Some of them,No,No,No,0,Female,United States,26-100,Somewhat difficult
+35,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Yes,No,Some of them,Some of them,No,No,No,1,Male,Other,More than 1000,Very easy
+36,No,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,0,Male,United States,1-5,Very easy
+42,No,No,No,No,No,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,No,No,0,Male,United States,More than 1000,Don't know
+39,No,Yes,Yes,No,Yes,Yes,Yes,No,Don't know,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,500-1000,Very easy
+27,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+33,Yes,No,No,Yes,Yes,Don't know,No,No,No,No,Maybe,Some of them,Yes,No,Yes,No,0,Male,United States,6-25,Very easy
+31,No,Yes,Yes,No,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,Canada,More than 1000,Don't know
+28,No,No,Yes,No,Yes,Yes,Yes,Don't know,Yes,Yes,No,Some of them,Some of them,No,Don't know,No,1,Female,United States,6-25,Very easy
+29,No,No,Yes,Yes,No,Yes,No,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+27,No,No,Yes,No,Yes,Don't know,Not sure,No,No,Yes,Maybe,Some of them,No,No,No,No,1,Male,United States,100-500,Very difficult
+44,Yes,No,No,Yes,Yes,Don't know,No,No,No,Yes,No,No,No,No,Don't know,No,0,Male,United States,1-5,Somewhat difficult
+25,No,No,Yes,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,6-25,Somewhat easy
+24,No,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+25,No,Yes,Yes,No,No,Don't know,No,No,No,Yes,No,Some of them,Yes,No,No,Yes,1,Male,Other,6-25,Don't know
+34,No,No,No,Yes,Yes,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,United States,6-25,Somewhat easy
+26,No,No,No,No,No,Yes,Yes,No,Don't know,Don't know,Maybe,No,Yes,No,Don't know,No,0,Male,United States,More than 1000,Somewhat difficult
+48,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United States,26-100,Don't know
+34,No,No,No,Yes,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,No,No,0,Male,Other,26-100,Very difficult
+39,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Female,United States,6-25,Don't know
+43,No,No,No,Yes,Yes,Yes,Not sure,No,Yes,Don't know,Maybe,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+41,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,No,No,Yes,Yes,0,Male,United States,More than 1000,Don't know
+25,No,No,No,No,No,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+31,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,100-500,Somewhat easy
+40,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,No,No,No,Yes,1,Male,United States,More than 1000,Don't know
+43,Yes,Yes,Yes,Yes,Yes,Yes,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,1-5,Don't know
+27,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Yes,Some of them,No,No,Yes,1,Female,United States,More than 1000,Very difficult
+37,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Female,United States,26-100,Don't know
+32,Yes,No,Yes,No,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,No,No,No,1,Male,Other,1-5,Very difficult
+25,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Maybe,Yes,Yes,No,No,No,1,Male,United States,1-5,Very easy
+29,No,Yes,Yes,No,Yes,Don't know,Not sure,Don't know,Yes,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,Other,1-5,Very difficult
+30,No,Yes,Yes,No,No,Yes,No,No,No,Don't know,Yes,No,No,No,No,No,1,Female,United States,More than 1000,Somewhat difficult
+34,No,Yes,Yes,No,No,Don't know,No,Yes,Don't know,Don't know,No,Some of them,Some of them,No,Yes,No,1,Female,Canada,26-100,Somewhat easy
+32,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,No,No,1,Male,United Kingdom,1-5,Somewhat easy
+37,No,No,No,No,Yes,Don't know,No,No,No,Yes,No,Yes,Yes,Maybe,Yes,No,0,Male,Other,6-25,Very easy
+41,No,No,Yes,No,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,No,Yes,No,1,Male,Other,More than 1000,Somewhat difficult
+38,No,Yes,No,No,No,Yes,Not sure,Yes,Yes,Don't know,Yes,Some of them,No,No,No,No,0,Male,United States,More than 1000,Don't know
+32,No,No,Yes,No,Yes,Yes,Yes,Yes,Don't know,Yes,No,Some of them,Yes,No,Don't know,No,1,Male,United States,26-100,Don't know
+28,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Yes,No,1,Female,United States,100-500,Don't know
+43,No,Yes,No,No,No,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,No,No,0,Male,United States,100-500,Somewhat easy
+32,No,Yes,Yes,No,Yes,No,Yes,No,No,Don't know,Yes,Yes,Yes,No,No,No,1,Male,United States,100-500,Very difficult
+25,No,No,Yes,No,Yes,Yes,Yes,Yes,Don't know,Yes,Yes,No,No,No,Yes,No,1,Male,United States,More than 1000,Don't know
+37,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,No,No,Yes,No,Yes,No,1,Male,United States,100-500,Very easy
+36,Yes,No,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes,1,Male,United States,1-5,Very difficult
+24,No,Yes,Yes,Yes,Yes,Don't know,No,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,6-25,Very easy
+40,No,Yes,Yes,No,Yes,Yes,Not sure,Yes,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,More than 1000,Somewhat difficult
+29,No,No,No,No,No,Don't know,Not sure,Yes,Don't know,Yes,No,Some of them,Yes,No,Yes,No,0,Male,United States,More than 1000,Somewhat easy
+43,No,No,No,No,Yes,Don't know,No,No,Don't know,Don't know,No,Yes,Some of them,No,Yes,No,0,Male,United States,500-1000,Don't know
+29,No,No,No,Yes,Yes,Yes,Not sure,No,Yes,Don't know,Maybe,Some of them,Yes,Maybe,Don't know,No,0,Male,United States,6-25,Don't know
+26,No,Yes,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,0,Male,United States,100-500,Don't know
+33,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,No,Yes,No,No,No,No,Yes,1,Female,Canada,1-5,Very difficult
+35,No,Yes,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Yes,Some of them,No,Yes,No,0,Female,United States,6-25,Somewhat easy
+45,No,No,No,Yes,Yes,Yes,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United States,6-25,Don't know
+25,No,No,Yes,Yes,Yes,No,Yes,No,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,1,Male,United States,6-25,Somewhat easy
+50,Yes,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,Other,26-100,Don't know
+26,No,Yes,Yes,No,Yes,No,No,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Yes,No,1,Male,Other,26-100,Very easy
+33,No,No,Yes,No,Yes,Yes,Yes,Don't know,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+30,No,No,No,No,Yes,No,No,No,No,No,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,6-25,Very easy
+33,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Don't know,Yes,No,Some of them,Yes,Maybe,Yes,No,1,Male,Other,6-25,Very easy
+29,No,No,Yes,No,Yes,Yes,No,No,No,Yes,Maybe,Yes,Some of them,No,No,No,1,Male,Other,6-25,Somewhat easy
+37,No,No,No,Yes,Yes,No,Not sure,No,No,Don't know,Maybe,Some of them,No,Maybe,Don't know,No,0,Male,Other,6-25,Don't know
+25,No,Yes,Yes,Yes,Yes,Don't know,No,Don't know,Don't know,Don't know,No,Yes,Yes,Maybe,Don't know,No,1,Male,United States,1-5,Very easy
+40,No,No,No,No,No,Yes,Not sure,Don't know,Don't know,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+24,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Maybe,No,No,No,Don't know,Yes,0,Male,Canada,26-100,Don't know
+40,No,No,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Yes,Some of them,No,Don't know,No,1,Male,United Kingdom,100-500,Very easy
+46,No,Yes,Yes,No,Yes,Don't know,Yes,No,Don't know,Don't know,Yes,No,Some of them,No,Don't know,No,1,Male,United States,6-25,Don't know
+38,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+34,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,1-5,Don't know
+32,Yes,No,Yes,No,Yes,No,Yes,Yes,Yes,Yes,No,Some of them,Yes,No,No,Yes,1,Male,United Kingdom,1-5,Very easy
+44,No,No,Yes,No,No,No,No,No,Yes,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Male,United Kingdom,More than 1000,Don't know
+33,No,No,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Some of them,No,No,No,1,Female,United Kingdom,100-500,Very easy
+45,No,No,Yes,No,No,Don't know,No,Don't know,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Female,United States,26-100,Don't know
+35,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,No,No,No,Yes,No,0,Male,United States,6-25,Don't know
+26,Yes,Yes,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,Maybe,No,Yes,1,Male,Other,1-5,Don't know
+20,No,No,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Some of them,Maybe,Don't know,No,1,Female,United States,26-100,Don't know
+37,No,Yes,No,No,Yes,No,No,No,No,Yes,Maybe,Some of them,Yes,No,Yes,No,0,Male,Other,6-25,Somewhat easy
+28,No,No,No,No,No,Yes,No,No,No,Yes,Maybe,No,No,No,No,No,0,Male,United States,More than 1000,Somewhat easy
+42,No,Yes,Yes,No,No,Yes,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,No,No,1,Female,United States,26-100,Don't know
+32,No,No,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,Don't know,Yes,0,Male,United Kingdom,26-100,Don't know
+36,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,Don't know,No,1,Female,United States,More than 1000,Somewhat easy
+27,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No,No,No,Yes,0,Male,Other,26-100,Somewhat difficult
+27,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No,No,No,Yes,0,Male,Other,26-100,Somewhat difficult
+27,No,No,Yes,No,No,No,No,No,No,Yes,Maybe,Yes,Yes,Maybe,No,No,1,Male,United Kingdom,More than 1000,Somewhat easy
+25,No,Yes,Yes,Yes,Yes,No,No,No,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United Kingdom,26-100,Very easy
+41,No,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,0,Male,United Kingdom,6-25,Somewhat difficult
+23,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,No,No,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+21,No,No,Yes,No,No,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United Kingdom,More than 1000,Don't know
+26,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Don't know,No,1,Male,Other,26-100,Very difficult
+29,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,Yes,0,Male,Other,More than 1000,Don't know
+28,No,No,No,No,No,No,No,No,No,Don't know,Yes,No,No,No,Don't know,Yes,0,Male,Other,More than 1000,Somewhat easy
+27,No,Yes,No,No,No,No,Yes,No,No,Yes,Maybe,No,No,No,Yes,No,0,Female,United Kingdom,More than 1000,Don't know
+23,No,No,No,No,No,No,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes,No,0,Male,Other,More than 1000,Somewhat difficult
+26,No,Yes,No,Yes,Yes,Don't know,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Female,United States,26-100,Don't know
+38,No,Yes,Yes,No,Yes,No,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,Maybe,Don't know,No,1,Male,United Kingdom,1-5,Very easy
+39,No,Yes,Yes,No,No,No,No,No,No,Yes,Maybe,Some of them,Yes,Maybe,Yes,No,1,Male,United Kingdom,More than 1000,Very easy
+35,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Don't know,Yes,No,Some of them,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+32,No,No,No,No,Yes,Yes,Not sure,No,Don't know,Don't know,Maybe,No,Some of them,No,Don't know,No,0,Male,United States,6-25,Don't know
+32,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United States,More than 1000,Somewhat difficult
+26,No,No,No,No,Yes,No,No,No,No,Don't know,Yes,Some of them,No,No,Don't know,No,0,Male,United Kingdom,6-25,Don't know
+38,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Yes,Yes,No,No,No,1,Male,Canada,100-500,Don't know
+34,No,Yes,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Some of them,Yes,Maybe,Yes,No,0,Female,United Kingdom,26-100,Very easy
+39,No,Yes,Yes,No,No,Don't know,Not sure,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Somewhat easy
+32,Yes,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,No,Yes,Yes,Maybe,Yes,No,0,Male,Canada,6-25,Very easy
+37,Yes,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Yes,Some of them,Some of them,No,Don't know,No,0,Male,Other,1-5,Very easy
+31,No,Yes,Yes,No,Yes,Don't know,Not sure,No,Don't know,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Male,United Kingdom,6-25,Somewhat easy
+30,No,Yes,Yes,No,Yes,No,Yes,No,No,Don't know,No,No,No,No,Don't know,No,1,Male,United States,6-25,Don't know
+51,No,No,No,Yes,Yes,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,No,No,0,Male,Other,More than 1000,Don't know
+29,No,No,Yes,No,Yes,Yes,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+31,No,No,No,No,Yes,Yes,No,No,Yes,Don't know,Maybe,Some of them,No,No,Yes,No,0,Male,United Kingdom,100-500,Don't know
+31,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Yes,No,No,No,Don't know,No,0,Male,Other,26-100,Don't know
+26,No,Yes,Yes,Yes,Yes,Don't know,No,No,Don't know,Don't know,Maybe,Some of them,Some of them,Maybe,Don't know,No,1,Male,United States,6-25,Somewhat easy
+46,No,No,Yes,Yes,No,Yes,Yes,No,No,Yes,Maybe,Some of them,Some of them,No,No,No,1,Female,United States,100-500,Don't know
+32,No,Yes,No,No,Yes,Yes,No,Yes,Don't know,Don't know,Maybe,Yes,Yes,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+29,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,26-100,Don't know
+34,No,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,More than 1000,Don't know
+26,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,0,Male,Other,6-25,Very difficult
+32,No,No,Yes,No,Yes,Yes,Yes,No,Don't know,Don't know,Maybe,Some of them,No,No,No,No,1,Female,United States,More than 1000,Don't know
+29,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Yes,Maybe,No,No,0,Male,United States,More than 1000,Don't know
+30,No,No,No,No,No,Yes,No,Yes,Yes,Don't know,Yes,No,No,No,Don't know,No,0,Male,United States,More than 1000,Don't know
+40,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,1,Female,United States,26-100,Somewhat easy
+23,No,No,Yes,No,Yes,No,No,No,No,Don't know,Maybe,Yes,Yes,Yes,No,Yes,1,Male,United Kingdom,1-5,Very difficult
+20,No,No,No,No,No,No,No,No,No,Don't know,Yes,Some of them,No,No,No,No,0,Male,Other,26-100,Very difficult
+38,No,Yes,No,No,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,Yes,0,Male,United States,6-25,Somewhat difficult
+26,No,Yes,Yes,No,Yes,Yes,No,No,No,Don't know,Maybe,No,No,No,No,No,1,Female,United States,100-500,Don't know
+29,No,No,No,No,Yes,No,No,No,Don't know,Don't know,No,Some of them,Yes,No,No,Yes,0,Male,United States,26-100,Don't know
+40,Yes,No,No,Yes,Yes,No,Yes,No,No,Don't know,No,Some of them,Some of them,Maybe,Don't know,No,0,Male,Other,1-5,Somewhat easy
+25,No,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Yes,Some of them,Maybe,No,No,1,Female,Other,26-100,Don't know
+32,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,No,No,1,Female,United States,26-100,Don't know
+38,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,Some of them,No,No,No,Yes,1,Male,United States,More than 1000,Don't know
+72,No,Yes,Yes,Yes,No,Yes,Not sure,Don't know,Yes,Don't know,Maybe,Some of them,Yes,No,Don't know,Yes,1,Female,United States,500-1000,Somewhat easy
+35,No,Yes,Yes,Yes,Yes,No,No,No,No,Yes,Maybe,Some of them,Some of them,No,Yes,No,1,Female,United States,1-5,Don't know
+28,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Female,United States,6-25,Very difficult
+27,No,No,No,No,No,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,No,Yes,No,0,Female,United States,100-500,Don't know
+56,Yes,No,No,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,Maybe,No,No,No,Don't know,No,0,Female,United States,1-5,Don't know
+38,No,Yes,Yes,Yes,Yes,Yes,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Don't know
+31,No,No,No,No,Yes,Don't know,Not sure,No,No,Yes,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,Other,26-100,Very easy
+40,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,Yes,No,1,Male,United States,6-25,Don't know
+44,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Maybe,Some of them,Some of them,No,Don't know,No,1,Male,United States,100-500,Don't know
+34,No,Yes,No,No,Yes,Yes,Not sure,Yes,Yes,Yes,Maybe,No,No,No,Don't know,No,0,Male,Canada,More than 1000,Don't know
+37,No,No,No,Yes,Yes,Don't know,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,26-100,Somewhat easy
+38,No,No,No,No,Yes,Don't know,Not sure,Don't know,Don't know,Yes,No,Some of them,Yes,Yes,No,No,0,Male,Other,26-100,Don't know
+27,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,No,Some of them,Yes,Yes,Don't know,No,0,Male,Other,26-100,Don't know
+34,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,Yes,Some of them,Some of them,No,Yes,No,1,Female,Other,500-1000,Don't know
+35,No,No,No,No,Yes,Don't know,No,No,No,No,Maybe,Some of them,No,No,No,No,0,Female,Other,1-5,Don't know
+34,No,No,Yes,No,Yes,No,No,No,No,Don't know,Yes,Some of them,Yes,No,No,No,1,Male,Other,6-25,Somewhat difficult
+32,No,No,Yes,Yes,Yes,Yes,Not sure,No,Don't know,Don't know,Yes,Some of them,No,No,Don't know,No,1,Male,United States,26-100,Very difficult
+25,No,No,No,No,Yes,Don't know,Not sure,No,Don't know,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,Other,100-500,Don't know
+28,No,No,Yes,Yes,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,No,No,1,Male,Other,100-500,Don't know
+28,No,No,Yes,No,Yes,Yes,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,1,Female,United States,6-25,Somewhat easy
+31,Yes,No,Yes,No,Yes,No,Yes,No,No,No,No,Yes,Yes,No,Don't know,No,1,Male,Other,1-5,Don't know
+24,No,No,No,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,100-500,Somewhat easy
+34,No,Yes,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Yes,No,Don't know,No,1,Male,Other,1-5,Don't know
+32,No,No,Yes,No,Yes,No,No,No,No,Don't know,No,Some of them,Yes,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+34,No,Yes,No,Yes,No,Don't know,Not sure,No,No,Don't know,Maybe,Some of them,Yes,Maybe,Yes,No,0,Male,United Kingdom,26-100,Somewhat easy
+23,No,No,Yes,No,Yes,No,Yes,No,No,No,Maybe,Some of them,Yes,No,No,No,1,Male,United States,1-5,Very easy
+33,No,Yes,No,No,Yes,No,Yes,No,No,Don't know,No,Some of them,Yes,Maybe,Don't know,Yes,0,Male,Other,100-500,Somewhat easy
+29,No,Yes,Yes,No,Yes,Don't know,Not sure,No,No,Don't know,Maybe,No,No,No,No,No,1,Male,Other,26-100,Somewhat difficult
+24,No,Yes,No,No,Yes,No,No,No,No,Don't know,Maybe,No,No,No,Don't know,No,0,Male,Other,1-5,Don't know
+45,No,No,No,Yes,Yes,Don't know,Not sure,No,No,Don't know,Yes,Yes,Some of them,No,No,Yes,0,Male,Other,More than 1000,Don't know
+34,No,No,Yes,No,No,No,Yes,No,Yes,Yes,Maybe,Some of them,Yes,No,No,Yes,1,Female,United Kingdom,More than 1000,Somewhat difficult
+31,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Yes,Some of them,No,No,No,Yes,0,Male,Other,More than 1000,Very difficult
+33,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,26-100,Don't know
+28,No,No,No,No,Yes,No,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+27,No,No,No,Yes,No,Don't know,Not sure,No,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,0,Male,United Kingdom,More than 1000,Don't know
+42,No,No,No,No,Yes,No,Yes,No,No,No,Yes,Some of them,Some of them,No,No,No,0,Male,Other,26-100,Somewhat difficult
+28,No,No,No,No,Yes,No,Not sure,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,Other,6-25,Somewhat easy
+38,No,No,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,Don't know,No,1,Male,United States,More than 1000,Very easy
+46,No,Yes,Yes,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,No,No,No,No,1,Male,United States,26-100,Don't know
+46,No,Yes,Yes,Yes,Yes,Don't know,Not sure,Don't know,Don't know,Don't know,No,Some of them,Yes,Yes,Don't know,No,1,Male,United States,100-500,Don't know
+41,Yes,No,Yes,Yes,Yes,Don't know,Yes,Don't know,Yes,No,No,Yes,Yes,Yes,Yes,No,1,Female,Other,1-5,Somewhat easy
+23,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Yes,Yes,0,Male,United Kingdom,26-100,Somewhat easy
+24,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Don't know,Maybe,Some of them,No,No,Yes,Yes,1,Male,Other,More than 1000,Somewhat easy
+23,No,No,Yes,No,Yes,No,Yes,Yes,No,Don't know,No,Yes,Some of them,No,Don't know,No,1,Female,Other,26-100,Don't know
+39,No,No,No,No,No,Yes,Not sure,Yes,Don't know,Don't know,Maybe,No,Some of them,No,Yes,No,0,Male,Other,More than 1000,Somewhat easy
+32,No,Yes,No,No,Yes,Yes,Yes,Don't know,Yes,Yes,Maybe,Some of them,Some of them,No,Don't know,No,0,Female,Other,More than 1000,Don't know
+25,No,Yes,Yes,No,Yes,Don't know,Yes,No,No,Don't know,Yes,Some of them,Some of them,No,Don't know,No,1,Male,United States,26-100,Somewhat easy
+39,No,No,No,Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,Don't know,No,0,Male,Other,6-25,Don't know
+23,No,Yes,Yes,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Maybe,Yes,No,1,Female,United Kingdom,6-25,Very easy
+24,Yes,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,Some of them,No,Don't know,Yes,1,Male,United Kingdom,6-25,Don't know
+25,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,No,1,Male,United Kingdom,More than 1000,Very easy
+23,No,No,Yes,No,Yes,No,Yes,No,No,Don't know,No,Yes,Yes,No,Don't know,No,1,Male,United Kingdom,6-25,Don't know
+24,No,No,Yes,No,No,Don't know,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Other/nonbinary,United Kingdom,6-25,Don't know
+23,No,No,Yes,No,Yes,Yes,Yes,Yes,Don't know,Don't know,Maybe,Yes,Some of them,No,Don't know,No,1,Male,Canada,26-100,Don't know
+60,No,No,Yes,Yes,Yes,Don't know,No,Yes,Don't know,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,More than 1000,Somewhat easy
+28,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes,No,No,No,No,Yes,0,Male,Other,26-100,Don't know
+28,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Some of them,Yes,No,No,Yes,1,Male,United States,More than 1000,Somewhat easy
+30,No,No,No,No,Yes,Don't know,No,No,No,Don't know,Maybe,Yes,Yes,Maybe,Don't know,No,0,Male,Other,500-1000,Don't know
+31,No,Yes,Yes,No,Yes,Don't know,No,No,No,Yes,No,Some of them,No,No,Don't know,No,1,Male,Other,100-500,Somewhat easy
+31,Yes,No,Yes,Yes,Yes,No,No,No,No,Don't know,Maybe,Some of them,No,No,Don't know,No,1,Male,Other,6-25,Somewhat easy
+28,No,No,Yes,No,Yes,Don't know,No,No,Don't know,Don't know,Maybe,No,No,No,Don't know,No,1,Male,Other,26-100,Don't know
+43,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Don't know,No,Some of them,Yes,No,Don't know,No,1,Female,United States,More than 1000,Don't know
+32,No,No,No,No,No,No,No,No,Don't know,Don't know,Maybe,Some of them,Yes,No,No,No,0,Female,United Kingdom,More than 1000,Don't know
+22,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Maybe,No,Yes,No,Don't know,Yes,1,Male,Other,100-500,Don't know
+32,No,No,No,No,Yes,Yes,Not sure,Don't know,Yes,Don't know,No,No,Some of them,Maybe,Don't know,No,0,Male,United States,100-500,Somewhat easy
+36,No,No,Yes,No,Yes,No,No,No,No,No,Yes,Some of them,No,No,Don't know,Yes,1,Male,Other,6-25,Very difficult
+41,No,Yes,Yes,No,Yes,Yes,No,No,Don't know,Don't know,Yes,No,No,No,Don't know,No,1,Female,United States,26-100,Don't know
+30,No,Yes,Yes,No,Yes,Yes,Yes,Don't know,No,Yes,No,Yes,Yes,Maybe,Yes,No,1,Male,United States,26-100,Very easy
+30,Yes,Yes,Yes,No,Yes,Yes,Not sure,Yes,Yes,Don't know,No,Some of them,Yes,Maybe,Yes,No,1,Male,United States,26-100,Don't know
+36,No,Yes,Yes,No,No,No,Yes,No,No,Don't know,No,Some of them,Yes,No,Yes,No,1,Male,Other,100-500,Somewhat easy
+29,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Some of them,No,No,No,No,1,Male,United States,100-500,Don't know
+36,No,Yes,No,No,No,Don't know,No,Yes,Yes,Don't know,Maybe,Some of them,Some of them,No,Don't know,No,0,Male,United States,More than 1000,Somewhat easy
+26,No,No,Yes,No,Yes,No,No,No,No,Don't know,No,Some of them,Some of them,No,Don't know,No,1,Male,United Kingdom,26-100,Somewhat easy
+32,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Yes,No,Some of them,Yes,No,Yes,No,1,Male,United States,26-100,Somewhat difficult
+34,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Don't know,Yes,No,No,No,No,No,1,Male,United States,More than 1000,Somewhat difficult
+46,No,No,No,Yes,Yes,No,Yes,No,No,Don't know,Yes,No,No,No,No,No,0,Female,United States,100-500,Don't know
+25,No,Yes,Yes,No,No,Yes,Yes,No,No,Yes,Maybe,Some of them,No,No,Don't know,No,1,Male,United States,26-100,Don't know

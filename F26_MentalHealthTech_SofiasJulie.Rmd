@@ -1,0 +1,299 @@
+---
+title: "Do Perceived Workplace Attitudes Predict Seeking Mental Health Treatment?"
+author: "Julie, Sofia B, and Sofia G"
+date: "STA 310, Fall 2026"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# Setup
+
+## Load packages
+
+```{r}
+require(mosaic)      # favstats, tally
+require(tidyverse)   # cleaning (dplyr) and graphs (ggplot2)
+```
+
+## Load the data
+
+```{r}
+Mentalhealthtech <- read.csv("./dataset.csv")
+```
+
+#### Look at the Raw Data
+
+## Size and column names
+
+```{r}
+dim(Mentalhealthtech)
+names(Mentalhealthtech)
+glimpse(Mentalhealthtech)
+```
+
+## Missing values
+
+```{r}
+colSums(is.na(Mentalhealthtech))
+```
+
+## Summary of Age
+
+```{r}
+print(favstats(~ Age, data = Mentalhealthtech))
+```
+
+## Counts for each categorical variable
+
+```{r}
+tally(~ treatment, data = Mentalhealthtech)
+tally(~ Gender, data = Mentalhealthtech)
+tally(~ Country, data = Mentalhealthtech)
+```
+The original dataset has 1,259 respondents and 27 variables. Treatment is close to evenly split (637 Yes, 622 No), which works well for logistic regression. State, self_employed, work_interfere, and comments have missing values. Age has impossible values like -1726 and 99999999999, and Gender was typed as free text, so it has 49 different spellings.
+
+# Clean the Data
+
+## Remove impossible ages
+
+```{r}
+mht <- Mentalhealthtech %>%
+  filter(Age >= 18, Age <= 75)
+nrow(mht)   # 1251 (8 removed)
+```
+We kept respondents ages 18 to 75 because the survey was for working adults. Values outside this range are typing errors. This removed 8 rows.
+
+## Remove blank SelfEmployed answers
+
+```{r}
+mht <- mht %>%
+  filter(!is.na(self_employed))
+nrow(mht)   # 1233 (18 removed)
+```
+18 people left self_employed blank. Since this is a small number, we removed these rows.
+
+## Drop columns we won't use
+
+```{r}
+mht <- mht %>%
+  select(-comments, -Timestamp, -state, -work_interfere,
+         -phys_health_consequence, -phys_health_interview)
+ncol(mht)   # 21 columns
+names(mht)
+```
+We dropped comments (free text), Timestamp, and state (only asked of US respondents). We dropped work_interfere because people without a mental health condition skipped it, so it mostly measures whether someone has a condition, not their workplace. We dropped the two physical health questions because our question is about mental health. This left 1,232 rows and 21 columns.
+
+# Create Variables
+We created new versions of some variables so they work better in the model and match our codebook.
+
+## TreatmentYN (1 = Yes, 0 = No)
+
+```{r}
+mht <- mht %>%
+  mutate(TreatmentYN = ifelse(treatment == "Yes", 1, 0))
+
+tally(~ TreatmentYN, data = mht)   # 1 = 622, 0 = 610
+```
+Logistic regression needs the response as 1 and 0, so 1 = sought treatment and 0 = did not.
+
+## GenderGroup (Male, Female, Other/nonbinary)
+
+```{r}
+male_words   <- c("male","m","man","cis male","male (cis)","make","malr",
+                  "mail","maile","mal","msle","cis man")
+female_words <- c("female","f","woman","cis female","female (cis)","femake",
+                  "femail","cis-female/femme","trans woman","trans-female","female (trans)")
+
+mht <- mht %>%
+  mutate(GenderGroup = case_when(
+    tolower(trimws(Gender)) %in% male_words   ~ "Male",
+    tolower(trimws(Gender)) %in% female_words ~ "Female",
+    TRUE ~ "Other/nonbinary"))
+
+tally(~ GenderGroup, data = mht)   # Male 972, Female 246, Other/nonbinary 14
+```
+We grouped the 49 gender spellings into Male, Female, and Other/nonbinary. Trans women were grouped as Female. We kept nonbinary respondents as their own group instead of forcing them into male or female.
+
+## CountryGroup (US, UK, Canada, Other)
+
+```{r}
+mht <- mht %>%
+  mutate(CountryGroup = ifelse(Country %in% c("United States", "United Kingdom", "Canada"),
+                               Country, "Other"))
+
+tally(~ CountryGroup, data = mht)  # US 734, Other 248, UK 182, Canada 68
+```
+
+Most respondents are from the US, UK, and Canada. The other 45 countries each have very few people, so we grouped them as Other.
+
+## CompanySize and Leave in order
+
+```{r}
+mht <- mht %>%
+  mutate(CompanySize = factor(no_employees,
+                              levels = c("1-5","6-25","26-100","100-500",
+                                         "500-1000","More than 1000")),
+         Leave = factor(leave,
+                        levels = c("Very easy","Somewhat easy","Somewhat difficult",
+                                   "Very difficult","Don't know")))
+
+tally(~ CompanySize, data = mht)
+tally(~ Leave, data = mht)
+```
+These variables have a natural order (small to large companies, easy to difficult leave), so we set the levels in that order instead of alphabetical.
+
+
+## Rename columns to match the codebook
+
+```{r}
+mht <- mht %>%
+  rename(Treatment = treatment, SelfEmployed = self_employed,
+         FamilyHistory = family_history, RemoteWork = remote_work,
+         TechCompany = tech_company, Benefits = benefits,
+         CareOptions = care_options, WellnessProgram = wellness_program,
+         SeekHelp = seek_help, Anonymity = anonymity,
+         MHConsequence = mental_health_consequence, Coworkers = coworkers,
+         Supervisor = supervisor, MHInterview = mental_health_interview,
+         MentalVsPhysical = mental_vs_physical, ObsConsequence = obs_consequence) %>%
+  select(-Gender, -Country, -no_employees, -leave)   # replaced by the new versions
+
+names(mht)
+```
+We renamed columns to match our codebook and removed the old versions of variables we rebuilt.
+
+## Set baseline levels
+
+```{r}
+mht <- mht %>% # What it does: picks which answer every other answer gets compared to.
+  mutate(across(where(is.character), as.factor)) %>%
+  mutate(GenderGroup = relevel(GenderGroup, ref = "Male"),
+         Benefits    = relevel(Benefits, ref = "No"), 
+         CareOptions = relevel(CareOptions, ref = "No"),
+         Supervisor  = relevel(Supervisor, ref = "No"),
+         Coworkers   = relevel(Coworkers, ref = "No"))
+
+levels(mht$Benefits)   # "No" should be first 
+```
+In logistic regression, each level is compared to a baseline. We chose baselines that are easy to interpret: Male for gender, and “No” for Benefits, CareOptions, Supervisor, and Coworkers. For example, BenefitsYes compares people with benefits to people without them.
+
+# Check the Clean Data
+
+## No missing values and counts match the codebook
+
+```{r}
+
+```
+
+## Save the clean data
+
+```{r export-data}
+library(readr)
+write_csv(mht, "F26_TechWorkplaceMHClean_SofiasJulie.csv")
+```
+
+# Explore the Data
+
+## Summary statistics
+
+```{r}
+
+```
+
+## Bar charts: treatment rate by each attitude variable
+
+```{r}
+
+```
+
+## Boxplot: Age by treatment
+
+```{r}
+
+```
+
+## Chi-square tests: each attitude variable vs treatment
+
+```{r}
+
+```
+
+# Models
+
+## Reduced model (personal factors + benefits)
+
+```{r}
+
+```
+
+## Full model (reduced + perceived attitudes)
+
+```{r}
+
+```
+
+## Drop-in deviance test
+
+```{r}
+
+```
+
+## Reduce the model
+
+```{r}
+
+```
+
+## Optional: interaction
+
+```{r}
+
+```
+
+# Check Assumptions
+
+## Multicollinearity
+
+```{r}
+# TODO: ask Professor Kuiper how to check multicollinearity
+# with categorical predictors in a logistic regression
+```
+
+## Empirical logit plot for Age
+
+```{r}
+
+```
+
+## Influential points
+
+```{r}
+
+```
+
+# Results
+
+## Final model summary
+
+```{r}
+
+```
+
+## Odds ratios with confidence intervals
+
+```{r}
+
+```
+
+# Conclusion
+
+## Answer to the research question
+
+Write here.
+
+## Limitations
+
+Write here.
+
