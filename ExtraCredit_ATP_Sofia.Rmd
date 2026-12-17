@@ -1,0 +1,121 @@
+---
+title: "ExtraCredit_310"
+author: "Sofia Bolanos"
+date: "2026-12-14"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(dplyr)
+library(lubridate)
+library(stringr)
+```
+
+```{r}
+tennis_data<-read.csv("./atp_matches_2024.csv")
+```
+
+## Data Cleaning
+
+- First we create a new data set called tennis_clean that will hold all of our clean data. 
+- There are 6 original tourney levels, 
+A	1,519
+M	695
+G	508
+D	260
+O	64
+F	30
+
+I decided to retain the four most frequent tournament levels (A, M, G, and D) to focus the study on the most commonly represented tournament categories. These included ATP Tour events, Masters tournaments, Grand Slams, and Davis Cup matches. This filtering resulted in 2,982 matches, meaning that 94 matches (3.06% of the original dataset) were excluded.
+
+```{r}
+tennis_clean <- tennis_data |>
+  # Keep ATP Tour, Grand Slam, and Masters events
+  filter(tourney_level %in% c("A", "G", "M", "D")) |>
+
+  # Create clearer tournament labels
+  mutate(
+    tournament_type = case_when(
+      tourney_level == "A" ~ "ATP Tour",
+      tourney_level == "G" ~ "Grand Slam",
+      tourney_level == "M" ~ "Masters",
+      tourney_level == "D" ~ "Davis Cup"),
+     
+    # Convert tournament date into an actual date
+    tourney_date = as.Date(as.character(tourney_date), format = "%Y%m%d"), 
+    # Make categorical variables into factors
+    surface = factor(surface, levels = c("Hard", "Clay", "Grass")),
+    tournament_type = factor(tournament_type, levels = c("ATP Tour", "Masters", "Grand Slam", "Davis Cup")),
+    best_of = factor(best_of),
+    # removing blank strings
+    winner_entry = na_if(str_trim(winner_entry), ""),
+    loser_entry = na_if(str_trim(loser_entry), "")
+  )
+```
+Next, I created a new variable called tournament_type to replace the original tournament codes with more descriptive labels. I also converted tourney_date into an R date format and converted categorical variables, including surface, tournament_type, and best_of, into factors. This allows R to recognize these variables as categorical rather than numerical or character variables. (It becomes easier when doing analysis, in order to make tables, graphs, or regression models.)
+
+I also cleaned the winner_entry and loser_entry variables by removing unnecessary whitespace and replacing empty strings with actual missing values (NA).
+
+Identified an implausible height value of 71 cm for player Viacheslav Bielinskyi. The value was treated as missing rather than removing the match, preserving the remaining match information.
+```{r}
+tennis_clean <- tennis_clean %>%
+  mutate(
+    loser_ht = if_else(
+      loser_name == "Viacheslav Bielinskyi" & loser_ht == 71,
+      NA_real_,
+      loser_ht
+    )
+  )
+```
+
+Next I calculated the differences between the two players
+I created four additional variables to compare the characteristics of the winner and loser in each match. These variables measure differences in player rankings, ranking points, age, and height. They allow me to examine how the characteristics of the two players compare and whether certain differences are associated with match outcomes. Positive and negative values indicate which player had the higher value, depending on the calculation used.
+
+```{r}
+tennis_clean <- tennis_clean %>%
+  mutate(ranking_difference = loser_rank - winner_rank,
+
+    ranking_points_difference = winner_rank_points - loser_rank_points,
+    age_difference = winner_age - loser_age,
+
+    height_difference = winner_ht - loser_ht)
+
+  
+```
+
+I created a binary variable called "higher_ranked_won" to identify whether the player with the better ranking won the match. The variable is assigned a value of 1 when the winner has a lower ranking number than the loser, indicating that the better-ranked player won. A value of 0 indicates lower-ranked player won. Missing or tied rankings are recorded as NA.
+
+```{r}
+# Whether the match winner was the higher-ranked player
+tennis_clean <- tennis_clean |>
+mutate(higher_ranked_won = ifelse(
+   winner_rank < loser_rank,
+   1,
+   ifelse(winner_rank > loser_rank, 0, NA)))
+```
+
+
+I created a categorical variable called "game_type" to classify matches according to their recorded duration. Matches were grouped into three categories: missing duration, zero minutes recorded, and recorded duration. This allows me to distinguish between matches with a recorded duration and those with missing or zero-minute values without assuming that zero-minute matches were necessarily withdrawals or walkovers.
+```{r}
+tennis_clean <- tennis_clean %>%
+  mutate(
+    game_type = case_when(
+      is.na(minutes) ~ "Missing duration",
+      minutes == 0 ~ "Zero minutes recorded",
+      minutes > 0 ~ "Recorded duration"
+    )
+  )
+```
+
+
+Saving new csv file
+
+```{r}
+write.csv(tennis_clean,
+          "./output.csv",
+          row.names = FALSE)
+```
