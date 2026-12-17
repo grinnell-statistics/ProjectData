@@ -1,0 +1,463 @@
+---
+title: "STA310-Final"
+output: pdf_document
+date: "2026-11-22"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+```{r libraries}
+library(tidyr)
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+require(mosaic)
+library(car)
+```
+
+
+```{r}
+# IMPORT MAIN DATA
+collegeData <- read.csv("./CollegeData.csv")
+```
+
+
+```{r grab variable names, include=FALSE}
+# var_names <- data.frame(variable_name = names(collegeData))
+# write.csv(var_names, "rawDataVariableNames.csv", row.names = FALSE)
+```
+
+```{r match variable names, include = FALSE}
+# raw_varnames <- read.csv("rawDataVariableNames.csv")
+# kuiper_cb <- read.csv("KuiperCodebook.csv")
+# 
+# # Match and pull characteristics into rawDataVariableNames.csv
+# matched_cb <- left_join(raw_varnames, kuiper_cb, by = c("variable_name" = "ShortName"))
+# 
+# write.csv(matched_cb, "matchedCodebook.csv", row.names = FALSE)
+```
+
+
+```{r rename the sourceName to our chosen names, include = FALSE}
+# collegeDataNew <- collegeData %>%
+#   rename(
+#     id                     = UNITID,
+#     institutionName        = INSTNM,
+#     classification         = CONTROL,
+#     acceptanceRate         = DVADM01,
+#     ACT50                  = ACTCM50,
+#     SATVR50                = SATVR50,
+#     SATMT50                = SATMT50,
+#     avgDebt                = AVEDEBT,
+#     probBorrowed           = PROPBOR,
+#     inStateTuit            = TUITION2,
+#     outStateTuit           = TUITION3,
+#     inStateTuitFirst       = CHG2AT3,
+#     outStateTuitFirst      = CHG3AT3,
+#     costOfAttnd            = COAISGS2,
+#     roomBoard              = RMBRDAMT,
+#     tuitGuarantee          = TUITPL1,
+#     tuitPaymentPlan        = TUITPL3,
+#     grantAidPct            = UAGRNTP,
+#     totalGrantAidFreshmen  = AGRNT_T,
+#     numStudentsFedLoan     = UFLOANN,
+#     numPellRecipients      = UDGPGRNTN,
+#     stdFacRatio            = STUFACR,
+#     probClassUnder20       = CLASIZUND20,
+#     probClass20_49         = CLASIZ2049,
+#     probClassOver50        = CLASIZOVE50,
+#     totalEnrollment        = ENRTOT,
+#     totalTransferIn        = EFUGTRN,
+#     totalMen               = EFFTMEN,
+#     totalWomen             = EFFTWOM,
+#     totalWhite             = EFWHITT,
+#     totalIntl              = EFNRALT
+#   )
+```
+
+
+
+
+
+## Cleaning
+
+```{r}
+# keep only the 14 columns of interest we want use
+collegeSelected <- collegeData %>%
+  select(
+    UNITID, INSTNM, GBA6RTT,
+    CONTROL, TUITPL1, TUITPL3,
+    TUITION2, UAGRNTP, STUFACR, ENRTOT, RMOUSTTP,
+    EFUGTRN, EFFTMEN, EFFTWOM
+  )
+
+# initial feature engineering: make new variables
+collegeEngineered <- collegeSelected %>%
+  mutate( # turn the text columns into factors so R treats them as categories
+    CONTROL = factor(CONTROL),
+    TUITPL1 = factor(TUITPL1),
+    TUITPL3 = factor(TUITPL3),
+
+    # transferShare = new transfer students / total enrollment
+    # measures the number of new transfer students relative to the institution's total enrollment
+    transferShare = if_else(
+      ENRTOT > 0, EFUGTRN / ENRTOT, NA_real_
+    ),
+    #EFUGTRN: Number of new undergraduate transfer entrants.
+    #ENRTOT: Total institutional enrollment.
+
+    # pctWomen = full-time women / (full-time men + full-time women)
+    # Female share among full-time students
+    pctWomen = if_else(
+      EFFTMEN + EFFTWOM > 0,
+      EFFTWOM / (EFFTMEN + EFFTWOM),
+      NA_real_
+    )
+  )
+```
+
+
+
+```{r Missingness summary for college engineered}
+
+# For tab 4 in excel sheet
+# counts the missing values in each column
+naSummary <- tibble(
+  Variable = names(collegeEngineered),
+  Missing = colSums(is.na(collegeEngineered)),
+  Percent = round(colMeans(is.na(collegeEngineered)) * 100, 2)
+) %>%
+  arrange(desc(Percent))
+
+print(naSummary)
+
+# Number of observations before and after complete-case filtering
+nrow(collegeEngineered)
+sum(!is.na(collegeEngineered$GBA6RTT))
+sum(complete.cases(collegeEngineered))
+```
+
+```{r drop NAs to make collegeClean}
+modelVars <- c(
+  "GBA6RTT", "CONTROL", "TUITPL1", "TUITPL3",
+  "TUITION2", "UAGRNTP", "STUFACR", "ENRTOT",
+  "RMOUSTTP", "transferShare", "pctWomen"
+)
+
+collegeClean <- collegeEngineered %>%
+  drop_na(all_of(modelVars))
+
+nrow(collegeClean) # 1375 rows
+
+```
+
+
+```{r make new vars logENRTOT and logSTUFACR and tuition1000}
+# must come AFTER collegeClean is made (drop NAs chunk above) and BEFORE any plot/model that uses these
+collegeClean <- collegeClean %>%
+  mutate( # make new variables
+    logENRTOT = log(ENRTOT),
+    logSTUFACR = log(STUFACR),
+    tuition1000 = TUITION2 / 1000
+  )
+```
+
+
+```{r find max min mean sd of feature engineered vars, include=FALSE}
+get_stats <- function(x) {
+  n_missing <- sum(is.na(x)) # counts actual missing (NA) values
+  x <- x[is.finite(x)] # removes -inf if there are 0s
+  round(c(
+    Maximum = max(x, na.rm = TRUE),
+    Minimum = min(x, na.rm = TRUE),
+    Mean    = mean(x, na.rm = TRUE),
+    SD      = sd(x, na.rm = TRUE),
+    Missing_n = n_missing
+  ), 2)
+}
+
+# Save into separate arrays
+stats_logSTUFACR <- get_stats(collegeClean$logSTUFACR)
+stats_logENRTOT  <- get_stats(collegeClean$logENRTOT)
+stats_transferShare  <- get_stats(collegeClean$transferShare)
+stats_pctWomen  <- get_stats(collegeClean$pctWomen)
+
+# Print to console
+stats_logSTUFACR
+stats_logENRTOT
+stats_transferShare
+stats_pctWomen
+```
+
+
+```{r find max min mean sd of all vars, include=FALSE}
+# cat("=== QUANTITATIVE VARIABLES ===\n")
+# for (col_name in names(collegeClean)) {
+#   x <- collegeClean[[col_name]]
+#   if (is.numeric(x) && length(unique(na.omit(x))) > 2) {
+#     cat(sprintf(
+#       "%-20s | Max: %.2f | Min: %.2f | Mean: %.2f | SD: %.2f | Missing: %d\n",
+#       col_name,
+#       max(x, na.rm = TRUE),
+#       min(x, na.rm = TRUE),
+#       mean(x, na.rm = TRUE),
+#       sd(x, na.rm = TRUE),
+#       sum(is.na(x))
+#     ))
+#   }
+# }
+
+# 2. Print counts & percentages for CATEGORICAL / BINARY columns (like classification, tuitGuarantee)
+# cat("\n=== CATEGORICAL VARIABLES ===\n")
+# for (col_name in names(collegeClean)) {
+#   x <- collegeClean[[col_name]]
+#   if (!is.numeric(x) || length(unique(na.omit(x))) <= 2) {
+#     cat("\n---", col_name, "(Missing:", sum(is.na(x)), ") ---\n")
+#     counts <- table(x, useNA = "no")
+#     pcts   <- round(prop.table(counts) * 100, 2)
+#     print(cbind(Frequency = counts, Percentage = pcts))
+#   }
+# }
+```
+
+
+## Exploratory plots
+
+```{r Scatterplots of grad rate vs each numeric variable}
+# which relationships look straight vs curved??
+
+continuousVars <- c(
+  "TUITION2", "UAGRNTP", "STUFACR", "ENRTOT",
+  "RMOUSTTP", "transferShare", "pctWomen"
+)
+
+collegeClean %>%
+  select(GBA6RTT, all_of(continuousVars)) %>%
+  pivot_longer(
+    cols = -GBA6RTT,
+    names_to = "Variable",
+    values_to = "Value"
+  ) %>%
+  ggplot(aes(x = Value, y = GBA6RTT)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = "loess", se = FALSE, color = "red") +
+  facet_wrap(~Variable, scales = "free_x", ncol = 3) +
+  labs(
+    title = "Grad Rate vs. Cont Pred",
+    x = NULL,
+    y = "Six-Year Graduation Rate"
+  ) +
+  theme_minimal()
+```
+
+
+```{r Boxplots of grad rate by control type and tuition plans}
+# from plot, for-profit is lowest, private nonprofit highest
+collegeClean %>%
+  select(GBA6RTT, CONTROL, TUITPL1, TUITPL3) %>%
+  pivot_longer(
+    cols = -GBA6RTT,
+    names_to = "Variable",
+    values_to = "Category"
+  ) %>%
+  ggplot(aes(x = Category, y = GBA6RTT)) +
+  geom_boxplot(fill = "lightblue") +
+  facet_wrap(~Variable, scales = "free_x") + 
+  scale_x_discrete(guide = guide_axis(n.dodge = 2)) +
+  labs(
+    title = "Grad Rate by Cat Pred",
+    x = NULL,
+    y = "Six-Year Graduation Rate"
+  ) +
+  theme_minimal()
+```
+
+
+
+```{r raw vs logged enrollment and student-faculty ratio}
+# Notice these logged versions are less squished - we should keep log!!
+collegeClean %>%
+  select(
+    GBA6RTT,
+    ENRTOT, logENRTOT,
+    STUFACR, logSTUFACR,
+    transferShare, RMOUSTTP
+  ) %>%
+  pivot_longer(
+    cols = -GBA6RTT,
+    names_to = "Variable",
+    values_to = "Value"
+  ) %>% ggplot(aes(x = Value, y = GBA6RTT)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "loess", se = FALSE, color = "red") +
+  facet_wrap(~Variable, scales = "free_x", ncol = 3) +
+  labs(
+    x = NULL,
+    y = "Six-Year Graduation Rate"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+# variables with extreme observations
+collegeClean %>%
+  select(ENRTOT, STUFACR, transferShare) %>%
+  summary() # enrollment is very skewed (mean 9052 vs median 3696, max 210208) 
+
+# institutions with unusually large student-faculty ratios
+collegeClean %>%
+  filter(STUFACR >= 40) %>% # 16 institutions w/ student-faculty ratio >= 40
+  select(INSTNM, CONTROL, GBA6RTT, ENRTOT, STUFACR) %>%
+  arrange(desc(STUFACR))
+# gives mostly for-profit and most of them are Strayer University
+```
+
+
+```{r Student-faculty ratio vs. grad rate}
+# slope is very diff by institution type -> should look at whether relationships differ by control. 
+
+# whether the relationships differ by institutional type
+ggplot(collegeClean,
+       aes(x = logSTUFACR, y = GBA6RTT, color = CONTROL)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = "loess", se = FALSE) +
+  labs(
+    x = "Log Student-Faculty Ratio",
+    y = "Six-Year Graduation Rate"
+  ) +
+  theme_minimal()
+
+# have interaction tuition x control?
+ggplot(collegeClean,
+       aes(x = tuition1000, y = GBA6RTT, color = CONTROL)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = "loess", se = FALSE) +
+  labs(
+    x = "In-state tuition ($1,000s)",
+    y = "Six-Year Graduation Rate"
+  ) +
+  theme_minimal()
+```
+
+```{r save collegeClean to csv}
+write.csv(
+  collegeClean,
+  "./output.csv",
+  row.names = FALSE
+)
+```
+
+## models and tests
+
+```{r model1 first prelim model}
+# grad rate on ALL the variables w/ no squared term
+model1 <- lm(
+  GBA6RTT ~ CONTROL + TUITPL1 + TUITPL3 + tuition1000 + UAGRNTP +
+    logSTUFACR + logENRTOT + RMOUSTTP + transferShare + pctWomen,
+  data = collegeClean
+)
+summary(model1)
+confint(model1) # 95% CI
+
+car::vif(model1) # all under 2
+```
+
+```{r descriptive statistics}
+# Categorical
+str(collegeClean[, c("CONTROL", "TUITPL1", "TUITPL3")])
+
+# Quantitative
+favstats(~ GBA6RTT, data = collegeClean)
+favstats(~ TUITION2, data = collegeClean)
+favstats(~ UAGRNTP, data = collegeClean)
+favstats(~ logSTUFACR, data = collegeClean)
+favstats(~ logENRTOT, data = collegeClean)
+favstats(~ RMOUSTTP, data = collegeClean)
+favstats(~ transferShare, data = collegeClean)
+favstats(~ pctWomen, data = collegeClean)
+tally(~ CONTROL, data = collegeClean)
+```
+
+
+```{r pairs plot and correlation table}
+# which variables relate to grad rate GBA6RTT?? 
+# -> tuition r = 0.56, transfer share -0.43, student-faculty -0.39
+# which relate to each other?
+# -> tuition and student-faculty is -0.60
+numVars <- collegeClean %>%
+  select(GBA6RTT, TUITION2, UAGRNTP, logSTUFACR,
+         logENRTOT, RMOUSTTP, transferShare, pctWomen)
+
+pairs(numVars, pch = 16, cex = 0.3)
+
+round(cor(numVars), 2)
+```
+
+```{r bar chart how many colleges in each category}
+collegeClean %>%
+  pivot_longer(
+    cols = c(CONTROL, TUITPL1, TUITPL3),
+    names_to = "Variable",
+    values_to = "Category"
+  ) %>%
+  ggplot(aes(x = Category)) +
+  geom_bar(fill = "steelblue") +
+  facet_wrap(~Variable, scales = "free_x") +
+  scale_x_discrete(guide = guide_axis(n.dodge = 2)) +
+  theme_minimal()
+
+# groups are unbalanced.. few (private) for-profit, few tuition guarantee plans
+```
+
+```{r outlier check}
+# outlier check
+collegeClean %>%
+  mutate(cooks = cooks.distance(model1)) %>%
+  arrange(desc(cooks)) %>%
+  select(INSTNM, CONTROL, GBA6RTT, STUFACR, ENRTOT, cooks) %>%
+  head(10)
+# largest cooks is 0.15 which is under 0.5 so should be fine - no college pulls the model too much!!
+
+# refits model w/out 16 colleges with high student fac ratio and compare
+model1NoOut <- update(model1, data = filter(collegeClean, STUFACR < 40))
+round(cbind(full = coef(model1), noOutliers = coef(model1NoOut)), 3)
+
+# numbers don't look very different so those colleges aren't pulling the model too much either
+```
+
+```{r test1 squared out of state}
+model2 <- update(model1, . ~ . + I(RMOUSTTP^2)) # squaring out of state
+anova(model1, model2) # p < 1.434e-06
+```
+
+
+```{r test2 ESS does adding tuition to model help?}
+reduced <- lm(GBA6RTT ~ CONTROL + TUITPL1 + TUITPL3 + UAGRNTP + logSTUFACR +
+                logENRTOT + RMOUSTTP + I(RMOUSTTP^2) + transferShare + pctWomen,
+              data = collegeClean)
+full <- update(reduced, . ~ . + tuition1000) # full = reduced + tuition
+anova(reduced, full) # F = 374, p < 2.2e-16
+```
+
+
+```{r test3 does the tuition association differ by control type?}
+fullInt <- update(full, . ~ . + CONTROL:tuition1000) 
+anova(full, fullInt) # F = 5.27, p < 0.005
+# should have control x tuition1000 interaction term in final model
+
+summary(full)
+confint(full)
+c(reduced = summary(reduced)$adj.r.squared, full = summary(full)$adj.r.squared)
+# p < 2.2e-16
+```
+
+```{r check assumptions of full model, fig.width=8, fig.height=7}
+par(mfrow = c(2, 2))
+plot(full)
+par(mfrow = c(1, 1))
+lmtest::bptest(full)
+car::vif(full)
+```
