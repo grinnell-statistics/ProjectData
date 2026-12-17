@@ -1,0 +1,266 @@
+---
+title: "STAT-310_DATA_CLEANING"
+author: "Fionn Riley"
+date: '`r Sys.Date()`'
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, message=FALSE, warning=FALSE}
+library(MASS)
+library(mosaic)
+library(tidyverse)
+library(ggplot2)
+library(haven)
+library(kableExtra)
+library(leaps)
+library(psych)
+library(scales)
+library(easydox)
+library(car)
+```
+
+RQ: Does knowing a person's level of valuing respect help  us predict their ideology? Specifically, can we determine if a lower respect value makes them more ideologically extreme? (far-left or far-right?)        
+
+Use best subests to find the best model without using respect, then add respect and run ESS to see if it meaningfully improves the model.           
+
+Also potentially run two different models using moderate to far right and moderate to far left.        
+
+Do not use an index variable for respect      
+
+USE IDEO5         
+
+*************
+
+## Data Cleaning          
+
+```{r}
+GCNP2026 <- read_dta("./F26_PollingRawData.dta")
+
+# Skipped is NOT marked as 8, it is marked as N/A
+
+table(GCNP2026$ideo5)
+
+ncol(GCNP2026)
+
+GCNP2026$GCP001[GCNP2026$GCP001 == 4] <- NA
+GCNP2026$GCP002[GCNP2026$GCP002 == 4] <- NA
+GCNP2026$GCP003[GCNP2026$GCP003 == 4] <- NA
+GCNP2026$GCP004[GCNP2026$GCP004 == 4] <- NA
+GCNP2026$GCP005[GCNP2026$GCP005 == 4] <- NA
+GCNP2026$GCP006[GCNP2026$GCP006 == 4] <- NA
+
+GCNP2026$GCP007[GCNP2026$GCP007 == 5] <- NA
+GCNP2026$GCP008[GCNP2026$GCP008 == 5] <- NA
+GCNP2026$GCP009[GCNP2026$GCP009 == 5] <- NA
+GCNP2026$GCP010[GCNP2026$GCP010 == 5] <- NA
+GCNP2026$GCP010B[GCNP2026$GCP010B == 5] <- NA
+
+GCNP2026$GCP011[GCNP2026$GCP011 == 3] <- NA
+GCNP2026$GCP012[GCNP2026$GCP012 == 3] <- NA
+GCNP2026$GCP013[GCNP2026$GCP013 == 3] <- NA
+GCNP2026$GCP014[GCNP2026$GCP014 == 3] <- NA
+GCNP2026$GCP015[GCNP2026$GCP015 == 3] <- NA
+GCNP2026$GCP016[GCNP2026$GCP016 == 3] <- NA
+GCNP2026$GCP017[GCNP2026$GCP017 == 3] <- NA
+GCNP2026$GCP017B[GCNP2026$GCP017B == 3] <- NA
+
+# 18 - 22 are already good
+
+GCNP2026$GCP023[GCNP2026$GCP023 == 5] <- NA
+GCNP2026$GCP024[GCNP2026$GCP024 == 5] <- NA
+GCNP2026$GCP025[GCNP2026$GCP025 == 5] <- NA
+GCNP2026$GCP026[GCNP2026$GCP026 == 5] <- NA
+GCNP2026$GCP027[GCNP2026$GCP027 == 5] <- NA
+GCNP2026$GCP028[GCNP2026$GCP028 == 5] <- NA
+GCNP2026$GCP029[GCNP2026$GCP029 == 5] <- NA
+GCNP2026$GCP030[GCNP2026$GCP030 == 5] <- NA
+GCNP2026$GCP030B[GCNP2026$GCP030B == 5] <- NA
+GCNP2026$GCP031[GCNP2026$GCP031 == 5] <- NA
+GCNP2026$GCP032[GCNP2026$GCP032 == 5] <- NA
+GCNP2026$GCP033[GCNP2026$GCP033 == 5] <- NA
+GCNP2026$GCP034[GCNP2026$GCP034 == 5] <- NA
+GCNP2026$GCP035[GCNP2026$GCP035 == 5] <- NA
+
+# 36 - 42 are already good
+
+# 43 - 49 are already good 
+
+# 50 is already good
+
+GCNP2026$GCP053A[GCNP2026$GCP053A == 5] <- NA
+GCNP2026$GCP053B[GCNP2026$GCP053B == 5] <- NA
+GCNP2026$GCP053C[GCNP2026$GCP053C == 5] <- NA
+GCNP2026$GCP053D[GCNP2026$GCP053D == 5] <- NA
+GCNP2026$GCP053E[GCNP2026$GCP053E == 5] <- NA
+GCNP2026$GCP053F[GCNP2026$GCP053F == 5] <- NA
+GCNP2026$GCP053G[GCNP2026$GCP053G == 5] <- NA
+
+GCNP2026$GCP54[GCNP2026$GCP54 == 5] <- NA
+
+GCNP2026$GCP55[GCNP2026$GCP55 == 5] <- NA
+
+GCNP2026$GCP56[GCNP2026$GCP56 == 4] <- NA
+
+# 57-73 are not in our data set
+
+GCNP2026$GCP074[GCNP2026$GCP074 == 5] <- NA
+
+GCNP2026$GCP075[GCNP2026$GCP075 == 3] <- NA
+
+# 76-80 are fine
+
+# birthyr, gender4, local_race, hispanic, educ, marstat, employ, child18, inputzip, inputstate, ownhome are fine
+
+GCNP2026$faminc_new[GCNP2026$faminc_new == 97] <- NA
+
+GCNP2026$pid3[GCNP2026$pid3 == 5] <- NA
+
+GCNP2026$pid7[GCNP2026$pid7 == 8] <- NA
+
+# presvote20post and presvote 26 post are dealt with elsewhere
+
+GCNP2026$votereg[GCNP2026$votereg == 3] <- NA
+
+GCNP2026$ideo5[GCNP2026$ideo5 == 6] <- NA
+
+GCNP2026$newsint[GCNP2026$newsint == 7] <- NA
+
+#religpew, pew_bornagain, pew_religimp are fine
+
+GCNP2026$pew_churatd[GCNP2026$pew_churatd == 7] <- NA
+GCNP2026$pew_prayer[GCNP2026$pew_prayer == 8] <- NA
+
+# gender_bnr, age_bnr, race_bnr, educ_bnr, region_bnr, pid_bnr, ideo_bnr are fine
+
+GCNP2026 <- mutate(GCNP2026, age = 2026-birthyr)
+
+# Check if the above work
+#sum(is.na(GCNP2026$GCP075))
+
+# Use this to switch the direction of the questions
+#ideo_demoset$pew_churatd <- 7-ideo_demoset$pew_churatd
+
+# Use this to change all values to thier labels
+# e.g. 1 -> Strongly Disagree
+# GCNP2026 <- as_factor(GCNP2026)
+```
+```{r}
+# Rename Variables
+
+GCNP2026 <- GCNP2026 %>% 
+  rename(libraryFamilies = GCP001) %>%
+  rename(librarySchoolBoard = GCP002) %>%
+  rename(libraryLibrarians = GCP003) %>%
+  rename(libraryTeachers = GCP004) %>%
+  rename(libraryOfficials = GCP005) %>%
+  rename(libraryStudents = GCP006) %>%
+  rename(trustSchoolsRacism = GCP007) %>%
+  rename(trustSchoolsJob = GCP008) %>%
+  rename(trustSchoolsCitizens = GCP009) %>%
+  rename(trustSchoolsValues = GCP010) %>%
+  rename(trustSchoolsCollege = GCP010B) %>%
+  rename(speakMindTeachers = GCP011) %>%
+  rename(speakMindClergy = GCP012) %>%
+  rename(speakMindAthletes = GCP013) %>%
+  rename(speakMindProtest = GCP014) %>%
+  rename(speakMindProfessor = GCP015) %>%
+  rename(speakMindCongress = GCP016) %>%
+  rename(speakMindArmedForces = GCP017) %>%
+  rename(speakMindMusicians = GCP017B) %>%
+  rename(teachIndependent = GCP018) %>%
+  rename(teachAuthority = GCP019) %>%
+  rename(teachRespect = GCP020) %>%
+  rename(teachPatriotism = GCP021) %>%
+  rename(teachCitizens = GCP022) %>%
+  rename(popPeoplePolicyDecisions = GCP023) %>%
+  rename(popCompromiseSellOut = GCP024) %>%
+  rename(popOrdinaryPeopleOffice = GCP025) %>%
+  rename(popExpertise = GCP026) %>%
+  rename(popPoliticiansLead = GCP027) %>%
+  rename(popTooManyImmigrants = GCP028) %>%
+  rename(popCorporationsPower = GCP029) %>%
+  rename(popGoodEvil = GCP030) %>%
+  rename(popIllegalImmigrantsRemoved = GCP030B) %>%
+  rename(plurListen = GCP031) %>%
+  rename(plurCompromise = GCP032) %>%
+  rename(plurCrisis = GCP033) %>%
+  rename(plurViolateRights = GCP034) %>%
+  rename(plurRemainDemocracy = GCP035) %>%
+  rename(demValFreeSpeech = GCP036) %>%
+  rename(demValPeacefulTransfer = GCP037) %>%
+  rename(demValFairElections = GCP038) %>%
+  rename(demValEqually = GCP039) %>%
+  rename(demValCourts = GCP040) %>%
+  rename(demValBearArms = GCP041) %>%
+  rename(demValPoverty = GCP042) %>%
+  rename(libOrdExtreme = GCP43) %>%
+  rename(libOrdOrderly = GCP44) %>%
+  rename(libOrdFreeSpeech = GCP45) %>%
+  rename(respectBehaveRespectfully = GCP46) %>%
+  rename(respectFollowRules= GCP47) %>%
+  rename(respectBehaveBadly = GCP48) %>%
+  rename(respectNotBehavePolitely = GCP49) %>%
+  rename(importanceIdentity= GCP50) %>%
+  rename(linkedFate= GCP51) %>%
+  rename(presApproval = GCP52) %>%
+  rename(favorTrump = GCP053A) %>%
+  rename(favorNewsom = GCP053B) %>%
+  rename(favorVance = GCP053C) %>%
+  rename(favorSchumer = GCP053D) %>%
+  rename(favorSanders = GCP053E) %>%
+  rename(favorThune = GCP053F) %>%
+  rename(favorAoc= GCP053G) %>%
+  rename(likelihoodVote = GCP54) %>%
+  rename(confidenceVote = GCP55) %>%
+  rename(confidenceEcon = GCP56) %>%
+  rename(countryBestInterests = GCP074) %>%
+  rename(dataCenter = GCP075) %>%
+  rename(mediaCovMinority = GCP076) %>%
+  rename(mediaCovRural = GCP077) %>%
+  rename(mediaCovWomen = GCP078) %>%
+  rename(mediaCovWorking = GCP079) %>%
+  rename(mediaCovLgbtq = GCP080) %>%
+  rename(birthYear = birthyr) %>%
+  rename(gender4Cat = gender4) %>%
+  rename(raceLocal = local_race) %>%
+  rename(marStat = marstat) %>%
+  rename(employStat = employ) %>%
+  rename(familyIncome = faminc_new) %>%
+  rename(zipCode = inputzip) %>%
+  rename(stateOfResidence = inputstate) %>%
+  rename(ownHome = ownhome) %>%
+  rename(partyId3Point = pid3) %>%
+  rename(partyId7Point = pid7) %>%
+  rename(presVote20 = presvote20post) %>%
+  rename(presVote24 = presvote24post) %>%
+  rename(voteReg = votereg) %>%
+  rename(newsInt = newsint) %>%
+  rename(religPew = religpew) %>%
+  rename(pewChurAtd = pew_churatd) %>%
+  rename(pewBornAgain = pew_bornagain) %>%
+  rename(pewReligImp = pew_religimp) %>%
+  rename(pewPrayer = pew_prayer) %>%
+  rename(genderBnr = gender_bnr) %>%
+  rename(ageBnr = age_bnr) %>%
+  rename(raceBnr = race_bnr) %>%
+  rename(educBnr = educ_bnr) %>%
+  rename(regionBnr = region_bnr) %>%
+  rename(pidBnr = pid_bnr) %>%
+  rename(ideoBnr = ideo_bnr)
+```
+
+```{r}
+# Exporting Cleaned Data
+write_dta(data = GCNP2026,
+          path = "output.dta",
+          version = 14)
+```
+
+
+
+
+
