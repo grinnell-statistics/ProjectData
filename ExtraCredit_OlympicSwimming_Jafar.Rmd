@@ -1,0 +1,345 @@
+---
+title: "Extra Credit: Cleaning Olympic Swimming Results (1912-2020)"
+author: "Jafar Jarrar"
+date: "December 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 4.5)
+```
+
+# Introduction
+
+This project uses the Olympic Swimming History (1912 to 2020) dataset from Kaggle (https://www.kaggle.com/datasets/datasciencedonut/olympic-swimming-1912-to-2020). Each row is one swimmer (or one relay team) in an Olympic pool final.
+
+As a swimmer, I wanted to see how fast Olympic swimming has become over time and what explains differences in speed. My response variable is pace per 100 meters in seconds. Raw race times cannot be compared across events (a 1500 m race always takes longer than a 50 m race), but pace per 100 m puts every
+race on the same scale.
+
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+# Part 1: Exploring the raw data
+
+```{r}
+raw <- read.csv("./Olympic_Swimming_Results_1912to2020.csv",
+                check.names = FALSE, fileEncoding = "UTF-8-BOM")
+dim(raw)
+names(raw)
+head(raw)
+```
+
+The raw data has 4,359 rows and 10 columns. Some of the column names have spaces and
+question marks in them, which makes them awkward to use in R, so I rename them first.
+
+```{r}
+swim <- raw
+names(swim) <- c("location", "year", "distance", "stroke", "relay",
+                 "gender", "team", "athlete", "results", "rank")
+str(swim)
+```
+
+Two important columns are stored as text even though they should be numbers:
+`distance` (for example "100m" and "4x100") and `results` (the race time).
+
+## Problem 1: The race times come in many different formats
+
+There are at least five different ways the times are written:
+
+hours:minutes:seconds, minutes:seconds, seconds, e.g. "51.98", blanks and text: "Did not start", "Did not finish", "Disqualified"
+
+```{r}
+table(swim$results[!grepl("[0-9]", swim$results)])
+```
+
+## Problem 2: The distance column mixes formats
+
+```{r}
+table(swim$distance)
+```
+
+Individual events are written like "100m", but relays are written like "4x100"
+with no "m". I need a numeric distance.
+
+
+## Problem 3: Misleading host city names
+
+```{r}
+table(swim$location)
+```
+
+"Angeles" should be Los Angeles, "City" should be Mexico City.
+
+
+
+## Problem 4: The Rank column is wrong for many events
+
+Rank is supposed to be 1 = gold, 2 = silver, 3 = bronze, 4 = no medal.
+Every event should have exactly one gold medalist, but many do not:
+
+```{r}
+golds_per_event <- swim %>%
+  group_by(year, distance, stroke, gender) %>%
+  summarise(number_of_golds = sum(rank == 1)) %>%
+  ungroup()
+
+table(golds_per_event$number_of_golds)
+```
+
+# Part 2: Cleaning the data
+
+## Step 1: Remove duplicate rows
+
+```{r}
+swim <- swim[!duplicated(swim), ]
+nrow(swim)
+```
+
+## Step 2: Fix the city names
+
+```{r}
+swim$location[swim$location == "Angeles"] <- "Los Angeles"
+swim$location[swim$location == "City"] <- "Mexico City"
+table(swim$location)
+```
+
+
+## Step 3: Convert race times to seconds
+
+I wrote a small function that handles each time format. It splits the time at the
+colons and adds up the hours, minutes and seconds. Text results like
+"Did not start" and blanks become `NA`.
+
+```{r}
+convert_time <- function(x) {
+  # blanks become NA
+  if (x == "") {
+    return(NA)
+  }
+  # remove the "est" from estimated 1920 times
+  x <- gsub("est", "", x)
+  # text like "Did not start" becomes NA
+  if (grepl("[a-zA-Z]", x)) {
+    return(NA)
+  }
+  parts <- as.numeric(strsplit(x, ":")[[1]])
+  if (length(parts) == 1) {
+    seconds <- parts[1]                          
+  }
+  if (length(parts) == 2) {
+    seconds <- parts[1] * 60 + parts[2]             
+  }
+  if (length(parts) == 3) {
+    seconds <- parts[1] * 3600 + parts[2] * 60 + parts[3] 
+  }
+  return(seconds)
+}
+
+swim$time_sec <- sapply(swim$results, convert_time)
+swim$time_sec <- unname(swim$time_sec)
+```
+
+Checking that the conversion worked on one example of each format:
+
+```{r}
+check_rows <- c(which(swim$results == "51.98")[1],
+                which(swim$results == "3:56.69")[1],
+                which(swim$results == "00:01:52.030000")[1],
+                which(swim$results == "22:36.4est")[1],
+                which(swim$results == "Did not start")[1])
+swim[check_rows, c("results", "time_sec")]
+```
+
+
+
+## Step 3b: Status, distance, and gap to winner
+
+```{r}
+swim$status <- "Finished"
+swim$status[is.na(swim$time_sec)] <- "No valid time"
+table(swim$status)
+
+swim$estimated_time <- ifelse(grepl("est", swim$results), 1, 0)
+
+swim$leg_distance <- gsub("4x", "", swim$distance)
+swim$leg_distance <- gsub("m", "", swim$leg_distance)
+swim$leg_distance <- as.numeric(swim$leg_distance)
+
+swim$total_distance <- swim$leg_distance
+swim$total_distance[swim$relay == 1] <- swim$leg_distance[swim$relay == 1] * 4
+
+swim <- swim %>%
+  group_by(year, distance, stroke, gender) %>%
+  mutate(winning_time = min(time_sec, na.rm = TRUE)) %>%
+  ungroup()
+
+swim$pct_behind_winner <- (swim$time_sec - swim$winning_time) / swim$winning_time * 100
+```
+
+## Step 4: Recompute each swimmer's place from their time
+
+Because the original Rank column is unreliable (Problem 4), I rank the swimmers in
+each event by their time. The fastest time gets place 1. Swimmers with no time get `NA`.
+Ties get the same place.
+
+```{r}
+swim <- swim %>%
+  group_by(year, distance, stroke, gender) %>%
+  mutate(place = rank(time_sec, ties.method = "min", na.last = "keep")) %>%
+  ungroup()
+
+swim$medal <- ifelse(swim$place <= 3, 1, 0)
+```
+
+Checking the 1972 men's 100 m backstroke again
+
+```{r}
+swim %>%
+  filter(year == 1972, distance == "100m", stroke == "Backstroke", gender == "Men") %>%
+  select(athlete, results, rank, place)
+```
+
+# Part 3: Feature engineering
+
+## Response variable: pace per 100 m
+
+```{r}
+swim$pace_per_100 <- swim$time_sec / (swim$total_distance / 100)
+summary(swim$pace_per_100)
+```
+
+## Distance type
+
+Sprint, middle-distance and distance races are swum very differently, so I group the leg distance:
+
+```{r}
+swim$distance_type <- "Distance"
+swim$distance_type[swim$leg_distance <= 100] <- "Sprint"
+swim$distance_type[swim$leg_distance == 200] <- "Middle"
+table(swim$distance_type, swim$leg_distance)
+```
+
+## Years since 1912
+
+```{r}
+swim$years_since_1912 <- swim$year - 1912
+```
+
+Swimmers improved very quickly in the early 1900s, but the improvement has slowed down
+in recent Olympics (see Part 4). A straight line in year cannot capture that curve, so I
+also create a squared year term:
+
+```{r}
+swim$years_squared <- swim$years_since_1912^2
+```
+
+## Supersuit era
+
+At the 2008 Beijing Olympics, many swimmers wore polyurethane "supersuits," which were
+banned after 2009. I flag that year.
+
+```{r}
+swim$supersuit <- ifelse(swim$year == 2008, 1, 0)
+```
+
+## Host country and home team
+
+I add the country code of each host and flag swimmers competing at home.
+(Munich 1972 was hosted by West Germany. In that year the data uses both `FRG` and `GER`
+for West German swimmers, so I count both as home.)
+
+```{r}
+host_table <- data.frame(
+  year = c(1912, 1920, 1924, 1928, 1932, 1936, 1948, 1952, 1956, 1960, 1964,
+           1968, 1972, 1976, 1980, 1984, 1988, 1992, 1996, 2000, 2004, 2008,
+           2012, 2016, 2020),
+  host_team = c("SWE", "BEL", "FRA", "NED", "USA", "GER", "GBR", "FIN", "AUS",
+                "ITA", "JPN", "MEX", "FRG", "CAN", "URS", "USA", "KOR", "ESP",
+                "USA", "AUS", "GRE", "CHN", "GBR", "BRA", "JPN")
+)
+
+swim <- left_join(swim, host_table, by = "year")
+
+swim$home_team <- ifelse(swim$team == swim$host_team, 1, 0)
+swim$home_team[swim$year == 1972 & swim$team == "GER"] <- 1
+table(swim$home_team)
+```
+
+## Country group
+
+Most countries only appear a few times, so I keep the two biggest swimming countries and
+group the rest:
+
+```{r}
+sort(table(swim$team), decreasing = TRUE)[1:5]
+
+swim$country_group <- "Other"
+swim$country_group[swim$team == "USA"] <- "USA"
+swim$country_group[swim$team == "AUS"] <- "AUS"
+table(swim$country_group)
+```
+
+## Number of Olympics per athlete
+
+For individual events, I count how many different Olympics each swimmer has appeared in
+within the dataset (a measure of experience). Relay rows list several swimmers, so they get `NA`.
+
+```{r}
+individual <- swim[swim$relay == 0, ]
+olympics_count <- individual %>%
+  group_by(athlete) %>%
+  summarise(n_olympics = n_distinct(year))
+
+swim <- left_join(swim, olympics_count, by = "athlete")
+swim$n_olympics[swim$relay == 1] <- NA
+
+olympics_count %>% arrange(desc(n_olympics)) %>% head(5)
+```
+
+A limitation: a few swimmers are written with different versions of their name in
+different years, so this count may be slightly too low for them.
+
+## Event name
+
+```{r}
+swim$event <- paste(swim$gender, swim$distance, swim$stroke)
+length(unique(swim$event))
+```
+
+# Building the cleaned dataset
+
+The cleaned dataset keeps only swims with a valid time, since the response variable
+needs a time. I drop the original `results` and `rank` columns because they were replaced by
+`time_sec` and `place`, and I drop the helper column `winning_time`.
+
+```{r}
+swim_clean <- swim[swim$status == "Finished", ]
+
+swim_clean <- swim_clean %>%
+  select(location, year, years_since_1912, years_squared, event, gender, stroke, relay,
+         distance, leg_distance, total_distance, distance_type,
+         team, country_group, host_team, home_team, athlete, n_olympics,
+         time_sec, estimated_time, pace_per_100, place, medal,
+         pct_behind_winner, supersuit)
+
+dim(swim_clean)
+sum(is.na(swim_clean$pace_per_100))
+
+write.csv(swim_clean, "Olympic_Swimming_Cleaned.csv", row.names = FALSE)
+```
+
+Summary of the cleaning:
+
+```{r}
+cat("Raw rows:", nrow(raw), "\n")
+cat("Duplicate rows removed:", sum(duplicated(raw)), "\n")
+cat("Rows with no valid time removed:", sum(swim$status != "Finished"), "\n")
+cat("Rows in the cleaned dataset:", nrow(swim_clean), "\n")
+```
+
