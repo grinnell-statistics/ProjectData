@@ -1,0 +1,103 @@
+---
+title: "STA-310_Final_Project_QMM"
+author: "Quinn"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: 
+    latex_engine: xelatex
+  word_document: default
+  html_document: default
+always_allow_html: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, output = FALSE, echo = FALSE}
+library(mosaic)
+library(ggplot2)
+library(dplyr)
+library(tidyverse)
+library(lubridate)
+```
+
+```{r}
+df1 <- read.csv("./dataset.csv")
+```
+
+
+```{r}
+df_confirmed <- df1 %>%
+filter(case == 2)
+```
+
+```{r}
+# Creates yes/no variables for if the case was treated or notified in the same place as the person lives. 
+df_confirmed$entitysame_case <- ifelse(abs(df_confirmed$res_entity - df_confirmed$case_entity) != 0, 1, 0)
+df_confirmed$citysame_case <- ifelse(abs(df_confirmed$res_city - df_confirmed$case_city) != 0, 1, 0)
+
+df_confirmed$entitysame_notif <- ifelse(abs(df_confirmed$res_entity - df_confirmed$notif_entity) != 0, 1, 0)
+df_confirmed$citysame_notif <- ifelse(abs(df_confirmed$res_city - df_confirmed$notif_city) != 0, 1, 0)
+
+#Renames month variable to be clearer
+df_confirmed$symptom_month <- df_confirmed$month
+df_confirmed <- df_confirmed %>% select(-month)
+
+# Makes columns into 0 and 1 factors w/ Yes = 1 and No = 0 or Male = 0 and Female = 1
+# Update Code book
+
+make_factor <- function(data, col_name) {
+  two <- data[[col_name]] == 2
+  data[[col_name]][two & !is.na(two)] <- data[[col_name]][two & !is.na(two)] - 2
+  data[[col_name]] <- as.factor(data[[col_name]])
+  return(data)
+}
+
+column_correction <- 
+  c("sex", "hospital", "speak_indig", "indig", "blood", "diabetes", "high_bp", "pep_ulcer", "kidney", "immuno", "cirrhosis", "pregnant", "dead", "sample")
+
+for (col in column_correction) {
+  df_confirmed <- make_factor(df_confirmed, col)
+}
+```
+
+
+```{r}
+write.csv(df_confirmed, "output.csv", row.names = FALSE)
+```
+
+
+```{r}
+# Didn't do these for cleaning data. 
+# Removes non-specific or unrecorded city or entity (region) values.
+nonspecific <- c(97, 98, 99, 997, 998, 999)
+
+df_confirmed <- df_confirmed %>% 
+  filter(!if_any(
+    c(res_entity, res_city, notif_city, notif_entity, case_city, case_entity), 
+    ~ .x %in% nonspecific
+  ))
+
+# Removes city based columns from the database and update because it is a useless variable
+# Also renames the month variable to symptom_month to make it clearer. 
+
+```
+
+Questions for Meeting:
+
+1) Can we just use the regions and not the cities?
+
+2) Removing nonspecific regions/cities.
+lump all other non region into other
+indicator were they treated in the same location they were treated for both city and region
+
+3) Training vs Testing Data.
+
+4) Is confirmed the best option.
+
+5) Balancing of the data.
+
+Drop in Deviance vs Training/Testing
+Use hospitalized vs non hospitalized 
+
