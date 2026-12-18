@@ -1,0 +1,101 @@
+---
+title: "Cookie Experiment Analysis"
+author: "Aubrey, Hridi, & Jeffrey"
+date: "12/6/26"
+output: html_document
+---
+
+## Experiment Terminology
+
+Whole-plot factor: cookie affinity rating
+
+Whole-plot unit: each of the 16 participants
+
+Split-plot factor 1: type of flour (AP = all-purpose flour, WW = whole wheat flour) 
+
+Split-plot factor 2: type of fat (B = butter, AB = half/half butter/applesauce, A = applesauce) 
+
+Split-plot unit: each of the 96 cookies 
+
+Response: each of the 96 cookie ratings 
+
+```{r setup, include = F, warning = F, error = F}
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+library(this.path)
+library(easydox)
+
+setwd(this.dir())
+```
+
+## Data Preparation
+
+Pivot data into a "long" format so each cookie rating is its own observation. This matches the format expected for the modeling functions.
+
+```{r prep}
+data_wide <- read.csv("./F26_BakingCleanAubreyHridiJeffrey.csv")[1:16,1:11]
+
+data_long <- data_wide %>%
+  pivot_longer(
+    cols = ends_with("Rating"),
+    names_to = "Cookie.Type",
+    values_to = "Score"
+  ) %>%
+  mutate(
+    across("Cookie.Type", function(x) str_replace(x, ".Rating", "")),
+    across("Cookie.Type", function(x) str_replace(x, "Cookie.", "")),
+    Fat = case_when(
+      str_detect(Cookie.Type, "(A|B)") ~ "B",
+      str_detect(Cookie.Type, "(C|D)") ~ "AB",
+      str_detect(Cookie.Type, "(E|F)") ~ "A"
+    ),
+    Flour = case_when(
+      str_detect(Cookie.Type, "(A|C|E)") ~ "AP",
+      str_detect(Cookie.Type, "(B|D|F)") ~ "WW"
+    ),
+    ID = as.factor(ID),
+    Participant.Name = factor(Participant.Name),
+    Participant.Sex = factor(Participant.Sex),
+    Grouped.Affinity = factor(Grouped.Affinity),
+    Cookie.Type = factor(Cookie.Type),
+    Fat = factor(Fat, levels = c("B", "AB", "A")),
+    Flour = factor(Flour, levels = c("AP", "WW"))
+  )
+```
+
+## ANOVA
+
+We conducted a split-plot ANOVA with grouped affinity as a whole-plot factor and flour/fat as split-plot factors. 
+
+The two significant p-values belong to cookie affinity score (Grouped.Affinity) and fat type. A p-value of 0.044 gives us fairly strong evidence that a person's cookie affinity score was related to how they rated their cookie. This intuitively makes sense; if a person is more fond of chocolate chip cookies in general, it seems likely that they would like our cookies more than someone who had less of a fondness for cookies. The F-statistic for fat is incredibly large at 20.47, giving us a p-value of practically 0. We are incredibly confident that the type of fat used is important in how people enjoyed the cookies.
+
+From our prior research and our time baking, we had expected the interaction between flour and fat to be significant. Whole wheat flour makes a drier batter, and applesauce makes a wetter one, so we were expecting the WW/A cookies to be higher ranked than either of those factors alone would predict. However, it seems this was not truly the case.
+
+```{r model}
+eqn <- Score ~ Error(Grouped.Affinity / as.factor(ID)) + 
+  Flour * Fat * Grouped.Affinity
+dox_split_aov(eqn, data_long)
+```
+
+## Plots
+
+First, we examine residual plots for our model. 
+
+We do not see any major violations in assumptions with these plots. We have a small bump in the right-hand side of the histogram corresponding to a deviation in the QQ plot, but this spike is not major and does not seem to pose issues. Our residuals vs. fit plot has distinct lines, but this is only due to the fact that we have discrete number ranking scales. The residual vs. order plot also poses no problems.
+
+```{r resid}
+dox_resid(eqn, data_long)
+```
+
+We now look at the effect plots for our explanatory variables.
+The main effect plots show the difference between each factor independently. The change in means for for the fat levels is much different than for flour and cookie affinity, matching the significant ANOVA results for the fat type.
+
+The interaction plots show how our combination of ingredients effected each other. Observe that in both plots with grouped cookie affinity, the lines are very close to parallel. This reflects how the interaction between cookie affinity and flour/fat is not significant in our model. The fat and flour plot, on the other hand, does appear to have an oddity. Even though our ANOVA implied no significant interaction between fat and flour, we see that the WW/AB cookies have a much higher rating than expected based on the other two factors. For the butter and applesauce cookies, the whole wheat flour cookies were rated about 0.6 points lower on average than the AP flour cookies with the same fat. The whole wheat cookies for the half/half applesauce/butter cookies, however, had an average rating about 0.4 points higher than the AP flour cookies. This puts the WW/AB cookies a full point above the rating we would expect if they followed the same pattern as the other two plots. While the interaction between fat and flour does not seem to be significant overall, it seems worth examining if this particular combination has some difference.
+
+```{r effectplots}
+dox_main(Score ~ Flour * Fat * Grouped.Affinity, data_long, 
+         text_size = 12, title1 = "Flour Effects", title2 = "Fat Effects",
+         title3 = "Cookie Affinity Effects")
+dox_inter(Score ~ Fat * Flour * Grouped.Affinity, data_long)
+```
